@@ -1,0 +1,60 @@
+// Export: SVG (with credits in <metadata>), PNG at several sizes (flat or cloth), project JSON.
+import { renderDoc } from "../render/svg.js";
+import { svgToImage, drawCloth } from "../render/cloth.js";
+import { blazon } from "../blazon.js";
+import { getCharge, ensureLoaded, sourceCredit } from "../charges/index.js";
+import { download } from "./dom.js";
+
+export function creditsFor(doc) {
+  const seen = new Map();
+  for (const l of doc.layers) {
+    if (l.kind !== "charge" || l.hidden) continue;
+    const c = sourceCredit(getCharge(l.charge));
+    if (c) seen.set(c.file, c);
+  }
+  return [...seen.values()];
+}
+
+export function creditText(doc) {
+  const cr = creditsFor(doc);
+  if (!cr.length) return "";
+  return "Charges from Wikimedia Commons: " + cr.map((c) => `${c.name} — "${c.file}" by ${c.author}, ${c.license}${c.licenseUrl ? ` (${c.licenseUrl})` : ""}`).join("; ");
+}
+
+const slug = (doc) => (doc.name || blazon(doc).slice(0, 48)).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "design";
+
+export async function exportSvg(doc) {
+  await ensureLoaded(doc.layers.map((l) => l.charge).filter(Boolean));
+  const meta = `${blazon(doc)}\nMade with Argent Lion Rampant.${creditText(doc) ? "\n" + creditText(doc) : ""}`;
+  const svg = renderDoc(doc, { idPrefix: "x", metadata: meta });
+  download(new Blob([`<?xml version="1.0" encoding="UTF-8"?>\n<!-- ${meta.replace(/--/g, "–")} -->\n` + svg], { type: "image/svg+xml" }), slug(doc) + ".svg");
+}
+
+export async function pngBlob(doc, width = 1024, { cloth = false, type = "image/png" } = {}) {
+  await ensureLoaded(doc.layers.map((l) => l.charge).filter(Boolean));
+  const svg = renderDoc(doc, { idPrefix: "p", width });
+  const img = await svgToImage(svg);
+  const w = width, h = Math.round((img.height / img.width) * width);
+  const canvas = document.createElement("canvas");
+  if (cloth) {
+    canvas.width = w; canvas.height = Math.round(h * 1.1);
+    drawCloth(canvas.getContext("2d"), img, w, h, 1.2, { amp: 0.04 });
+  } else {
+    canvas.width = w; canvas.height = h;
+    const ctx = canvas.getContext("2d");
+    if (type === "image/jpeg") { ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, w, h); }
+    ctx.drawImage(img, 0, 0, w, h);
+  }
+  return new Promise((res) => canvas.toBlob(res, type, 0.92));
+}
+
+export async function exportPng(doc, width, opts) {
+  const blob = await pngBlob(doc, width, opts);
+  download(blob, `${slug(doc)}-${width}${opts?.cloth ? "-cloth" : ""}.${opts?.type === "image/jpeg" ? "jpg" : "png"}`);
+}
+
+export function exportJson(doc) {
+  download(new Blob([JSON.stringify(doc, null, 2)], { type: "application/json" }), slug(doc) + ".arms.json");
+}
+
+export { slug };

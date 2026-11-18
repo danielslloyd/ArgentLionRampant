@@ -1,0 +1,325 @@
+// Arrangement of charge groups. A slot is { x, y, s } — centre and the side of the square the charge
+// is fitted into. Arrangements follow heraldic defaults: three charges sit two and one, charges
+// between a fess go two in chief and one in base, five on a cross sit on the centre and arms, etc.
+import { widthAt } from "./shapes.js";
+
+export const ARRANGEMENTS = {
+  auto: { label: "Auto (heraldic default)", blazon: "" },
+  "in-pale": { label: "In pale", blazon: "in pale" },
+  "in-fess": { label: "In fess", blazon: "in fess" },
+  "in-bend": { label: "In bend", blazon: "in bend" },
+  "in-bend-sinister": { label: "In bend sinister", blazon: "in bend sinister" },
+  "in-chevron": { label: "In chevron", blazon: "in chevron" },
+  "in-saltire": { label: "In saltire", blazon: "in saltire" },
+  "in-cross": { label: "In cross", blazon: "in cross" },
+  "in-orle": { label: "In orle", blazon: "in orle" },
+  "in-annulo": { label: "In annulo (ring)", blazon: "in annulo" },
+  rows: { label: "Rows (2-1, 3-2-1…)", blazon: "" },
+  semy: { label: "Semé (strewn)", blazon: "semé" },
+  grid: { label: "Grid", blazon: "" },
+  "in-canton": { label: "In canton", blazon: "in canton" },
+  free: { label: "Free (drag to place)", blazon: "" },
+};
+
+// Heraldic row patterns for n charges on an open field.
+export function rowPattern(n) {
+  const table = { 1: [1], 2: [1, 1], 3: [2, 1], 4: [2, 2], 5: [2, 1, 2], 6: [3, 2, 1], 7: [3, 3, 1], 8: [3, 2, 3], 9: [3, 3, 3], 10: [4, 3, 2, 1], 11: [4, 3, 4], 12: [3, 3, 3, 3] };
+  if (table[n]) return table[n];
+  const cols = Math.ceil(Math.sqrt(n));
+  const rows = [];
+  for (let left = n; left > 0; left -= cols) rows.push(Math.min(cols, left));
+  return rows;
+}
+
+function pyramid(n) {
+  // charges in a zone that narrows downwards: 1, 2 → [2], 3 → [2,1], 4 → [2,2]
+  if (n <= 2) return [n];
+  return rowPattern(n);
+}
+
+const FILL = 0.8;
+
+// Fill a box with rows, respecting the outline (shields narrow towards the base).
+export function fillRows(rows, box, ctx, opts = {}) {
+  const nRows = rows.length;
+  if (!nRows || box.w <= 1 || box.h <= 1) return [];
+  const rowH = box.h / nRows;
+  const fill = opts.fill ?? FILL;
+  const margin = ctx.ref * 0.02;
+  // horizontal room for a row centred at cy whose charges extend ±half vertically
+  const span = (cy, half) => {
+    let l = box.x, r = box.x + box.w;
+    if (ctx.shape) {
+      for (const y of [cy - half, cy, cy + half]) {
+        const [a, b] = widthAt(ctx.shape, ctx.W, ctx.H, Math.max(0, Math.min(ctx.H, y)));
+        l = Math.max(l, a + margin); r = Math.min(r, b - margin);
+      }
+    }
+    return [l, r];
+  };
+  // iterate: the room depends on how tall the charges end up
+  let cell = rowH;
+  for (let iter = 0; iter < 5; iter++) {
+    let next = rowH;
+    rows.forEach((k, r) => {
+      const [l, rr] = span(box.y + (r + 0.5) * rowH, (cell * fill) / 2);
+      next = Math.min(next, Math.max(1, rr - l) / k);
+    });
+    cell = next;
+  }
+  const spans = rows.map((k, r) => {
+    const cy = box.y + (r + 0.5) * rowH;
+    const [l0, r0] = span(cy, (cell * fill) / 2);
+    return [l0, r0, cy];
+  });
+  let s = cell * fill;
+  if (opts.maxSize) s = Math.min(s, opts.maxSize);
+  const out = [];
+  rows.forEach((k, r) => {
+    const [l0, r0, cy] = spans[r];
+    const mid = (l0 + r0) / 2;
+    // keep a consistent pitch so rows of different counts align like a pyramid
+    const pitch = Math.min((r0 - l0) / k, s / fill);
+    for (let i = 0; i < k; i++) out.push({ x: mid + (i - (k - 1) / 2) * pitch, y: cy, s });
+  });
+  return out;
+}
+
+function along(p0, p1, n, maxS) {
+  const out = [];
+  const len = Math.hypot(p1[0] - p0[0], p1[1] - p0[1]);
+  const pitch = len / n;
+  const s = Math.min(pitch * FILL, maxS);
+  for (let i = 0; i < n; i++) {
+    const t = (i + 0.5) / n;
+    out.push({ x: p0[0] + (p1[0] - p0[0]) * t, y: p0[1] + (p1[1] - p0[1]) * t, s });
+  }
+  return out;
+}
+
+// Points around the inside of the outline, starting in dexter chief and going clockwise.
+function orlePoints(n, ctx, inset) {
+  const { W, H } = ctx;
+  const field = ctx.field;
+  const samples = [];
+  const top = field.y + inset, bot = (ctx.shape ? H : field.y + field.h) - inset * 1.2;
+  const steps = 60;
+  const left = [], right = [];
+  for (let i = 0; i <= steps; i++) {
+    const y = top + ((bot - top) * i) / steps;
+    let [a, b] = ctx.shape ? widthAt(ctx.shape, W, H, y) : [0, W];
+    a = Math.max(a, field.x) + inset; b = Math.min(b, field.x + field.w) - inset;
+    if (b - a < inset * 0.5) { a = b = (a + b) / 2; }
+    left.push([a, y]); right.push([b, y]);
+  }
+  samples.push(...right, ...left.reverse());
+  const cum = [0];
+  for (let i = 1; i <= samples.length; i++) {
+    const a = samples[i - 1], b = samples[i % samples.length];
+    cum.push(cum[i - 1] + Math.hypot(b[0] - a[0], b[1] - a[1]));
+  }
+  const L = cum[cum.length - 1];
+  const pts = [];
+  // start a little in from the dexter chief corner so a chief row of three appears
+  const start = cum[steps + 1] + (L - cum[steps + 1]) - (field.w - 2 * inset) * 0.5;
+  for (let k = 0; k < n; k++) {
+    const s = (start + (k * L) / n) % L;
+    let i = 1;
+    while (i < cum.length - 1 && cum[i] < s) i++;
+    const a = samples[i - 1], b = samples[i % samples.length];
+    const f = (s - cum[i - 1]) / ((cum[i] - cum[i - 1]) || 1);
+    pts.push([a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f]);
+  }
+  return { pts, perim: L };
+}
+
+/**
+ * group: { count, arrangement, placement, size, positions }
+ * ctx: { W, H, fx, fy, ref, shape (for shields), field, ordinaryGeo (map id -> geometry), principal }
+ */
+export function arrangeGroup(group, ctx) {
+  const n = Math.max(1, group.count || 1);
+  const scale = group.size ?? 1;
+  const field = ctx.field;
+  const arr = group.arrangement || "auto";
+  const ref = ctx.ref;
+  const sc = (slots) => slots.map((p) => ({ ...p, s: p.s * scale }));
+
+  if (arr === "free" && group.positions?.length) {
+    return group.positions.slice(0, n).map((p) => ({ x: p.x * ctx.W, y: p.y * ctx.H, s: (p.s ?? 0.3) * ref * scale, r: p.r || 0 }));
+  }
+
+  // charges placed on an ordinary
+  if (group.placement && group.placement.startsWith("on:")) {
+    const g = ctx.ordinaryGeo?.[group.placement.slice(3)];
+    if (g?.on) return sc(onOrdinary(g.on, n, ctx));
+  }
+
+  if (arr === "semy") return semy(ctx, scale);
+  if (arr === "in-canton") {
+    const box = { x: 0, y: 0, w: ctx.W * (ctx.shield ? 0.36 : 0.45), h: ctx.shield ? ctx.W * 0.36 : ctx.H * 0.5 };
+    return sc(fillRows(n <= 3 ? [n] : rowPattern(n), pad(box, 0.08), { ...ctx, shape: null }));
+  }
+
+  if (arr === "auto" && ctx.principal?.zones?.length) {
+    const g = ctx.principal;
+    const share = g.share ? g.share(n) : [n];
+    const out = [];
+    g.zones.forEach((z, i) => {
+      const k = share[i] || 0;
+      if (!k) return;
+      const rows = z.flow === "column" ? Array(k).fill(1) : z.flow === "row" ? [k] : pyramid(k);
+      out.push(...fillRows(rows, pad(z.box, 0.06), ctx, { maxSize: ref * 0.32 }));
+    });
+    // equalise sizes: heraldic charges in one group share one size
+    const s = Math.min(...out.map((p) => p.s));
+    return sc(out.map((p) => ({ ...p, s })));
+  }
+
+  const box = pad(field, 0.06);
+  const avoid = ctx.avoid;
+  let slots;
+  switch (arr) {
+    case "in-pale": slots = fillRows(Array(n).fill(1), box, ctx, { maxSize: ref * 0.6 }); break;
+    case "in-fess": slots = fillRows([n], { x: box.x, y: ctx.fy - box.h * 0.2, w: box.w, h: box.h * 0.4 }, ctx, { maxSize: ref * 0.6 }); break;
+    case "in-bend":
+    case "in-bend-sinister": {
+      const sin = arr === "in-bend-sinister";
+      const p0 = sin ? [field.x + field.w * 0.82, field.y + field.h * 0.15] : [field.x + field.w * 0.18, field.y + field.h * 0.15];
+      const p1 = sin ? [field.x + field.w * 0.25, field.y + field.h * 0.78] : [field.x + field.w * 0.75, field.y + field.h * 0.78];
+      slots = along(p0, p1, n, ref * 0.4);
+      break;
+    }
+    case "in-saltire": {
+      const c = [ctx.fx, ctx.fy];
+      const d = Math.min(field.w, field.h) * 0.32;
+      const per = Math.max(1, Math.round((n - 1) / 4));
+      const pts = [c];
+      for (const [dx, dy] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) for (let i = 1; i <= per; i++) pts.push([c[0] + (dx * d * i) / per, c[1] + (dy * d * i) / per]);
+      const s = Math.min((d / per) * 0.85, ref * 0.3);
+      slots = pts.slice(0, n).map(([x, y]) => ({ x, y, s }));
+      break;
+    }
+    case "in-cross": {
+      const c = [ctx.fx, ctx.fy];
+      const d = Math.min(field.w, field.h) * 0.34;
+      const per = Math.max(1, Math.round((n - 1) / 4));
+      const pts = [c];
+      for (const [dx, dy] of [[0, -1], [-1, 0], [1, 0], [0, 1]]) for (let i = 1; i <= per; i++) pts.push([c[0] + (dx * d * i) / per, c[1] + (dy * d * i) / per]);
+      const s = Math.min((d / per) * 0.8, ref * 0.3);
+      slots = pts.slice(0, n).map(([x, y]) => ({ x, y, s }));
+      break;
+    }
+    case "in-chevron": {
+      const apex = [ctx.fx, field.y + field.h * 0.25];
+      const half = Math.ceil(n / 2);
+      const left = along(apex, [field.x + field.w * 0.12, field.y + field.h * 0.75], half, ref * 0.25);
+      const right = along(apex, [field.x + field.w * 0.88, field.y + field.h * 0.75], n - half, ref * 0.25);
+      slots = [...left, ...right];
+      if (n % 2) slots[0] = { ...slots[0], x: apex[0], y: apex[1] + slots[0].s * 0.2 };
+      const s = Math.min(...slots.map((p) => p.s));
+      slots = slots.map((p) => ({ ...p, s }));
+      break;
+    }
+    case "in-orle": {
+      const inset = ref * 0.1;
+      const { pts, perim } = orlePoints(n, { ...ctx, field }, inset);
+      const s = Math.min((perim / n) * 0.62, ref * 0.16);
+      slots = pts.map(([x, y]) => ({ x, y, s }));
+      break;
+    }
+    case "in-annulo": {
+      const r = Math.min(field.w, field.h) * 0.3;
+      const s = Math.min(((2 * Math.PI * r) / n) * 0.7, ref * 0.2);
+      slots = Array.from({ length: n }, (_, i) => {
+        const a = -Math.PI / 2 + (i * 2 * Math.PI) / n;
+        return { x: ctx.fx + Math.cos(a) * r, y: ctx.fy + Math.sin(a) * r, s };
+      });
+      break;
+    }
+    case "grid": {
+      const cols = Math.ceil(Math.sqrt(n * (box.w / box.h)));
+      const rows = [];
+      for (let left = n; left > 0; left -= cols) rows.push(Math.min(cols, left));
+      slots = fillRows(rows, box, ctx);
+      break;
+    }
+    default: {
+      // auto / rows on an open field
+      let rows = rowPattern(n);
+      if (!ctx.shield && n === 2) rows = [2];
+      if (n === 1) {
+        const s = Math.min(field.w, field.h) * (ctx.shield ? 0.8 : 0.62);
+        const cy = ctx.shield ? Math.min(ctx.fy + field.h * 0.04, field.y + field.h * 0.5) : field.y + field.h / 2;
+        slots = [{ x: field.x + field.w / 2, y: cy, s }];
+      } else slots = fillRows(rows, box, ctx, { maxSize: ref * 0.5 });
+    }
+  }
+  if (avoid) slots = slots.filter((p) => !(p.x > avoid.x && p.x < avoid.x + avoid.w && p.y > avoid.y && p.y < avoid.y + avoid.h)) ;
+  return sc(slots);
+}
+
+function pad(b, f) {
+  const p = Math.min(b.w, b.h) * f;
+  return { x: b.x + p, y: b.y + p, w: Math.max(1, b.w - 2 * p), h: Math.max(1, b.h - 2 * p) };
+}
+
+function onOrdinary(on, n, ctx) {
+  const ref = ctx.ref;
+  switch (on.flow) {
+    case "row":
+    case "pyramid":
+    case "pile":
+    case "column": {
+      const b = pad(on.box, 0.12);
+      const rows = on.flow === "column" || on.flow === "pile" ? Array(n).fill(1) : on.flow === "pyramid" ? pyramid(n) : [n];
+      return fillRows(rows, b, { ...ctx, shape: null }, { fill: 0.86 });
+    }
+    case "line": {
+      const { p, u, len, width } = on.line;
+      const p0 = [p[0] - (u[0] * len) / 2.4, p[1] - (u[1] * len) / 2.4];
+      const p1 = [p[0] + (u[0] * len) / 2.4, p[1] + (u[1] * len) / 2.4];
+      return along(p0, p1, n, width * 0.82);
+    }
+    case "chevron": {
+      const { apex, slope, width } = on.chevron;
+      const s = width * 0.8;
+      if (n === 1) return [{ x: apex[0], y: apex[1], s }];
+      const dx = ref * 0.3;
+      const pts = [[apex[0], apex[1]]];
+      for (let i = 1; pts.length < n; i++) {
+        pts.push([apex[0] - dx * i, apex[1] + dx * i * slope]);
+        if (pts.length < n) pts.push([apex[0] + dx * i, apex[1] + dx * i * slope]);
+      }
+      if (n % 2 === 0) pts.shift();
+      return pts.slice(0, n).map(([x, y]) => ({ x, y, s }));
+    }
+    case "cross":
+    case "saltire": {
+      const { c, width, diagonal } = on.cross;
+      const s = width * 0.8, d = width * 1.15;
+      const dirs = diagonal ? [[-diagonal[0][0], -diagonal[0][1]], [diagonal[1][0] * -1, diagonal[1][1] * -1], [diagonal[1][0], diagonal[1][1]], [diagonal[0][0], diagonal[0][1]]] : [[0, -1], [-1, 0], [1, 0], [0, 1]];
+      const pts = n % 2 ? [c] : [];
+      for (let ring = 1; pts.length < n; ring++) for (const [dx, dy] of dirs) if (pts.length < n) pts.push([c[0] + dx * d * ring, c[1] + dy * d * ring]);
+      return pts.map(([x, y]) => ({ x, y, s }));
+    }
+    case "orle": {
+      const { pts, perim } = orlePoints(n, { ...ctx, field: { x: 0, y: 0, w: ctx.W, h: ctx.H } }, on.orle.inset);
+      const s = Math.min((perim / n) * 0.55, on.orle.inset * 1.7);
+      return pts.map(([x, y]) => ({ x, y, s }));
+    }
+    default:
+      return [];
+  }
+}
+
+function semy(ctx, scale) {
+  const { W, H, ref } = ctx;
+  const s = ref * 0.11 * scale;
+  const pitch = s * 1.9;
+  const out = [];
+  for (let r = 0, y = pitch * 0.35; y < H + pitch; r++, y += pitch * 0.866) {
+    for (let x = (r % 2 ? pitch / 2 : 0) + pitch * 0.25; x < W + pitch; x += pitch) out.push({ x, y, s });
+  }
+  return out;
+}
