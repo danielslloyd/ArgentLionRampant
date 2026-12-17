@@ -38,8 +38,9 @@ export function geometryContext(doc) {
   const fp = fessPoint(doc.shape, W, H);
   const shield = isShield(doc.shape);
   const ref = shield ? W : Math.min(W, H);
-  const cb = chargeBox(doc.shape, W, H);
-  return { W, H, fx: fp.x, fy: fp.y, ref, shield, shape: SHAPES[doc.shape] ? doc.shape : "rect", chargeBox: cb };
+  const shapeOpt = doc.shape === "gonfalon" && doc.points ? { points: doc.points } : {};
+  const cb = chargeBox(doc.shape, W, H, shapeOpt);
+  return { W, H, fx: fp.x, fy: fp.y, ref, shield, shape: SHAPES[doc.shape] ? doc.shape : "rect", shapeOpt, chargeBox: cb };
 }
 
 export function clone(doc) {

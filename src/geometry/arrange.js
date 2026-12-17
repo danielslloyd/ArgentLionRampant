@@ -112,14 +112,19 @@ export function facingRotation(facing, slot) {
   return ((facing === "in" ? slot.a + 180 : slot.a) % 360 + 360) % 360;
 }
 
-// Points around the inside of the outline, starting at the middle of the chief and going
-// clockwise. The path is the outline (cut to the field) offset inward by `inset`, so it follows
-// curves, notches and tails and keeps charges centred on a bordure.
-function orlePoints(n, ctx, inset) {
+// Flags whose axis of symmetry runs horizontally: round their edge, the first charge sits on that
+// axis at the fly (the flag's "12 o'clock"), so the set is symmetric about it.
+const AXIS_FLAGS = new Set(["pennant", "swallowtail", "burgee"]);
+
+// Points around the inside of the outline, starting at the middle of the chief (or the fly end of
+// the axis, see AXIS_FLAGS) and going clockwise. The path is the outline (cut to the field) offset
+// inward by `inset`, so it follows curves, notches and tails and keeps charges centred on a
+// bordure. `reverse` turns the set half a step, into the gaps between where it would have been.
+function orlePoints(n, ctx, inset, reverse = false) {
   const { W, H } = ctx;
   const field = ctx.field;
   const full = field.x <= 0 && field.y <= 0 && field.x + field.w >= W && field.y + field.h >= H;
-  const outline = ctx.shape ? outlinePolygon(ctx.shape, W, H) : [[0, 0], [W, 0], [W, H], [0, H]];
+  const outline = ctx.shape ? outlinePolygon(ctx.shape, W, H, ctx.shapeOpt) : [[0, 0], [W, 0], [W, H], [0, H]];
   let samples = insetPolygons(outline, inset, W, full ? null : field)[0];
   if (!samples) samples = [[field.x + field.w / 2, field.y + field.h / 2]];
   const cum = [0];
@@ -128,16 +133,29 @@ function orlePoints(n, ctx, inset) {
     cum.push(cum[i - 1] + Math.hypot(b[0] - a[0], b[1] - a[1]));
   }
   const L = cum[cum.length - 1] || 1;
-  // start where the path passes closest to the middle of the field's top edge
-  const tx = field.x + field.w / 2, ty = field.y;
   let start = 0, best = Infinity;
-  for (let i = 0; i < samples.length; i++) {
+  if (AXIS_FLAGS.has(ctx.shape)) {
+    // where the path crosses the axis furthest towards the fly
+    const ay = H / 2;
+    let bx = -Infinity;
+    for (let i = 0; i < samples.length; i++) {
+      const a = samples[i], b = samples[(i + 1) % samples.length];
+      if ((a[1] - ay) * (b[1] - ay) > 0 || a[1] === b[1]) continue;
+      const f = (ay - a[1]) / (b[1] - a[1]), x = a[0] + (b[0] - a[0]) * f;
+      if (x > bx) { bx = x; start = cum[i] + f * (cum[i + 1] - cum[i]); }
+    }
+    if (bx > -Infinity) best = 0;
+  }
+  // otherwise start where the path passes closest to the middle of the field's top edge
+  const tx = field.x + field.w / 2, ty = field.y;
+  for (let i = 0; i < samples.length && best > 0; i++) {
     const a = samples[i], b = samples[(i + 1) % samples.length];
     const vx = b[0] - a[0], vy = b[1] - a[1], len2 = vx * vx + vy * vy || 1;
     const f = Math.max(0, Math.min(1, ((tx - a[0]) * vx + (ty - a[1]) * vy) / len2));
     const dist = Math.hypot(a[0] + vx * f - tx, a[1] + vy * f - ty);
     if (dist < best - 1e-6) { best = dist; start = cum[i] + f * (cum[i + 1] - cum[i]); }
   }
+  if (reverse) start += L / (2 * n);
   const at = (s) => {
     s = ((s % L) + L) % L;
     let i = 1;
@@ -180,7 +198,7 @@ export function arrangeGroup(group, ctx) {
   // charges placed on an ordinary
   if (group.placement && group.placement.startsWith("on:")) {
     const g = ctx.ordinaryGeo?.[group.placement.slice(3)];
-    if (g?.on) return sc(onOrdinary(g.on, n, ctx));
+    if (g?.on) return sc(onOrdinary(g.on, n, ctx, group));
   }
 
   if (arr === "semy") return semy(ctx, scale);
@@ -251,7 +269,7 @@ export function arrangeGroup(group, ctx) {
     }
     case "in-orle": {
       const inset = ref * 0.1;
-      const { pts, perim, angles } = orlePoints(n, { ...ctx, field }, inset);
+      const { pts, perim, angles } = orlePoints(n, { ...ctx, field }, inset, !!group.reverse);
       const s = Math.min((perim / n) * 0.62, ref * 0.16);
       slots = pts.map(([x, y], i) => ({ x, y, s, a: angles[i] }));
       break;
@@ -260,7 +278,7 @@ export function arrangeGroup(group, ctx) {
       const r = Math.min(field.w, field.h) * 0.3;
       const s = Math.min(((2 * Math.PI * r) / n) * 0.7, ref * 0.2);
       slots = Array.from({ length: n }, (_, i) => {
-        const a = -Math.PI / 2 + (i * 2 * Math.PI) / n;
+        const a = -Math.PI / 2 + ((i + (group.reverse ? 0.5 : 0)) * 2 * Math.PI) / n;
         return { x: ctx.fx + Math.cos(a) * r, y: ctx.fy + Math.sin(a) * r, s, a: outwardAngle(Math.cos(a), Math.sin(a)) };
       });
       break;
@@ -292,7 +310,7 @@ function pad(b, f) {
   return { x: b.x + p, y: b.y + p, w: Math.max(1, b.w - 2 * p), h: Math.max(1, b.h - 2 * p) };
 }
 
-function onOrdinary(on, n, ctx) {
+function onOrdinary(on, n, ctx, group = {}) {
   const ref = ctx.ref;
   switch (on.flow) {
     case "row":
@@ -332,7 +350,7 @@ function onOrdinary(on, n, ctx) {
       return pts.map(([x, y]) => ({ x, y, s }));
     }
     case "orle": {
-      const { pts, perim, angles } = orlePoints(n, { ...ctx, field: { x: 0, y: 0, w: ctx.W, h: ctx.H } }, on.orle.inset);
+      const { pts, perim, angles } = orlePoints(n, { ...ctx, field: { x: 0, y: 0, w: ctx.W, h: ctx.H } }, on.orle.inset, !!group.reverse);
       const s = Math.min((perim / n) * 0.55, on.orle.inset * 1.7);
       const maxS = on.orle.width ? Math.min((perim / n) * 0.9, on.orle.width * 0.95) : undefined;
       return pts.map(([x, y], i) => ({ x, y, s, maxS, a: angles[i] }));

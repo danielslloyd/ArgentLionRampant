@@ -146,6 +146,11 @@ function renderLeft() {
       select(RATIOS.map(([w, h]) => [`${w}:${h}`, `${h}:${w} (${(w / h).toFixed(2)})`]), d.ratio.join(":"), (v) => change((x) => { x.ratio = v.split(":").map(Number); }), { id: "ratio" })));
   }
 
+  if (d.shape === "gonfalon") {
+    shapeSec.append(el("div", { class: "row" }, el("label", { for: "gpoints" }, "Points"),
+      el("input", { id: "gpoints", type: "number", min: 1, max: 12, value: d.points || 3, onchange: (e) => change((x) => { x.points = Math.max(1, Math.min(12, Math.round(+e.target.value) || 3)); }) })));
+  }
+
   const f = d.field;
   const divs = m.divisions.filter((k) => DIVISIONS[k]);
   const fieldSec = el("section", { class: "section" }, el("h2", {}, "Field"));
@@ -181,9 +186,19 @@ function renderLeft() {
   const finishSec = el("section", { class: "section" }, el("h2", {}, "Finish"),
     el("div", { class: "row" }, el("label", { for: "rend" }, "Colours"), select([["vivid", "Vivid (modern)"], ["medieval", "Medieval pigments"]], d.rendition, (v) => change((x) => { x.rendition = v; }), { id: "rend" })),
     el("label", { class: "hint", style: { display: "flex", gap: "6px", alignItems: "center" } }, el("input", { type: "checkbox", checked: !!d.outline, onchange: (e) => change((x) => { x.outline = e.target.checked; }) }), "Black outlines on charges and ordinaries"),
+    d.outline ? el("div", { class: "row" }, el("label", { for: "oweight" }, "Outline weight"), el("input", { id: "oweight", type: "range", min: 0.25, max: 4, step: 0.05, value: d.outlineWeight ?? 1, title: "Weight of every outline; a layer can set its own in the inspector", oninput: (e) => change((x) => { x.outlineWeight = +e.target.value; }, { kind: "canvas", mergeKey: "oweight" }), onchange: () => renderPanels() })) : null,
     el("label", { class: "hint", style: { display: "flex", gap: "6px", alignItems: "center" } }, el("input", { type: "checkbox", checked: d.finish === "gloss", onchange: (e) => change((x) => { x.finish = e.target.checked ? "gloss" : "flat"; }) }), "Shield shading"),
     el("div", { class: "row" }, el("label", { for: "dname" }, "Name"), el("input", { id: "dname", class: "sel", placeholder: "e.g. House Varn", value: d.name || "", onchange: (e) => change((x) => { x.name = e.target.value; }) })));
   left.replaceChildren(shapeSec, fieldSec, finishSec);
+}
+
+// A layer's own outline weight: follows the design's until moved, "Reset" goes back to following it.
+function outlineRow(l, d, set, row, prefix) {
+  const own = l.outlineWeight !== undefined && l.outlineWeight !== null;
+  const id = prefix + "-oweight";
+  return row("Outline", el("span", { style: { display: "flex", gap: "6px", alignItems: "center" } },
+    el("input", { id, type: "range", min: 0, max: 4, step: 0.05, value: own ? l.outlineWeight : d.outlineWeight ?? 1, title: own ? "This layer's own outline weight" : "Following the design's outline weight", oninput: (e) => set((t) => { t.outlineWeight = +e.target.value; }, { kind: "canvas", mergeKey: "lw" + l.id }), onchange: () => renderPanels() }),
+    own ? el("button", { class: "btn small", title: "Follow the design's outline weight again", onclick: () => set((t) => { delete t.outlineWeight; }) }, "Reset") : null), id);
 }
 
 function defaultSecondTincture(existing) {
@@ -377,6 +392,7 @@ function renderInspector() {
     sec.append(row("Tincture", tincturePicker({ value: l.tincture, mode: d.mode, rendition: d.rendition, allowCounter: party, onPick: (v, cont) => set((t) => { t.tincture = v; }, { mergeKey: cont ? "ot" : null }) })));
     if (!["canton", "quarter", "label", "flaunches", "hoist-triangle", "y-pall", "orle"].includes(l.type)) sec.append(row("Line", select(m.lines.map((k) => [k, LINES[k].label]), l.line || "straight", (v) => set((t) => { t.line = v; }), { id: "o-line" }), "o-line"));
     sec.append(row("Size", el("input", { id: "o-size", type: "range", min: 0.4, max: 2, step: 0.05, value: l.size ?? 1, oninput: (e) => set((t) => { t.size = +e.target.value; }, { kind: "canvas", mergeKey: "osize" + l.id }) }), "o-size"));
+    if (d.outline) sec.append(outlineRow(l, d, set, row, "o"));
     if (ORDINARIES[l.type]?.count) sec.append(row(l.type === "label" ? "Points" : "Number", el("input", { id: "o-count", type: "number", min: 1, max: 7, value: l.count || ORDINARIES[l.type].count, onchange: (e) => set((t) => { t.count = Math.max(1, Math.min(7, +e.target.value)); }) }), "o-count"));
     if (l.type === "nordic-cross" || (l.type === "cross" && !geometryContext(d).shield)) sec.append(row("Crossing", el("input", { id: "o-off", type: "range", min: 0.2, max: 0.6, step: 0.005, value: l.offsetX ?? (l.type === "nordic-cross" ? 0.375 : 0.5), oninput: (e) => set((t) => { t.offsetX = +e.target.value; }, { kind: "canvas", mergeKey: "ooff" + l.id }) }), "o-off"));
     if (["canton", "quarter", "stripe"].includes(l.type)) sec.append(el("label", { class: "hint", style: { display: "flex", gap: "6px" } }, el("input", { type: "checkbox", checked: !!l.sinister, onchange: (e) => set((t) => { t.sinister = e.target.checked; }) }), l.type === "stripe" ? "Run the other way (sinister)" : "Sinister side (fly)"));
@@ -397,8 +413,10 @@ function renderInspector() {
     sec.append(row("Placed", select(onOpts, l.placement || "field", (v) => set((t) => { t.placement = v; if (t.arrangement === "free") t.arrangement = "auto"; }), { id: "c-place" }), "c-place"));
     sec.append(row("Arrangement", select(Object.entries(ARRANGEMENTS).map(([k, v]) => [k, v.label]), l.arrangement || "auto", (v) => set((t) => { t.arrangement = v; }), { id: "c-arr" }), "c-arr"));
     sec.append(row("Size", el("input", { id: "c-size", type: "range", min: 0.3, max: 2, step: 0.05, value: l.size ?? 1, oninput: (e) => set((t) => { t.size = +e.target.value; }, { kind: "canvas", mergeKey: "csize" + l.id }) }), "c-size"));
+    if (d.outline) sec.append(outlineRow(l, d, set, row, "c"));
     sec.append(row("Rotation", select([[0, "Upright"], [45, "Bendwise (45°)"], [90, "Fesswise (90°)"], [180, "Inverted (180°)"], [270, "270°"], [315, "Bendwise sinister"]], l.rotation || 0, (v) => set((t) => { t.rotation = +v; }), { id: "c-rot" }), "c-rot"));
     if (ringed(d, l)) sec.append(row("Facing", select([["upright", "Upright"], ["out", "Outward (tops to the edge)"], ["in", "Inward (tops to the centre)"]], l.facing || "upright", (v) => set((t) => { t.facing = v; }), { id: "c-face" }), "c-face"));
+    if (ringed(d, l)) sec.append(el("label", { class: "hint", style: { display: "flex", gap: "6px" }, title: "Turn the ring half a step: an odd number starts at the bottom instead of the top, an even number moves into the gaps. Two layers, one reversed, alternate." }, el("input", { type: "checkbox", checked: !!l.reverse, onchange: (e) => set((t) => { t.reverse = e.target.checked; }) }), "Reverse (into the gaps)"));
     sec.append(el("label", { class: "hint", style: { display: "flex", gap: "6px" } }, el("input", { type: "checkbox", checked: !!l.flip, onchange: (e) => set((t) => { t.flip = e.target.checked; }) }), "Face sinister (contourné)"));
     if (c?.source?.kind === "commons") sec.append(el("p", { class: "hint", html: `Artwork: <a href="${c.source.descUrl}" target="_blank" rel="noopener">${c.source.file}</a> by ${c.source.author}, ${c.source.license}` }));
     else sec.append(el("p", { class: "hint", text: "Original drawing for this project (MIT)." }));
