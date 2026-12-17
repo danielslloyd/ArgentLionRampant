@@ -1,7 +1,8 @@
 // Render a document to an SVG string. Pure (no DOM), so it runs in the browser, in tests and in
 // export. Commons charge templates must be loaded first (charges/index.js ensureLoaded); missing
 // ones draw as a dashed placeholder.
-import { outlinePath, widthAt } from "../geometry/shapes.js";
+import { outlinePath } from "../geometry/shapes.js";
+import { outlinePolygon, insetPolygons } from "../geometry/outline.js";
 import { divisionParts, divisionSlots } from "../geometry/divisions.js";
 import { ordinaryGeometry, fieldFrame, FRAME_ORDINARIES } from "../geometry/ordinaries.js";
 import { regionPath, region } from "../geometry/regions.js";
@@ -15,65 +16,15 @@ import { getCharge, templateFor } from "../charges/index.js";
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
 const r1 = (n) => Math.round(n * 10) / 10;
 
-// Outline of the shape as a polygon (clockwise), used for bordures, orles and arrangements.
-export function contour(ctx, steps = 90) {
-  const { W, H, shape } = ctx;
-  if (!ctx.shield && (shape === "rect" || shape === "gonfalon")) return [[0, 0], [W, 0], [W, H], [0, H]];
-  const right = [], left = [];
-  for (let i = 0; i <= steps; i++) {
-    const y = (H * i) / steps;
-    const [a, b] = widthAt(shape, W, H, Math.min(H - 0.01, Math.max(0.01, y)));
-    right.push([b, y]); left.push([a, y]);
-  }
-  return [...right, ...left.reverse()];
+// Outline of the shape as a dense clockwise polygon, used for bordures, orles and arrangements.
+export function contour(ctx) {
+  return outlinePolygon(ctx.shape, ctx.W, ctx.H);
 }
 
-export function offsetPolygon(pts, d) {
-  // inward offset for a clockwise polygon (screen space): inward normal is (-ty, tx)... computed per vertex
-  const n = pts.length;
-  const out = [];
-  for (let i = 0; i < n; i++) {
-    const p0 = pts[(i - 1 + n) % n], p1 = pts[i], p2 = pts[(i + 1) % n];
-    const e1 = norm2([p1[0] - p0[0], p1[1] - p0[1]]), e2 = norm2([p2[0] - p1[0], p2[1] - p1[1]]);
-    const n1 = [-e1[1], e1[0]], n2 = [-e2[1], e2[0]];
-    let nx = n1[0] + n2[0], ny = n1[1] + n2[1];
-    const l = Math.hypot(nx, ny) || 1;
-    nx /= l; ny /= l;
-    const cos = Math.max(0.35, nx * n1[0] + ny * n1[1]);
-    out.push([p1[0] + (nx * d) / cos, p1[1] + (ny * d) / cos]);
-  }
-  return out;
-}
-function norm2(v) { const l = Math.hypot(v[0], v[1]) || 1; return [v[0] / l, v[1] / l]; }
-
-// Contour inset by d perpendicular to the outline, built row by row from widthAt so it never
-// crosses itself at a pointed base. Rows where the inset leaves no width are dropped.
-export function insetContour(ctx, d, steps = 120) {
-  const { W, H, shape } = ctx;
-  if (!ctx.shield && (shape === "rect" || shape === "gonfalon" || shape === "swallowtail" || shape === "burgee")) {
-    return [[d, d], [W - d, d], [W - d, H - d], [d, H - d]];
-  }
-  // A point is inside the inset when a disc of radius d around it fits in the outline: for each row
-  // take the tightest flank over the rows the disc spans.
-  const wAt = (y) => widthAt(shape, W, H, Math.min(H - 0.01, Math.max(0.01, y)));
-  const right = [], left = [];
-  const K = 10;
-  for (let i = 0; i <= steps; i++) {
-    const y = d + ((H - 2 * d) * i) / steps;
-    let r = Infinity, l = -Infinity;
-    for (let k = -K; k <= K; k++) {
-      const dy = (d * k) / K;
-      const dx = Math.sqrt(Math.max(0, d * d - dy * dy));
-      const [a, b] = wAt(y + dy);
-      r = Math.min(r, b - dx);
-      l = Math.max(l, a + dx);
-    }
-    if (r - l > 0.5) { right.push([r, y]); left.push([l, y]); }
-  }
-  return [...right, ...left.reverse()];
-}
-function dedupe(pts, eps = 0.5) {
-  return pts.filter((p, i) => i === 0 || Math.hypot(p[0] - pts[i - 1][0], p[1] - pts[i - 1][1]) > eps);
+// The outline offset inward by d, following every curve, notch and tail: one or more clockwise
+// polygons, largest first.
+export function insetContours(ctx, d) {
+  return insetPolygons(contour(ctx), d, ctx.W);
 }
 
 class Defs {
@@ -251,17 +202,16 @@ function ordinaryPaths(l, geo, ctx) {
   if (!geo) return [];
   const ref = ctx.ref;
   if (geo.frame?.inset !== undefined && l.type === "bordure") {
-    const outer = dedupe(contour(ctx));
-    const innerPts = dedupe(insetContour(ctx, geo.frame.inset));
-    let inner;
-    if (l.line && l.line !== "straight") inner = polyPath(styleEdge([...innerPts, innerPts[0]], l.line, ref, { flip: true }), true);
-    else inner = polyPath(innerPts, true);
-    const outerBig = offsetPolygon(outer, -ref * 0.05);
-    return [{ d: polyPath(outerBig, true) + inner, evenodd: true }];
+    // a frame well outside the shape (the shape's clip trims it) with the inset outline cut out
+    const P = ref * 0.05;
+    const frame = polyPath([[-P, -P], [ctx.W + P, -P], [ctx.W + P, ctx.H + P], [-P, ctx.H + P]], true);
+    const styled = l.line && l.line !== "straight";
+    const holes = insetContours(ctx, geo.frame.inset).map((pts) => polyPath(styled ? styleEdge([...pts, pts[0]], l.line, ref, { flip: true }) : pts, true));
+    return [{ d: frame + holes.join(""), evenodd: true }];
   }
   if (geo.strokeInset) {
-    const a = insetContour(ctx, geo.strokeInset.inset), b = insetContour(ctx, geo.strokeInset.inset + geo.strokeInset.width);
-    return [{ d: polyPath(dedupe(a), true) + polyPath(dedupe(b), true), evenodd: true }];
+    const a = insetContours(ctx, geo.strokeInset.inset), b = insetContours(ctx, geo.strokeInset.inset + geo.strokeInset.width);
+    return [{ d: [...a, ...b].map((pts) => polyPath(pts, true)).join(""), evenodd: true }];
   }
   if (geo.paths) return geo.paths.map((d) => ({ d }));
   // "embattled" crenellates only the upper edge of a fess, bend or chevron (both edges would be

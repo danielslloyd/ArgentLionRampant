@@ -113,6 +113,12 @@ function cubicXAtY(p0, p1, p2, p3, y) {
   return cub(p0[0], p1[0], p2[0], p3[0], lo);
 }
 
+// Lowest y of the shape's body: below it only a small point or tail hangs (the French shield's
+// point), which charges should not be squeezed into.
+export function bodyBottom(shape, H) {
+  return shape === "french" ? H * 0.92 : H;
+}
+
 // x on a quadratic Bézier whose y does not decrease, found by bisection.
 function quadXAtY(p0, p1, p2, y) {
   const q = (a, b, c, t) => (1 - t) ** 2 * a + 2 * (1 - t) * t * b + t * t * c;

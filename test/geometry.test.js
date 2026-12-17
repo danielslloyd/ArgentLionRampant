@@ -3,7 +3,8 @@ import { styleEdge } from "../src/geometry/lines.js";
 import { arrangeGroup, rowPattern } from "../src/geometry/arrange.js";
 import { createDoc, ordinaryLayer, chargeLayer } from "../src/model.js";
 import { layout } from "../src/render/svg.js";
-import { widthAt } from "../src/geometry/shapes.js";
+import { widthAt, shapeSize, SHAPES } from "../src/geometry/shapes.js";
+import { outlinePolygon, insetPolygons } from "../src/geometry/outline.js";
 
 describe("geometry", () => {
   it("lines of partition keep their endpoints", () => {
@@ -55,6 +56,34 @@ describe("geometry", () => {
     const [a, b] = widthAt("french", 600, 700, 700 * 0.96);
     expect(b - a).toBeLessThan(600 * 0.1);
     expect((a + b) / 2).toBeCloseTo(300);
+  });
+  it("bordure inner edges keep the bordure's width all round every shape", () => {
+    const segDist = (p, a, b) => {
+      const vx = b[0] - a[0], vy = b[1] - a[1], l2 = vx * vx + vy * vy || 1;
+      const f = Math.max(0, Math.min(1, ((p[0] - a[0]) * vx + (p[1] - a[1]) * vy) / l2));
+      return Math.hypot(a[0] + vx * f - p[0], a[1] + vy * f - p[1]);
+    };
+    for (const shape of Object.keys(SHAPES)) {
+      const { W, H } = shapeSize(shape, [3, 2]);
+      const outline = outlinePolygon(shape, W, H);
+      const d = W * 0.1;
+      const inner = insetPolygons(outline, d, W);
+      expect(inner.length, shape).toBeGreaterThan(0);
+      for (const poly of inner) {
+        for (const p of poly) {
+          let m = Infinity;
+          for (let i = 0; i < outline.length; i++) m = Math.min(m, segDist(p, outline[i], outline[(i + 1) % outline.length]));
+          expect(Math.abs(m - d), shape).toBeLessThan(1);
+        }
+      }
+    }
+  });
+  it("charges under a chief on a French shield keep their size", () => {
+    const d = createDoc("strict");
+    d.shape = "french";
+    d.layers.push(ordinaryLayer("chief", "or"), chargeLayer("mullet", "argent", { count: 3 }));
+    const L = layout(d);
+    for (const p of L.charges[d.layers[1].id]) expect(p.s).toBeGreaterThan(L.ctx.ref * 0.2);
   });
   it("charges between a fess go two above and one below", () => {
     const d = createDoc("strict");

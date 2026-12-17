@@ -6,6 +6,10 @@ All code, the heraldic geometry (field divisions, ordinaries, lines of partition
 charge whose source is "original" in the app were written or drawn for this project and are
 released under the MIT licence (see `LICENSE`).
 
+## Libraries
+
+- [Clipper](https://sourceforge.net/projects/jsclipper/) (`clipper-lib`, Angus Johnson and Timo Kähkönen, Boost Software License 1.0) offsets shield and flag outlines for bordures and orles.
+
 ## Wikimedia Commons charges
 
 The charges below are curated from Wikimedia Commons, mostly from the *Coa Illustration* series

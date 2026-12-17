@@ -14,6 +14,7 @@
     "assets:credits": "node tools/write-credits.mjs"
   },
   "dependencies": {
+    "clipper-lib": "^6.4.2",
     "jszip": "^3.10.2",
     "three": "^0.187.0"
   },
