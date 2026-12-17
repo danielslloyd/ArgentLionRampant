@@ -28,6 +28,34 @@ describe("geometry", () => {
       expect(p.x + p.s / 2).toBeLessThanOrEqual(b + 1);
     }
   });
+  it("charges on a bordure stay inside every shield, even at full size", () => {
+    for (const shape of ["heater", "french", "iberian", "kite", "lozenge", "oval"]) {
+      for (const count of [5, 8, 12]) {
+        const d = createDoc("strict");
+        d.shape = shape;
+        const b = ordinaryLayer("bordure", "or");
+        d.layers.push(b, chargeLayer("quatrefoil", "vert", { count, size: 2, placement: "on:" + b.id }));
+        const L = layout(d);
+        const { W, H } = L.ctx;
+        for (const p of L.charges[d.layers[1].id]) {
+          // the disc the charge fits in must sit inside the outline
+          const r = p.s / 2 * 0.95;
+          for (let k = -6; k <= 6; k++) {
+            const dy = (r * k) / 6, dx = Math.sqrt(r * r - dy * dy);
+            const [a, bb] = widthAt(shape, W, H, Math.min(H - 0.01, Math.max(0.01, p.y + dy)));
+            expect(p.x - dx, `${shape} x${count}`).toBeGreaterThanOrEqual(a - 1);
+            expect(p.x + dx, `${shape} x${count}`).toBeLessThanOrEqual(bb + 1);
+          }
+        }
+      }
+    }
+  });
+  it("the French shield narrows to its point", () => {
+    expect(widthAt("french", 600, 700, 700 * 0.5)).toEqual([0, 600]);
+    const [a, b] = widthAt("french", 600, 700, 700 * 0.96);
+    expect(b - a).toBeLessThan(600 * 0.1);
+    expect((a + b) / 2).toBeCloseTo(300);
+  });
   it("charges between a fess go two above and one below", () => {
     const d = createDoc("strict");
     const f = ordinaryLayer("fess", "or");

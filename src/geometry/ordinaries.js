@@ -298,7 +298,7 @@ export function ordinaryGeometry(o, ctx) {
       const b = ref * def.size * k;
       out.stroke = { width: b * 2 }; // drawn as a stroke along the outline, clipped to the shape
       out.frame = { inset: b };
-      out.on = { orle: { inset: b / 2 }, flow: "orle" };
+      out.on = { orle: { inset: b / 2, width: b }, flow: "orle" };
       break;
     }
     case "orle": {

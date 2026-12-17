@@ -113,6 +113,17 @@ function cubicXAtY(p0, p1, p2, p3, y) {
   return cub(p0[0], p1[0], p2[0], p3[0], lo);
 }
 
+// x on a quadratic Bézier whose y does not decrease, found by bisection.
+function quadXAtY(p0, p1, p2, y) {
+  const q = (a, b, c, t) => (1 - t) ** 2 * a + 2 * (1 - t) * t * b + t * t * c;
+  let lo = 0, hi = 1;
+  for (let i = 0; i < 26; i++) {
+    const mid = (lo + hi) / 2;
+    if (q(p0[1], p1[1], p2[1], mid) < y) lo = mid; else hi = mid;
+  }
+  return q(p0[0], p1[0], p2[0], hi);
+}
+
 // Horizontal extent of the outline at height y, sampled from the path geometry analytically
 // where easy and by approximation elsewhere. Used to keep arranged charges inside shields.
 export function widthAt(shape, W, H, y) {
@@ -131,8 +142,15 @@ export function widthAt(shape, W, H, y) {
       const half = clamp(x - W / 2);
       return [W / 2 - half, W / 2 + half];
     }
-    case "french":
-      return y <= H * 0.9 ? [0, W] : [W * 0.3, W * 0.7];
+    case "french": {
+      // straight flanks, a rounded corner into the flat base, then a small ogee point (see outlinePath)
+      if (y <= H * 0.84) return [0, W];
+      let x;
+      if (y <= H * 0.92) x = quadXAtY([W, H * 0.84], [W, H * 0.92], [W * 0.92, H * 0.92], y);
+      else x = quadXAtY([W * 0.6, H * 0.92], [W * 0.52, H * 0.92], [W / 2, H], y);
+      const half = clamp(x - W / 2);
+      return [W / 2 - half, W / 2 + half];
+    }
     case "iberian": {
       const top = H - W / 2;
       if (y <= top) return [0, W];
