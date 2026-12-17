@@ -102,6 +102,16 @@ function along(p0, p1, n, maxS) {
   return out;
 }
 
+// Rotation in degrees (SVG, clockwise) that turns a charge's top towards the direction (nx, ny).
+const outwardAngle = (nx, ny) => Math.round(((Math.atan2(nx, -ny) * 180) / Math.PI) * 10) / 10;
+
+// Extra rotation for a slot from the layer's "facing" (charges in a ring or round the edge can
+// have their tops turned to face out of, or into, the middle).
+export function facingRotation(facing, slot) {
+  if (slot?.a === undefined || !facing || facing === "upright") return 0;
+  return ((facing === "in" ? slot.a + 180 : slot.a) % 360 + 360) % 360;
+}
+
 // Points around the inside of the outline, starting at the middle of the chief and going
 // clockwise. The path is the outline (cut to the field) offset inward by `inset`, so it follows
 // curves, notches and tails and keeps charges centred on a bordure.
@@ -128,16 +138,25 @@ function orlePoints(n, ctx, inset) {
     const dist = Math.hypot(a[0] + vx * f - tx, a[1] + vy * f - ty);
     if (dist < best - 1e-6) { best = dist; start = cum[i] + f * (cum[i + 1] - cum[i]); }
   }
-  const pts = [];
-  for (let k = 0; k < n; k++) {
-    const s = (start + (k * L) / n) % L;
+  const at = (s) => {
+    s = ((s % L) + L) % L;
     let i = 1;
     while (i < cum.length - 1 && cum[i] < s) i++;
     const a = samples[i - 1], b = samples[i % samples.length];
     const f = (s - cum[i - 1]) / ((cum[i] - cum[i - 1]) || 1);
-    pts.push([a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f]);
+    return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f];
+  };
+  const pts = [], angles = [];
+  // the path runs clockwise on screen, so the outward normal of a tangent (tx, ty) is (ty, -tx);
+  // the tangent is taken across a short span so a corner gives the bisecting direction
+  const span = Math.min(L * 0.03, (L / n) * 0.4);
+  for (let k = 0; k < n; k++) {
+    const s = start + (k * L) / n;
+    pts.push(at(s));
+    const a = at(s - span), b = at(s + span);
+    angles.push(outwardAngle(b[1] - a[1], -(b[0] - a[0])));
   }
-  return { pts, perim: L };
+  return { pts, perim: L, angles };
 }
 
 /**
@@ -232,9 +251,9 @@ export function arrangeGroup(group, ctx) {
     }
     case "in-orle": {
       const inset = ref * 0.1;
-      const { pts, perim } = orlePoints(n, { ...ctx, field }, inset);
+      const { pts, perim, angles } = orlePoints(n, { ...ctx, field }, inset);
       const s = Math.min((perim / n) * 0.62, ref * 0.16);
-      slots = pts.map(([x, y]) => ({ x, y, s }));
+      slots = pts.map(([x, y], i) => ({ x, y, s, a: angles[i] }));
       break;
     }
     case "in-annulo": {
@@ -242,7 +261,7 @@ export function arrangeGroup(group, ctx) {
       const s = Math.min(((2 * Math.PI * r) / n) * 0.7, ref * 0.2);
       slots = Array.from({ length: n }, (_, i) => {
         const a = -Math.PI / 2 + (i * 2 * Math.PI) / n;
-        return { x: ctx.fx + Math.cos(a) * r, y: ctx.fy + Math.sin(a) * r, s };
+        return { x: ctx.fx + Math.cos(a) * r, y: ctx.fy + Math.sin(a) * r, s, a: outwardAngle(Math.cos(a), Math.sin(a)) };
       });
       break;
     }
@@ -313,10 +332,10 @@ function onOrdinary(on, n, ctx) {
       return pts.map(([x, y]) => ({ x, y, s }));
     }
     case "orle": {
-      const { pts, perim } = orlePoints(n, { ...ctx, field: { x: 0, y: 0, w: ctx.W, h: ctx.H } }, on.orle.inset);
+      const { pts, perim, angles } = orlePoints(n, { ...ctx, field: { x: 0, y: 0, w: ctx.W, h: ctx.H } }, on.orle.inset);
       const s = Math.min((perim / n) * 0.55, on.orle.inset * 1.7);
       const maxS = on.orle.width ? Math.min((perim / n) * 0.9, on.orle.width * 0.95) : undefined;
-      return pts.map(([x, y]) => ({ x, y, s, maxS }));
+      return pts.map(([x, y], i) => ({ x, y, s, maxS, a: angles[i] }));
     }
     default:
       return [];

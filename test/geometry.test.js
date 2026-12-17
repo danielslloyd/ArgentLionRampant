@@ -125,3 +125,29 @@ describe("geometry", () => {
   });
   void arrangeGroup;
 });
+
+describe("facing in or out", () => {
+  it("turns charges on a bordure and in annulo to face out of or into the centre", async () => {
+    const { facingRotation } = await import("../src/geometry/arrange.js");
+    const { chargeBlazon } = await import("../src/blazon.js");
+    const d = createDoc("strict");
+    const b = ordinaryLayer("bordure", "or");
+    const c = chargeLayer("cross-pattee", "gules", { count: 8, placement: "on:" + b.id, facing: "out" });
+    d.layers.push(b, c);
+    const slots = layout(d).charges[c.id];
+    // the first charge sits at the middle of the chief: upright when facing out, inverted facing in
+    expect(Math.min(facingRotation("out", slots[0]), 360 - facingRotation("out", slots[0]))).toBeLessThan(1);
+    expect(Math.round(facingRotation("in", slots[0]))).toBe(180);
+    // a charge on the dexter flank (left of the picture, x < centre) has its top turned left
+    const left = slots.find((p) => p.x < layout(d).ctx.W * 0.1 && Math.abs(p.y - layout(d).ctx.H * 0.4) < layout(d).ctx.H * 0.2);
+    expect(left).toBeTruthy();
+    expect(facingRotation("out", left)).toBeGreaterThan(225);
+    expect(facingRotation("upright", slots[0])).toBe(0);
+    const ring = chargeLayer("mullet", "or", { count: 4, arrangement: "in-annulo", facing: "out" });
+    const d2 = createDoc("strict");
+    d2.layers.push(ring);
+    const rs = layout(d2).charges[ring.id];
+    expect(rs.map((p) => Math.round(facingRotation("out", p)))).toEqual([0, 90, 180, 270]);
+    expect(chargeBlazon(ring, "strict")).toContain("their tops to the edge");
+  });
+});

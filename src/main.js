@@ -18,7 +18,13 @@ import { SHAPES, RATIOS, isShield } from "./geometry/shapes.js";
 import { DIVISIONS, divisionSlots } from "./geometry/divisions.js";
 import { ORDINARIES } from "./geometry/ordinaries.js";
 import { LINES } from "./geometry/lines.js";
-import { ARRANGEMENTS } from "./geometry/arrange.js";
+import { ARRANGEMENTS, facingRotation } from "./geometry/arrange.js";
+
+// Charges set round a ring or along the edge, which can be turned to face in or out.
+function ringed(d, l) {
+  if (l.placement?.startsWith("on:")) return ["bordure", "orle"].includes(d.layers.find((o) => o.id === l.placement.slice(3))?.type);
+  return ["in-orle", "in-annulo"].includes(l.arrangement);
+}
 import { getCharge, ensureLoaded, chargesFor } from "./charges/index.js";
 import { isHex, tinctureName } from "./tinctures.js";
 
@@ -259,7 +265,7 @@ canvasWrap.addEventListener("pointermove", (e) => {
     if (!l) return;
     if (l.arrangement !== "free") {
       const slots = layout(d).charges[l.id] || [];
-      l.positions = slots.map((p) => ({ x: p.x / ctx.W, y: p.y / ctx.H, s: p.s / ctx.ref / (l.size || 1) }));
+      l.positions = slots.map((p) => ({ x: p.x / ctx.W, y: p.y / ctx.H, s: p.s / ctx.ref / (l.size || 1), r: facingRotation(l.facing, p) }));
       l.arrangement = "free";
     }
     const p = l.positions[drag.index];
@@ -392,6 +398,7 @@ function renderInspector() {
     sec.append(row("Arrangement", select(Object.entries(ARRANGEMENTS).map(([k, v]) => [k, v.label]), l.arrangement || "auto", (v) => set((t) => { t.arrangement = v; }), { id: "c-arr" }), "c-arr"));
     sec.append(row("Size", el("input", { id: "c-size", type: "range", min: 0.3, max: 2, step: 0.05, value: l.size ?? 1, oninput: (e) => set((t) => { t.size = +e.target.value; }, { kind: "canvas", mergeKey: "csize" + l.id }) }), "c-size"));
     sec.append(row("Rotation", select([[0, "Upright"], [45, "Bendwise (45°)"], [90, "Fesswise (90°)"], [180, "Inverted (180°)"], [270, "270°"], [315, "Bendwise sinister"]], l.rotation || 0, (v) => set((t) => { t.rotation = +v; }), { id: "c-rot" }), "c-rot"));
+    if (ringed(d, l)) sec.append(row("Facing", select([["upright", "Upright"], ["out", "Outward (tops to the edge)"], ["in", "Inward (tops to the centre)"]], l.facing || "upright", (v) => set((t) => { t.facing = v; }), { id: "c-face" }), "c-face"));
     sec.append(el("label", { class: "hint", style: { display: "flex", gap: "6px" } }, el("input", { type: "checkbox", checked: !!l.flip, onchange: (e) => set((t) => { t.flip = e.target.checked; }) }), "Face sinister (contourné)"));
     if (c?.source?.kind === "commons") sec.append(el("p", { class: "hint", html: `Artwork: <a href="${c.source.descUrl}" target="_blank" rel="noopener">${c.source.file}</a> by ${c.source.author}, ${c.source.license}` }));
     else sec.append(el("p", { class: "hint", text: "Original drawing for this project (MIT)." }));
