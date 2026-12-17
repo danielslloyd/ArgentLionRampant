@@ -121,20 +121,21 @@ const fromPath = (p) => p.map((q) => [q.X / S, q.Y / S]);
 
 /**
  * The region inside `pts` at least `d` from its edge, as clockwise polygons (several when a narrow
- * neck pinches it apart, none when nothing is left). Corners are rounded, as a true offset is.
+ * neck pinches it apart, none when nothing is left). Inner corners stay pointed unless `round`
+ * (styled edges such as engrailed need room to turn a corner).
  * `clip` (optional) is a rectangle {x, y, w, h} the outline is cut to first.
  */
 const insetCache = new Map();
-export function insetPolygons(pts, d, W, clip = null) {
-  const key = `${pts.length}:${pts[0]}:${pts[1]}:${pts[Math.floor(pts.length / 2)]}:${d}:${W}:${clip ? [clip.x, clip.y, clip.w, clip.h] : ""}`;
+export function insetPolygons(pts, d, W, clip = null, round = false) {
+  const key = `${pts.length}:${pts[0]}:${pts[1]}:${pts[Math.floor(pts.length / 2)]}:${d}:${W}:${clip ? [clip.x, clip.y, clip.w, clip.h] : ""}:${round}`;
   if (!insetCache.has(key)) {
     if (insetCache.size > 200) insetCache.clear();
-    insetCache.set(key, computeInset(pts, d, W, clip));
+    insetCache.set(key, computeInset(pts, d, W, clip, round));
   }
   return insetCache.get(key);
 }
 
-function computeInset(pts, d, W, clip) {
+function computeInset(pts, d, W, clip, round) {
   let paths = [toPath(pts)];
   if (clip) {
     const c = new ClipperLib.Clipper();
@@ -144,8 +145,10 @@ function computeInset(pts, d, W, clip) {
     c.Execute(ClipperLib.ClipType.ctIntersection, out, ClipperLib.PolyFillType.pftNonZero, ClipperLib.PolyFillType.pftNonZero);
     paths = out;
   }
-  const co = new ClipperLib.ClipperOffset(2, 0.05 * S);
-  co.AddPaths(paths, ClipperLib.JoinType.jtRound, ClipperLib.EndType.etClosedPolygon);
+  // mitred joins: the inset of a notch or the gap between tails comes to a point, as the outline
+  // does (the limit only squares off spikes more than 8 widths long)
+  const co = new ClipperLib.ClipperOffset(8, 0.05 * S);
+  co.AddPaths(paths, round ? ClipperLib.JoinType.jtRound : ClipperLib.JoinType.jtMiter, ClipperLib.EndType.etClosedPolygon);
   const out = new ClipperLib.Paths();
   co.Execute(out, -d * S);
   return out

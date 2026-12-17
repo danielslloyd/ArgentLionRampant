@@ -69,11 +69,34 @@ describe("geometry", () => {
       const d = W * 0.1;
       const inner = insetPolygons(outline, d, W);
       expect(inner.length, shape).toBeGreaterThan(0);
+      const dist = (p) => {
+        let m = Infinity;
+        for (let i = 0; i < outline.length; i++) m = Math.min(m, segDist(p, outline[i], outline[(i + 1) % outline.length]));
+        return m;
+      };
       for (const poly of inner) {
-        for (const p of poly) {
-          let m = Infinity;
-          for (let i = 0; i < outline.length; i++) m = Math.min(m, segDist(p, outline[i], outline[(i + 1) % outline.length]));
-          expect(Math.abs(m - d), shape).toBeLessThan(1);
+        poly.forEach((p, i) => {
+          // corners may sit further in (mitred points), never closer; edges run exactly d inside
+          expect(dist(p), shape).toBeGreaterThan(d - 1);
+          const q = poly[(i + 1) % poly.length];
+          expect(Math.abs(dist([(p[0] + q[0]) / 2, (p[1] + q[1]) / 2]) - d), shape).toBeLessThan(1);
+        });
+      }
+    }
+  });
+  it("field charges on notched and tailed flags stay clear of the bordure", () => {
+    for (const shape of ["swallowtail", "gonfalon", "burgee"]) {
+      for (const count of [1, 3, 5]) {
+        const d = createDoc("strict");
+        d.shape = shape;
+        d.layers.push(ordinaryLayer("bordure", "argent"), chargeLayer("mullet", "or", { count }));
+        const L = layout(d);
+        const inner = insetPolygons(outlinePolygon(shape, L.ctx.W, L.ctx.H), L.ctx.field.x, L.ctx.W)[0];
+        for (const p of L.charges[d.layers[1].id]) {
+          for (const [x, y] of inner) {
+            const inside = Math.abs(x - p.x) < p.s / 2 - 1 && Math.abs(y - p.y) < p.s / 2 - 1;
+            expect(inside, `${shape} x${count}`).toBe(false);
+          }
         }
       }
     }

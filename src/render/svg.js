@@ -6,7 +6,7 @@ import { outlinePolygon, insetPolygons } from "../geometry/outline.js";
 import { divisionParts, divisionSlots } from "../geometry/divisions.js";
 import { ordinaryGeometry, fieldFrame, FRAME_ORDINARIES } from "../geometry/ordinaries.js";
 import { regionPath, region } from "../geometry/regions.js";
-import { polyPath, styleEdge } from "../geometry/lines.js";
+import { polyPath, styleEdge, LINES } from "../geometry/lines.js";
 import { arrangeGroup } from "../geometry/arrange.js";
 import { geometryContext } from "../model.js";
 import { TINCTURES, hexFor, inkFor, isHex } from "../tinctures.js";
@@ -23,8 +23,8 @@ export function contour(ctx) {
 
 // The outline offset inward by d, following every curve, notch and tail: one or more clockwise
 // polygons, largest first.
-export function insetContours(ctx, d) {
-  return insetPolygons(contour(ctx), d, ctx.W);
+export function insetContours(ctx, d, round = false) {
+  return insetPolygons(contour(ctx), d, ctx.W, null, round);
 }
 
 class Defs {
@@ -85,6 +85,22 @@ export function layout(doc) {
   const ords = doc.layers.filter((l) => l.kind === "ordinary" && !l.hidden);
   const frame = fieldFrame(ords, ctx);
   const g = { ...ctx, field: frame.field, fy: frame.fy, fyOriginal: ctx.fy };
+  // Charges on the field of a notched or tailed flag keep to its body, clear of the notch, the
+  // tails and the bordure that follows them.
+  let chargeField = null;
+  if (NOTCHED.has(ctx.shape)) {
+    // the bordure's width (0 without one), plus how far a styled inner edge reaches inward
+    const bordure = ords.find((o) => o.type === "bordure");
+    const inset = frame.field.x + (bordure && frame.field.x > 0 ? (LINES[bordure.line]?.amp || 0) * ctx.ref : 0);
+    const poly = inset > 0 ? insetContours(ctx, inset)[0] : contour(ctx);
+    // start from the shape's body (its charge box, which leaves out the notch and the tails) and
+    // the field inside any bordure or chief, then pull back from the corners of the bordure's
+    // inner edge where it follows the notch or the gaps between the tails
+    const f = frame.field, cb = ctx.chargeBox;
+    const x0 = Math.max(f.x, cb.x + inset), y0 = Math.max(f.y, cb.y + inset);
+    const x1 = Math.min(f.x + f.w, cb.x + cb.w), y1 = Math.min(f.y + f.h, cb.y + cb.h);
+    if (poly) chargeField = clearOfNotches({ x: x0, y: y0, w: x1 - x0, h: y1 - y0 }, poly);
+  }
   const ordinaryGeo = {};
   let principal = null;
   let avoid = null;
@@ -98,9 +114,28 @@ export function layout(doc) {
   for (const l of doc.layers) {
     if (l.kind !== "charge" || l.hidden) continue;
     const onOrd = l.placement?.startsWith("on:");
-    charges[l.id] = arrangeGroup(l, { ...g, ordinaryGeo, principal: onOrd ? null : principal, avoid: onOrd ? null : avoid });
+    const fieldCtx = chargeField && !onOrd ? { field: chargeField, fx: chargeField.x + chargeField.w / 2, fy: chargeField.y + chargeField.h / 2 } : {};
+    charges[l.id] = arrangeGroup(l, { ...g, ...fieldCtx, ordinaryGeo, principal: onOrd ? null : principal, avoid: onOrd ? null : avoid });
   }
   return { ctx: g, ordinaryGeo, principal, charges };
+}
+
+const NOTCHED = new Set(["swallowtail", "burgee", "gonfalon"]);
+
+// Shrink a box until no corner of the polygon pokes into it, moving whichever side gives up the
+// least area for each intruding corner (the right side for a swallowtail's notch, the base for the gaps
+// between a gonfalon's tails).
+function clearOfNotches(box, poly) {
+  let l = box.x, t = box.y, r = box.x + box.w, b = box.y + box.h;
+  const eps = 0.5;
+  for (const [x, y] of poly) {
+    if (x <= l + eps || x >= r - eps || y <= t + eps || y >= b - eps) continue;
+    // cost: the area each move gives up
+    const cost = [(x - l) * (b - t), (y - t) * (r - l), (r - x) * (b - t), (b - y) * (r - l)];
+    const side = cost.indexOf(Math.min(...cost));
+    if (side === 0) l = x; else if (side === 1) t = y; else if (side === 2) r = x; else b = y;
+  }
+  return { x: l, y: t, w: r - l, h: b - t };
 }
 
 export function renderDoc(doc, opts = {}) {
@@ -206,7 +241,7 @@ function ordinaryPaths(l, geo, ctx) {
     const P = ref * 0.05;
     const frame = polyPath([[-P, -P], [ctx.W + P, -P], [ctx.W + P, ctx.H + P], [-P, ctx.H + P]], true);
     const styled = l.line && l.line !== "straight";
-    const holes = insetContours(ctx, geo.frame.inset).map((pts) => polyPath(styled ? styleEdge([...pts, pts[0]], l.line, ref, { flip: true }) : pts, true));
+    const holes = insetContours(ctx, geo.frame.inset, styled).map((pts) => polyPath(styled ? styleEdge([...pts, pts[0]], l.line, ref, { flip: true }) : pts, true));
     return [{ d: frame + holes.join(""), evenodd: true }];
   }
   if (geo.strokeInset) {
