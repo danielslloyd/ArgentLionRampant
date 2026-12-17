@@ -1,6 +1,7 @@
 // Export: SVG (with credits in <metadata>), PNG at several sizes (flat or cloth), project JSON.
 import { renderDoc } from "../render/svg.js";
-import { svgToImage, drawCloth } from "../render/cloth.js";
+import { svgToImage, renderClothStill, hangFor } from "../render/cloth.js";
+import { isShield } from "../geometry/shapes.js";
 import { blazon } from "../blazon.js";
 import { getCharge, ensureLoaded, sourceCredit } from "../charges/index.js";
 import { download } from "./dom.js";
@@ -35,10 +36,9 @@ export async function pngBlob(doc, width = 1024, { cloth = false, type = "image/
   const svg = renderDoc(doc, { idPrefix: "p", width });
   const img = await svgToImage(svg);
   const w = width, h = Math.round((img.height / img.width) * width);
-  const canvas = document.createElement("canvas");
+  let canvas = document.createElement("canvas");
   if (cloth) {
-    canvas.width = w; canvas.height = Math.round(h * 1.1);
-    drawCloth(canvas.getContext("2d"), img, w, h, 1.2, { amp: 0.04 });
+    canvas = await renderClothStill(img, w, hangFor(doc, isShield(doc.shape)));
   } else {
     canvas.width = w; canvas.height = h;
     const ctx = canvas.getContext("2d");

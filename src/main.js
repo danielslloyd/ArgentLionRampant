@@ -7,7 +7,7 @@ import { openSheet } from "./ui/sheet.js";
 import { openCredits } from "./ui/credits.js";
 import { exportSvg, exportPng, exportJson } from "./ui/exporting.js";
 import { renderDoc, layout, chargePreview, ordinaryPreview } from "./render/svg.js";
-import { ClothView } from "./render/cloth.js";
+import { ClothView, CLOTH_RENDERERS, hangFor } from "./render/cloth.js";
 import { blazon } from "./blazon.js";
 import { checkTinctures } from "./rules.js";
 import { randomDoc } from "./random.js";
@@ -33,10 +33,11 @@ const left = el("aside", { class: "panel left", "aria-label": "Shape and field" 
 const stage = el("main", { class: "stage" });
 const right = el("aside", { class: "panel right", "aria-label": "Layers" });
 const canvasWrap = el("div", { class: "canvas-wrap" });
-const clothCanvas = el("canvas", { hidden: true, "aria-label": "Design shown as cloth" });
+const clothHost = el("div", { class: "cloth-host", hidden: true });
 const svgHost = el("div", { class: "svg-host", style: { display: "contents" } });
-canvasWrap.append(svgHost, clothCanvas);
-const cloth = new ClothView(clothCanvas);
+canvasWrap.append(svgHost, clothHost);
+const cloth = new ClothView(clothHost);
+if (import.meta.env?.DEV) window.__cloth = cloth;
 const stageTools = el("div", { class: "stage-tools" });
 const blazonStrip = el("section", { class: "blazon-strip", "aria-live": "polite" });
 stage.append(stageTools, canvasWrap, blazonStrip);
@@ -190,8 +191,8 @@ function renderStageTools() {
   stageTools.replaceChildren(...[
     el("div", { class: "seg", role: "group", "aria-label": "View" },
       el("button", { "aria-pressed": String(v === "flat"), onclick: () => setView("flat") }, "Flat"),
-      el("button", { "aria-pressed": String(v === "cloth"), onclick: () => setView("cloth") }, "Cloth")),
-    v === "cloth" ? el("button", { class: "btn small", onclick: (e) => { e.target.textContent = cloth.toggle() ? "Pause wind" : "Resume wind"; } }, cloth.playing ? "Pause wind" : "Resume wind") : null,
+      ...CLOTH_RENDERERS.map(([k, label]) => el("button", { "aria-pressed": String(v === "cloth:" + k), onclick: () => setView("cloth:" + k) }, label))),
+    v.startsWith("cloth:") ? el("button", { class: "btn small", onclick: (e) => { e.target.textContent = cloth.toggle() ? "Pause wind" : "Resume wind"; } }, cloth.playing ? "Pause wind" : "Resume wind") : null,
     el("span", { class: "spacer" }),
     el("button", { class: "btn small", title: "Undo (Ctrl+Z)", disabled: !state.history.length, onclick: undo }, "↶ Undo"),
     el("button", { class: "btn small", title: "Redo (Ctrl+Shift+Z)", disabled: !state.future.length, onclick: redo }, "↷ Redo"),
@@ -199,6 +200,7 @@ function renderStageTools() {
 }
 
 let renderToken = 0;
+const warnedFallback = new Set();
 function renderCanvas() {
   const d = doc();
   const svg = renderDoc(d, { interactive: true, selected: state.selected, idPrefix: "ed" });
@@ -206,13 +208,15 @@ function renderCanvas() {
   const token = ++renderToken;
   const ids = d.layers.map((l) => l.charge).filter(Boolean);
   ensureLoaded(ids).then(() => { if (token === renderToken && ids.some((id) => getCharge(id)?.source?.kind === "commons")) svgHost.innerHTML = renderDoc(doc(), { interactive: true, selected: state.selected, idPrefix: "ed" }); });
-  const isCloth = state.view === "cloth";
+  const isCloth = state.view.startsWith("cloth:");
   svgHost.style.display = isCloth ? "none" : "contents";
-  clothCanvas.hidden = !isCloth;
+  clothHost.hidden = !isCloth;
   if (isCloth) {
     const ctx = geometryContext(d);
-    cloth.setSvg(renderDoc(d, { idPrefix: "cl", width: 1400 }), 1400, Math.round(1400 * ((ctx.H + ctx.ref * 0.04) / (ctx.W + ctx.ref * 0.04))));
-  } else cloth.stop();
+    const h = Math.round(1400 * ((ctx.H + ctx.ref * 0.04) / (ctx.W + ctx.ref * 0.04)));
+    cloth.show(state.view.slice(6), renderDoc(d, { idPrefix: "cl", width: 1400 }), 1400, h, hangFor(d, isShield(d.shape)))
+      .then(() => { if (cloth.fallback && !warnedFallback.has(state.view)) warnedFallback.add(state.view), toast(`This browser can't draw that view, so it is shown with ${cloth.fallback === "2d" ? "the 2D renderer" : "WebGL"}.`); });
+  } else cloth.hide();
   renderBlazon();
 }
 
