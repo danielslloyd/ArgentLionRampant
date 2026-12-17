@@ -1,7 +1,8 @@
 // Arrangement of charge groups. A slot is { x, y, s } — centre and the side of the square the charge
 // is fitted into. Arrangements follow heraldic defaults: three charges sit two and one, charges
 // between a fess go two in chief and one in base, five on a cross sit on the centre and arms, etc.
-import { widthAt } from "./shapes.js";
+import { widthAt, bodyBottom } from "./shapes.js";
+import { outlinePolygon, insetPolygons } from "./outline.js";
 
 export const ARRANGEMENTS = {
   auto: { label: "Auto (heraldic default)", blazon: "" },
@@ -42,6 +43,10 @@ const FILL = 0.8;
 // Fill a box with rows, respecting the outline (shields narrow towards the base).
 export function fillRows(rows, box, ctx, opts = {}) {
   const nRows = rows.length;
+  if (ctx.shape) {
+    const bottom = bodyBottom(ctx.shape, ctx.H);
+    if (box.y + box.h > bottom) box = { ...box, h: bottom - box.y };
+  }
   if (!nRows || box.w <= 1 || box.h <= 1) return [];
   const rowH = box.h / nRows;
   const fill = opts.fill ?? FILL;
@@ -51,7 +56,7 @@ export function fillRows(rows, box, ctx, opts = {}) {
     let l = box.x, r = box.x + box.w;
     if (ctx.shape) {
       for (const y of [cy - half, cy, cy + half]) {
-        const [a, b] = widthAt(ctx.shape, ctx.W, ctx.H, Math.max(0, Math.min(ctx.H, y)));
+        const [a, b] = widthAt(ctx.shape, ctx.W, ctx.H, Math.max(0, Math.min(bodyBottom(ctx.shape, ctx.H) - 0.01, y)));
         l = Math.max(l, a + margin); r = Math.min(r, b - margin);
       }
     }
@@ -97,47 +102,33 @@ function along(p0, p1, n, maxS) {
   return out;
 }
 
-// Points around the inside of the outline, starting in dexter chief and going clockwise.
+// Points around the inside of the outline, starting at the middle of the chief and going
+// clockwise. The path is the outline (cut to the field) offset inward by `inset`, so it follows
+// curves, notches and tails and keeps charges centred on a bordure.
 function orlePoints(n, ctx, inset) {
   const { W, H } = ctx;
   const field = ctx.field;
-  const samples = [];
-  const top = field.y + inset, bot = (ctx.shape ? H : field.y + field.h) - inset;
-  const steps = 60;
-  const left = [], right = [];
-  // Inset perpendicular to the outline, not just sideways: a point is on the path when a disc of
-  // radius inset around it touches the outline, so slanted flanks and pointed bases keep the
-  // charges centred on the bordure. Rows past the bottom of that path are dropped.
-  const span = (y) => {
-    const [a, b] = ctx.shape ? widthAt(ctx.shape, W, H, Math.min(H - 0.01, Math.max(0.01, y))) : [0, W];
-    return [Math.max(a, field.x), Math.min(b, field.x + field.w)];
-  };
-  const K = 8;
-  for (let i = 0; i <= steps; i++) {
-    const y = top + ((bot - top) * i) / steps;
-    let a = -Infinity, b = Infinity;
-    for (let k = -K; k <= K; k++) {
-      const dy = (inset * k) / K, dx = Math.sqrt(Math.max(0, inset * inset - dy * dy));
-      const [l, r] = span(y + dy);
-      a = Math.max(a, l + dx); b = Math.min(b, r - dx);
-    }
-    if (b - a < 0) {
-      if (i && i > steps / 2) break;
-      continue;
-    }
-    left.push([a, y]); right.push([b, y]);
-  }
-  const topW = right[0][0] - left[0][0];
-  samples.push(...right, ...left.reverse());
+  const full = field.x <= 0 && field.y <= 0 && field.x + field.w >= W && field.y + field.h >= H;
+  const outline = ctx.shape ? outlinePolygon(ctx.shape, W, H) : [[0, 0], [W, 0], [W, H], [0, H]];
+  let samples = insetPolygons(outline, inset, W, full ? null : field)[0];
+  if (!samples) samples = [[field.x + field.w / 2, field.y + field.h / 2]];
   const cum = [0];
   for (let i = 1; i <= samples.length; i++) {
     const a = samples[i - 1], b = samples[i % samples.length];
     cum.push(cum[i - 1] + Math.hypot(b[0] - a[0], b[1] - a[1]));
   }
-  const L = cum[cum.length - 1];
+  const L = cum[cum.length - 1] || 1;
+  // start where the path passes closest to the middle of the field's top edge
+  const tx = field.x + field.w / 2, ty = field.y;
+  let start = 0, best = Infinity;
+  for (let i = 0; i < samples.length; i++) {
+    const a = samples[i], b = samples[(i + 1) % samples.length];
+    const vx = b[0] - a[0], vy = b[1] - a[1], len2 = vx * vx + vy * vy || 1;
+    const f = Math.max(0, Math.min(1, ((tx - a[0]) * vx + (ty - a[1]) * vy) / len2));
+    const dist = Math.hypot(a[0] + vx * f - tx, a[1] + vy * f - ty);
+    if (dist < best - 1e-6) { best = dist; start = cum[i] + f * (cum[i + 1] - cum[i]); }
+  }
   const pts = [];
-  // start a little in from the dexter chief corner so a chief row of three appears
-  const start = L - topW * 0.5; // the top edge is the closing segment
   for (let k = 0; k < n; k++) {
     const s = (start + (k * L) / n) % L;
     let i = 1;
