@@ -1,1 +1,1431 @@
-[]
+[
+ {
+  "id": "lion-rampant",
+  "name": "Lion rampant",
+  "blazon": "lion rampant",
+  "plural": "lions rampant",
+  "cat": "beast",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "england",
+   "scotland",
+   "france",
+   "lowcountries",
+   "iberia",
+   "germany",
+   "central",
+   "scandinavia",
+   "w-europe",
+   "nordic",
+   "e-europe",
+   "mediterranean"
+  ],
+  "slots": [
+   "main",
+   "second"
+  ],
+  "vb": [
+   400,
+   420
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Lion Rampant.svg",
+   "author": "Sodacan",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Lion_Rampant.svg",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  }
+ },
+ {
+  "id": "lion-rampant-guardant",
+  "name": "Lion rampant guardant",
+  "blazon": "lion rampant guardant",
+  "plural": "lions rampant guardant",
+  "cat": "beast",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "england",
+   "scotland",
+   "w-europe"
+  ],
+  "slots": [
+   "main",
+   "second"
+  ],
+  "vb": [
+   400,
+   420
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Lion Rampant Guardant.svg",
+   "author": "Sodacan",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Lion_Rampant_Guardant.svg",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  }
+ },
+ {
+  "id": "lion-passant",
+  "name": "Lion passant",
+  "blazon": "lion passant",
+  "plural": "lions passant",
+  "cat": "beast",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "england",
+   "france",
+   "germany",
+   "w-europe"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   292.35,
+   244.25
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Elements Animal Lion Passant.svg",
+   "author": "Arthur Charles Fox-Davies",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Animal_Lion_Passant.svg",
+   "license": "Public domain",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  }
+ },
+ {
+  "id": "lion-passant-guardant",
+  "name": "Lion passant guardant (leopard)",
+  "blazon": "lion passant guardant",
+  "plural": "lions passant guardant",
+  "cat": "beast",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "england",
+   "france",
+   "w-europe"
+  ],
+  "slots": [
+   "main",
+   "second"
+  ],
+  "vb": [
+   420,
+   350
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Lion Passant Guardant.svg",
+   "author": "Sodacan",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Lion_Passant_Guardant.svg",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  }
+ },
+ {
+  "id": "lion-sejant",
+  "name": "Lion sejant",
+  "blazon": "lion sejant",
+  "plural": "lions sejant",
+  "cat": "beast",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "scotland",
+   "england"
+  ],
+  "slots": [
+   "main",
+   "second"
+  ],
+  "vb": [
+   380,
+   420
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Lion Sejant.svg",
+   "author": "Sodacan",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Lion_Sejant.svg",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  }
+ },
+ {
+  "id": "lion-statant",
+  "name": "Lion statant",
+  "blazon": "lion statant",
+  "plural": "lions statant",
+  "cat": "beast",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "england"
+  ],
+  "slots": [
+   "main",
+   "second"
+  ],
+  "vb": [
+   420,
+   350
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Lion Statant.svg",
+   "author": "Sodacan",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Lion_Statant.svg",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  }
+ },
+ {
+  "id": "lion-couchant",
+  "name": "Lion couchant",
+  "blazon": "lion couchant",
+  "plural": "lions couchant",
+  "cat": "beast",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "england"
+  ],
+  "slots": [
+   "main",
+   "second"
+  ],
+  "vb": [
+   490,
+   290
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Lion Couchant.svg",
+   "author": "Sodacan",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Lion_Couchant.svg",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  }
+ },
+ {
+  "id": "eagle-displayed",
+  "name": "Eagle displayed",
+  "blazon": "eagle displayed",
+  "plural": "eagles displayed",
+  "cat": "bird",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "germany",
+   "poland",
+   "central",
+   "italy",
+   "w-europe",
+   "e-europe",
+   "mediterranean",
+   "steppe"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   260,
+   300
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Elements Animal Eagle.svg",
+   "author": "Madboy74",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Animal_Eagle.svg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "double-eagle",
+  "name": "Double-headed eagle",
+  "blazon": "double-headed eagle displayed",
+  "plural": "double-headed eagles displayed",
+  "cat": "bird",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "germany",
+   "central",
+   "e-europe",
+   "mediterranean"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   2208,
+   2048
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Elements Animal Double-Headed Eagle Displayed.svg",
+   "author": "Arthur Charles Fox-Davies and Illustrated by Graham Johnston",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Animal_Double-Headed_Eagle_Displayed.svg",
+   "license": "Public domain",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  }
+ },
+ {
+  "id": "griffin-segreant",
+  "name": "Griffin segreant",
+  "blazon": "griffin segreant",
+  "plural": "griffins segreant",
+  "cat": "monster",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "germany",
+   "poland",
+   "england",
+   "w-europe",
+   "e-europe",
+   "persia"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   1892,
+   2048
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Elements Animal Griffin 1.svg",
+   "author": "Arthur Charles Fox-Davies",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Animal_Griffin_1.svg",
+   "license": "Public domain",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  }
+ },
+ {
+  "id": "griffin-passant",
+  "name": "Griffin passant",
+  "blazon": "griffin passant",
+  "plural": "griffins passant",
+  "cat": "monster",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "england",
+   "germany"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   400,
+   400
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Elements Animal Griffin Passant.svg",
+   "author": "Arthur Charles Fox-Davies and Illustrated by Graham Johnston",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Animal_Griffin_Passant.svg",
+   "license": "Public domain",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  }
+ },
+ {
+  "id": "dragon-passant",
+  "name": "Dragon passant",
+  "blazon": "dragon passant",
+  "plural": "dragons passant",
+  "cat": "monster",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "england",
+   "w-europe"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   400,
+   400
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Elements Animal Dragon Passant.svg",
+   "author": "Arthur Charles Fox-Davies and Illustrated by Graham Johnston",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Animal_Dragon_Passant.svg",
+   "license": "Public domain",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  }
+ },
+ {
+  "id": "dragon-segreant",
+  "name": "Dragon segreant",
+  "blazon": "dragon segreant",
+  "plural": "dragons segreant",
+  "cat": "monster",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "england",
+   "germany",
+   "w-europe",
+   "e-europe"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   400,
+   468.11
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Elements Animal Dragon Segreant.svg",
+   "author": "Arthur Charles Fox-Davies",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Animal_Dragon_Segreant.svg",
+   "license": "Public domain",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  }
+ },
+ {
+  "id": "wyvern",
+  "name": "Wyvern",
+  "blazon": "wyvern",
+  "plural": "wyverns",
+  "cat": "monster",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "england",
+   "w-europe"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   400,
+   479.06
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Elements Animal Wyvern Rampant.svg",
+   "author": "Arthur Charles Fox-Davies",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Animal_Wyvern_Rampant.svg",
+   "license": "Public domain",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  }
+ },
+ {
+  "id": "unicorn",
+  "name": "Unicorn",
+  "blazon": "unicorn",
+  "plural": "unicorns",
+  "cat": "monster",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "scotland",
+   "england",
+   "w-europe"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   283.5,
+   353.25
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Elements Animal Unicorn.svg",
+   "author": "Written and illustrated by John Vinycomb",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Animal_Unicorn.svg",
+   "license": "Public domain",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  }
+ },
+ {
+  "id": "pegasus",
+  "name": "Pegasus",
+  "blazon": "pegasus passant",
+  "plural": "pegasi passant",
+  "cat": "monster",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "england",
+   "mediterranean"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   1896,
+   2048
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Elements Animal Pegasus Passant.svg",
+   "author": "Arthur Charles Fox-Davies",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Animal_Pegasus_Passant.svg",
+   "license": "Public domain",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  }
+ },
+ {
+  "id": "cockatrice",
+  "name": "Cockatrice",
+  "blazon": "cockatrice displayed",
+  "plural": "cockatrices displayed",
+  "cat": "monster",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "england"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   283.5,
+   346.5
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Elements Animal Cockatrice Displayed.svg",
+   "author": "Printed by John Guillim in England in 1611. Illustrator unknown.",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Animal_Cockatrice_Displayed.svg",
+   "license": "Public domain",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  }
+ },
+ {
+  "id": "phoenix",
+  "name": "Phoenix",
+  "blazon": "phoenix",
+  "plural": "phoenixes",
+  "cat": "monster",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "england",
+   "scotland",
+   "mediterranean",
+   "persia",
+   "e-asia"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   1941,
+   2048
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Elements Phoenix.svg",
+   "author": "Arthur Charles Fox-Davies",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Phoenix.svg",
+   "license": "Public domain",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  }
+ },
+ {
+  "id": "stag-trippant",
+  "name": "Stag trippant",
+  "blazon": "stag trippant",
+  "plural": "stags trippant",
+  "cat": "beast",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "germany",
+   "scotland",
+   "scandinavia",
+   "w-europe",
+   "nordic",
+   "e-europe"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   1736,
+   2048
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Elements Animal Stag Trippant.svg",
+   "author": "Arthur Charles Fox-Davies",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Animal_Stag_Trippant.svg",
+   "license": "Public domain",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  }
+ },
+ {
+  "id": "boar-passant",
+  "name": "Boar passant",
+  "blazon": "boar passant",
+  "plural": "boars passant",
+  "cat": "beast",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "england",
+   "germany",
+   "w-europe",
+   "e-europe"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   400,
+   255.94
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Elements Animal Boar Passant.svg",
+   "author": "Arthur Charles Fox-Davies",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Animal_Boar_Passant.svg",
+   "license": "Public domain",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  }
+ },
+ {
+  "id": "boar-head",
+  "name": "Boar's head erased",
+  "blazon": "boar's head erased",
+  "plural": "boars' heads erased",
+  "cat": "beast",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "scotland",
+   "england"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   281.75,
+   224.87
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Elements Animal Boar's Head Erased.svg",
+   "author": "Arthur Charles Fox-Davies",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Animal_Boar's_Head_Erased.svg",
+   "license": "Public domain",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  }
+ },
+ {
+  "id": "bear-passant",
+  "name": "Bear passant",
+  "blazon": "bear passant",
+  "plural": "bears passant",
+  "cat": "beast",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "germany",
+   "central",
+   "scandinavia",
+   "nordic",
+   "e-europe"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   304.25,
+   215.87
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Elements Animal Bear Passant.svg",
+   "author": "Arthur Charles Fox-Davies",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Animal_Bear_Passant.svg",
+   "license": "Public domain",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  }
+ },
+ {
+  "id": "wolf-passant",
+  "name": "Wolf passant",
+  "blazon": "wolf passant",
+  "plural": "wolves passant",
+  "cat": "beast",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "germany",
+   "iberia",
+   "italy",
+   "nordic",
+   "e-europe",
+   "steppe"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   292,
+   271
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Elements Animal Wolf Passant.svg",
+   "author": "Arthur Charles Fox-Davies",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Animal_Wolf_Passant.svg",
+   "license": "Public domain",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  }
+ },
+ {
+  "id": "wolf-courant",
+  "name": "Wolf courant",
+  "blazon": "wolf courant",
+  "plural": "wolves courant",
+  "cat": "beast",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "iberia",
+   "steppe",
+   "nordic"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   705,
+   300
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Elements Animal Wolf.svg",
+   "author": "Madboy74",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Animal_Wolf.svg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "fox-passant",
+  "name": "Fox passant",
+  "blazon": "fox passant",
+  "plural": "foxes passant",
+  "cat": "beast",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "germany",
+   "scandinavia",
+   "e-asia"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   293,
+   247
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Elements Animal Fox Passant.svg",
+   "author": "Arthur Charles Fox-Davies",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Animal_Fox_Passant.svg",
+   "license": "Public domain",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  }
+ },
+ {
+  "id": "horse-salient",
+  "name": "Horse salient",
+  "blazon": "horse salient",
+  "plural": "horses salient",
+  "cat": "beast",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "germany",
+   "italy",
+   "steppe",
+   "mena"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   283.5,
+   283.5
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Elements Animal Horse Salient.svg",
+   "author": "Gustav Völker",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Animal_Horse_Salient.svg",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  }
+ },
+ {
+  "id": "bull-passant",
+  "name": "Bull passant",
+  "blazon": "bull passant",
+  "plural": "bulls passant",
+  "cat": "beast",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "italy",
+   "iberia",
+   "mediterranean",
+   "s-asia"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   2238,
+   2048
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Elements Animal Bull Passant.svg",
+   "author": "Arthur Charles Fox-Davies",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Animal_Bull_Passant.svg",
+   "license": "Public domain",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  }
+ },
+ {
+  "id": "bull-head",
+  "name": "Bull's head caboshed",
+  "blazon": "bull's head caboshed",
+  "plural": "bulls' heads caboshed",
+  "cat": "beast",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "e-europe",
+   "central",
+   "germany"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   2196,
+   2048
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Elements Animal Bull's Head Caboshed.svg",
+   "author": "Arthur Charles Fox-Davies",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Animal_Bull's_Head_Caboshed.svg",
+   "license": "Public domain",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  }
+ },
+ {
+  "id": "ram-statant",
+  "name": "Ram statant",
+  "blazon": "ram statant",
+  "plural": "rams statant",
+  "cat": "beast",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "england",
+   "lowcountries",
+   "w-africa",
+   "persia"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   310.5,
+   227.43
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Elements Animal Ram Statant.svg",
+   "author": "Arthur Charles Fox-Davies",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Animal_Ram_Statant.svg",
+   "license": "Public domain",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  }
+ },
+ {
+  "id": "talbot",
+  "name": "Talbot passant",
+  "blazon": "talbot passant",
+  "plural": "talbots passant",
+  "cat": "beast",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "england"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   2402,
+   2048
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Elements Animal Talbot Passant.svg",
+   "author": "Arthur Charles Fox-Davies",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Animal_Talbot_Passant.svg",
+   "license": "Public domain",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  }
+ },
+ {
+  "id": "greyhound",
+  "name": "Greyhound passant",
+  "blazon": "greyhound passant",
+  "plural": "greyhounds passant",
+  "cat": "beast",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "england",
+   "france",
+   "mena"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   301.5,
+   227.43
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Elements Animal Greyhound Passant.svg",
+   "author": "Arthur Charles Fox-Davies",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Animal_Greyhound_Passant.svg",
+   "license": "Public domain",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  }
+ },
+ {
+  "id": "tyger",
+  "name": "Heraldic tyger",
+  "blazon": "tyger passant",
+  "plural": "tygers passant",
+  "cat": "monster",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "england"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   297,
+   272.25
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Elements Animal Tyger Passant.svg",
+   "author": "Arthur Charles Fox-Davies",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Animal_Tyger_Passant.svg",
+   "license": "Public domain",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  }
+ },
+ {
+  "id": "antelope-heraldic",
+  "name": "Heraldic antelope",
+  "blazon": "antelope passant",
+  "plural": "antelopes passant",
+  "cat": "monster",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "england"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   2043,
+   2048
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Elements Animal Antelope Passant.svg",
+   "author": "Arthur Charles Fox-Davies",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Animal_Antelope_Passant.svg",
+   "license": "Public domain",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  }
+ },
+ {
+  "id": "salamander",
+  "name": "Salamander",
+  "blazon": "salamander regardant",
+  "plural": "salamanders regardant",
+  "cat": "monster",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "france"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   346.5,
+   225
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Elements Animal Salamander Regardant.svg",
+   "author": "Written and illustrated by John Vinycomb",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Animal_Salamander_Regardant.svg",
+   "license": "Public domain",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  }
+ },
+ {
+  "id": "pelican",
+  "name": "Pelican in her piety",
+  "blazon": "pelican in her piety",
+  "plural": "pelicans in their piety",
+  "cat": "bird",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "england",
+   "lowcountries",
+   "italy"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   400,
+   407.97
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Elements Animal Pelican in her Piety.svg",
+   "author": "Arthur Charles Fox-Davies and Illustrated by Graham Johnston",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Animal_Pelican_in_her_Piety.svg",
+   "license": "Public domain",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  }
+ },
+ {
+  "id": "raven",
+  "name": "Raven",
+  "blazon": "raven",
+  "plural": "ravens",
+  "cat": "bird",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "scandinavia",
+   "central",
+   "nordic",
+   "england"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   2058,
+   2048
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Elements Animal Raven.svg",
+   "author": "Arthur Charles Fox-Davies and Illustrated by Graham Johnston",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Animal_Raven.svg",
+   "license": "Public domain",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  }
+ },
+ {
+  "id": "owl",
+  "name": "Owl",
+  "blazon": "owl",
+  "plural": "owls",
+  "cat": "bird",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "germany",
+   "mediterranean"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   1405,
+   2048
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Elements Animal Owl Close Guardant.svg",
+   "author": "Arthur Charles Fox-Davies and Illustrated by Graham Johnston",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Animal_Owl_Close_Guardant.svg",
+   "license": "Public domain",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  }
+ },
+ {
+  "id": "heron",
+  "name": "Heron",
+  "blazon": "heron",
+  "plural": "herons",
+  "cat": "bird",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "england",
+   "lowcountries"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   1732,
+   2048
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Elements Animal Heron.svg",
+   "author": "Arthur Charles Fox-Davies and Illustrated by Graham Johnston",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Animal_Heron.svg",
+   "license": "Public domain",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  }
+ },
+ {
+  "id": "crane",
+  "name": "Crane",
+  "blazon": "crane",
+  "plural": "cranes",
+  "cat": "bird",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "england",
+   "e-asia",
+   "steppe"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   212,
+   300
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Elements Animal Crane.svg",
+   "author": "Madboy74",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Animal_Crane.svg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "stork",
+  "name": "Stork",
+  "blazon": "stork",
+  "plural": "storks",
+  "cat": "bird",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "lowcountries",
+   "e-europe"
+  ],
+  "slots": [
+   "main",
+   "second"
+  ],
+  "vb": [
+   238,
+   300
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Elements Animal Stork.svg",
+   "author": "Madboy74",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Animal_Stork.svg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "peacock",
+  "name": "Peacock",
+  "blazon": "peacock in his pride",
+  "plural": "peacocks in their pride",
+  "cat": "bird",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "england",
+   "s-asia",
+   "se-asia",
+   "persia"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   1485,
+   1800
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Elements Animal Peacock.svg",
+   "author": "Arthur Charles Fox-Davies",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Animal_Peacock.svg",
+   "license": "Public domain",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  }
+ },
+ {
+  "id": "popinjay",
+  "name": "Popinjay",
+  "blazon": "popinjay",
+  "plural": "popinjays",
+  "cat": "bird",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "england",
+   "s-asia",
+   "americas-s"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   292.5,
+   274.5
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Elements Animal Poppinjay.svg",
+   "author": "Written and illustrated by Jérôme de Bara in Lyon",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Animal_Poppinjay.svg",
+   "license": "Public domain",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  }
+ },
+ {
+  "id": "falcon",
+  "name": "Falcon belled",
+  "blazon": "falcon belled",
+  "plural": "falcons belled",
+  "cat": "bird",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "germany",
+   "mena",
+   "steppe",
+   "persia"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   400,
+   505.99
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Elements Animal Falcoln Belled.svg",
+   "author": "Arthur Charles Fox-Davies",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Animal_Falcoln_Belled.svg",
+   "license": "Public domain",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  }
+ },
+ {
+  "id": "dolphin",
+  "name": "Dolphin naiant",
+  "blazon": "dolphin naiant",
+  "plural": "dolphins naiant",
+  "cat": "fish",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "france",
+   "italy",
+   "mediterranean"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   400,
+   400
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Elements Animal Dolphin Naiant.svg",
+   "author": "Arthur Charles Fox-Davies",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Animal_Dolphin_Naiant.svg",
+   "license": "Public domain",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  }
+ }
+]
