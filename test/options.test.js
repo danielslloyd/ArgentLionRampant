@@ -89,3 +89,21 @@ describe("outline weight", () => {
     expect(svg2).not.toContain(`stroke-width="${want(s2)}"`);
   });
 });
+
+describe("reverse on other arrangements", () => {
+  const slotsOf = (fn) => { const d = createDoc("strict"); fn(d); const L = layout(d); return { s: L.charges[d.layers.at(-1).id], ctx: L.ctx }; };
+  it("rows of 2 and 1 become 1 and 2", () => {
+    const { s } = slotsOf((d) => d.layers.push(chargeLayer("mullet", "or", { count: 3, reverse: true })));
+    const top = Math.min(...s.map((p) => p.y));
+    expect(s.filter((p) => Math.abs(p.y - top) < 1).length).toBe(1);
+  });
+  it("charges about a fess go one above and two below", () => {
+    const { s, ctx } = slotsOf((d) => d.layers.push(ordinaryLayer("fess", "or"), chargeLayer("mullet", "argent", { count: 3, reverse: true })));
+    expect(s.filter((p) => p.y < ctx.fy).length).toBe(1);
+    expect(s.filter((p) => p.y > ctx.fy).length).toBe(2);
+  });
+  it("in chevron is inverted", () => {
+    const { s } = slotsOf((d) => d.layers.push(chargeLayer("mullet", "or", { count: 5, arrangement: "in-chevron", reverse: true })));
+    expect(s[0].y).toBeGreaterThan(Math.max(...s.slice(1).map((p) => p.y)));
+  });
+});
