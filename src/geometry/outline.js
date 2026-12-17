@@ -110,9 +110,10 @@ function normalise(pts, W) {
 
 const cache = new Map();
 // The shape's outline, clockwise, as a dense polygon.
-export function outlinePolygon(shape, W, H) {
-  const key = `${shape}:${W}:${H}`;
-  if (!cache.has(key)) cache.set(key, normalise(samplePath(outlinePath(shape, W, H)), W));
+// opt: the shape's options (a gonfalon's number of points).
+export function outlinePolygon(shape, W, H, opt = {}) {
+  const key = `${shape}:${W}:${H}:${shape === "gonfalon" ? opt.points ?? "" : ""}`;
+  if (!cache.has(key)) cache.set(key, normalise(samplePath(outlinePath(shape, W, H, opt)), W));
   return cache.get(key);
 }
 
@@ -125,14 +126,17 @@ const fromPath = (p) => p.map((q) => [q.X / S, q.Y / S]);
  * (styled edges such as engrailed need room to turn a corner).
  * `clip` (optional) is a rectangle {x, y, w, h} the outline is cut to first.
  */
-const insetCache = new Map();
+// cached per outline (outlinePolygon hands out one array per shape), then per offset
+const insetCache = new WeakMap();
 export function insetPolygons(pts, d, W, clip = null, round = false) {
-  const key = `${pts.length}:${pts[0]}:${pts[1]}:${pts[Math.floor(pts.length / 2)]}:${d}:${W}:${clip ? [clip.x, clip.y, clip.w, clip.h] : ""}:${round}`;
-  if (!insetCache.has(key)) {
-    if (insetCache.size > 200) insetCache.clear();
-    insetCache.set(key, computeInset(pts, d, W, clip, round));
+  let byPts = insetCache.get(pts);
+  if (!byPts) insetCache.set(pts, (byPts = new Map()));
+  const key = `${d}:${W}:${clip ? [clip.x, clip.y, clip.w, clip.h] : ""}:${round}`;
+  if (!byPts.has(key)) {
+    if (byPts.size > 200) byPts.clear();
+    byPts.set(key, computeInset(pts, d, W, clip, round));
   }
-  return insetCache.get(key);
+  return byPts.get(key);
 }
 
 function computeInset(pts, d, W, clip, round) {

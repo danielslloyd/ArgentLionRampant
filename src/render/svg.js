@@ -15,10 +15,13 @@ import { getCharge, templateFor } from "../charges/index.js";
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
 const r1 = (n) => Math.round(n * 10) / 10;
+const r2 = (n) => Math.round(n * 100) / 100;
+// Outline weight at 1×, as a share of the shape's reference size.
+export const OUTLINE_BASE = 0.005;
 
 // Outline of the shape as a dense clockwise polygon, used for bordures, orles and arrangements.
 export function contour(ctx) {
-  return outlinePolygon(ctx.shape, ctx.W, ctx.H);
+  return outlinePolygon(ctx.shape, ctx.W, ctx.H, ctx.shapeOpt);
 }
 
 // The outline offset inward by d, following every curve, notch and tail: one or more clockwise
@@ -43,7 +46,8 @@ export function fillFor(t, defs, ctx, rendition) {
   return hexFor(t, rendition);
 }
 
-// Colour-substituted charge markup wrapped in a <symbol>.
+// Colour-substituted charge markup wrapped in a <symbol>. `outline`: false for none, true for the
+// default weight, or the stroke width in the charge's own viewBox units.
 function chargeSymbol(charge, colours, defs, ctx, rendition, outline) {
   const m = colours.main, s = colours.second;
   const mHex = hexFor(m === "counterchanged" ? "argent" : m, rendition);
@@ -51,7 +55,7 @@ function chargeSymbol(charge, colours, defs, ctx, rendition, outline) {
   const sHex = s ? hexFor(s, rendition) : sDefault ? hexFor(sDefault, rendition) : mHex;
   const furFill = TINCTURES[m]?.fur ? fillFor(m, defs, ctx, rendition) : null;
   const k = inkFor(mHex);
-  const key = `sym:${charge.id}:${m}:${s}:${outline}:${rendition}`;
+  const key = `sym:${charge.id}:${m}:${s}:${charge.source?.kind === "commons" ? !!outline : outline}:${rendition}`;
   return defs.add(key, (id) => {
     const [w, h] = charge.vb || [100, 100];
     let body;
@@ -65,7 +69,8 @@ function chargeSymbol(charge, colours, defs, ctx, rendition, outline) {
       const vbm = tpl.match(/viewBox="([^"]+)"/);
       return `<symbol id="${id}" viewBox="${vbm ? vbm[1] : `0 0 ${w} ${h}`}" fill="${k}">${body}</symbol>`;
     }
-    const st = outline ? ` stroke="${k}" stroke-width="${Math.max(w, h) * 0.018}" stroke-linejoin="round"` : "";
+    const sw = outline === true ? Math.max(w, h) * 0.018 : outline;
+    const st = outline ? ` stroke="${k}" stroke-width="${sw}" stroke-linejoin="round"` : "";
     const fixedM = charge.fixed?.m && !colours.userSet ? hexFor(charge.fixed.m, rendition) : null;
     body = charge.draw({ m: fixedM || furFill || mHex, s: sHex, k, st, o: outline }).replace(/__P__/g, id + "-");
     return `<symbol id="${id}" viewBox="0 0 ${w} ${h}" overflow="visible">${body}</symbol>`;
@@ -145,11 +150,12 @@ export function renderDoc(doc, opts = {}) {
   const { ctx } = L;
   const { W, H, ref } = ctx;
   const defs = new Defs(idPrefix + "-");
-  const outline = outlinePath(doc.shape, W, H);
+  const outline = outlinePath(doc.shape, W, H, ctx.shapeOpt);
   const clipId = `${idPrefix}-clip`;
   const ink = "#111111";
-  const lineW = ref * 0.005;
-  const strokeAttr = doc.outline ? ` stroke="${ink}" stroke-width="${r1(lineW)}" stroke-linejoin="round"` : "";
+  // one weight for every outline (the "Outline weight" slider), which a layer can override
+  const lineW = ref * OUTLINE_BASE * (doc.outlineWeight ?? 1);
+  const weightOf = (l) => (doc.outline ? (l.outlineWeight ?? doc.outlineWeight ?? 1) * ref * OUTLINE_BASE : 0);
 
   // ---- field ----
   const field = doc.field || { type: "plain", tinctures: ["argent"] };
@@ -157,7 +163,7 @@ export function renderDoc(doc, opts = {}) {
   const parts = divisionParts(field, ctx);
   let body = `<rect x="-10" y="-10" width="${W + 20}" height="${H + 20}" fill="${fillFor(tinctures[0], defs, ctx, rendition)}"/>`;
   for (const p of parts) {
-    body += `<path d="${regionPath(p.reg, p.line, ref)}" fill="${fillFor(tinctures[p.slot] ?? tinctures[p.slot % 2], defs, ctx, rendition)}"${doc.outline && p.slot ? ` stroke="${ink}" stroke-width="${r1(lineW * 0.7)}"` : ""}/>`;
+    body += `<path d="${regionPath(p.reg, p.line, ref)}" fill="${fillFor(tinctures[p.slot] ?? tinctures[p.slot % 2], defs, ctx, rendition)}"${doc.outline && p.slot && lineW > 0 ? ` stroke="${ink}" stroke-width="${r2(lineW)}"` : ""}/>`;
   }
   const nSlots = divisionSlots(field);
 
@@ -180,6 +186,8 @@ export function renderDoc(doc, opts = {}) {
       const geo = L.ordinaryGeo[l.id];
       const paths = ordinaryPaths(l, geo, ctx);
       if (!paths.length) continue;
+      const lw = weightOf(l);
+      const strokeAttr = lw > 0 ? ` stroke="${ink}" stroke-width="${r2(lw)}" stroke-linejoin="round"` : "";
       const draw = (fill) => {
         let s = "";
         if (l.fimbriation?.tincture) {
@@ -198,11 +206,13 @@ export function renderDoc(doc, opts = {}) {
       const charge = getCharge(l.charge);
       if (!charge) continue;
       const slots = L.charges[l.id] || [];
+      const lw = weightOf(l);
+      const [vw, vh] = charge.vb || [100, 100];
       const mk = (main) => {
-        const symId = chargeSymbol(charge, { main, second: l.second, userSet: !!l.tinctureSet }, defs, ctx, rendition, doc.outline);
-        const [vw, vh] = charge.vb || [100, 100];
         return slots.map((p, i) => {
           const s = p.s;
+          // the stroke is drawn in the charge's own units, so scale it to keep the same weight at any size
+          const symId = chargeSymbol(charge, { main, second: l.second, userSet: !!l.tinctureSet }, defs, ctx, rendition, lw > 0 && s > 0 ? r2((lw * Math.max(vw, vh)) / s) : false);
           const w = vw >= vh ? s : (s * vw) / vh, h = vw >= vh ? (s * vh) / vw : s;
           const rot = ((l.rotation || 0) + (p.r || 0) + facingRotation(l.facing, p)) % 360;
           const tf = rot || l.flip ? ` transform="translate(${r1(p.x)} ${r1(p.y)})${rot ? ` rotate(${rot})` : ""}${l.flip ? " scale(-1 1)" : ""} translate(${r1(-p.x)} ${r1(-p.y)})"` : "";

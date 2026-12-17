@@ -44,6 +44,11 @@ export function isShield(shape) {
   return SHAPES[shape]?.kind === "shield";
 }
 
+const r3 = (n) => Math.round(n * 1000) / 1000;
+
+// Number of tails on a gonfalon (1 to 12, three by default).
+export const gonfalonPoints = (opt = {}) => Math.max(1, Math.min(12, Math.round(opt.points ?? 3)));
+
 export function outlinePath(shape, W, H, opt = {}) {
   const notch = opt.notch ?? 0.28;
   switch (shape) {
@@ -54,8 +59,11 @@ export function outlinePath(shape, W, H, opt = {}) {
     case "burgee":
       return `M0 0L${W} ${H * 0.08}L${W * 0.62} ${H / 2}L${W} ${H * 0.92}L0 ${H}Z`;
     case "gonfalon": {
-      const t = H * 0.78, d = H;
-      return `M0 0H${W}V${t}L${W * 0.83} ${d}L${W * 0.67} ${t}L${W * 0.5} ${d}L${W * 0.33} ${t}L${W * 0.17} ${d}L0 ${t}Z`;
+      // `points` tails hang from the base, each a V of equal width (three by default)
+      const t = H * 0.78, d = H, n = gonfalonPoints(opt), w = W / n;
+      let p = `M0 0H${W}V${t}`;
+      for (let i = n - 1; i >= 0; i--) p += `L${r3(w * (i + 0.5))} ${d}L${r3(w * i)} ${t}`;
+      return p + "Z";
     }
     case "double-pennon":
       return `M0 0L${W} ${H * 0.46}L${W * 0.3} ${H * 0.46}L${W} ${H}H0Z`;
