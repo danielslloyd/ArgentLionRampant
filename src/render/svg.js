@@ -7,7 +7,7 @@ import { divisionParts, divisionSlots } from "../geometry/divisions.js";
 import { ordinaryGeometry, fieldFrame, FRAME_ORDINARIES } from "../geometry/ordinaries.js";
 import { regionPath, region } from "../geometry/regions.js";
 import { polyPath, styleEdge, LINES } from "../geometry/lines.js";
-import { arrangeGroup } from "../geometry/arrange.js";
+import { arrangeGroup, facingRotation } from "../geometry/arrange.js";
 import { geometryContext } from "../model.js";
 import { TINCTURES, hexFor, inkFor, isHex } from "../tinctures.js";
 import { furPattern } from "./furs.js";
@@ -204,7 +204,7 @@ export function renderDoc(doc, opts = {}) {
         return slots.map((p, i) => {
           const s = p.s;
           const w = vw >= vh ? s : (s * vw) / vh, h = vw >= vh ? (s * vh) / vw : s;
-          const rot = (l.rotation || 0) + (p.r || 0);
+          const rot = ((l.rotation || 0) + (p.r || 0) + facingRotation(l.facing, p)) % 360;
           const tf = rot || l.flip ? ` transform="translate(${r1(p.x)} ${r1(p.y)})${rot ? ` rotate(${rot})` : ""}${l.flip ? " scale(-1 1)" : ""} translate(${r1(-p.x)} ${r1(-p.y)})"` : "";
           const hit = interactive ? ` data-index="${i}"` : "";
           return `<g${tf}${hit}><use href="#${symId}" x="${r1(p.x - w / 2)}" y="${r1(p.y - h / 2)}" width="${r1(w)}" height="${r1(h)}"/>${interactive ? `<rect class="hit" x="${r1(p.x - w / 2)}" y="${r1(p.y - h / 2)}" width="${r1(w)}" height="${r1(h)}" fill="transparent"/>` : ""}</g>`;

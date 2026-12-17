@@ -89,6 +89,8 @@ function attitude(layer, c) {
   return bits.join(" ");
 }
 
+const isRing = (o) => o.type === "bordure" || o.type === "orle";
+
 export function chargeBlazon(layer, mode, opts = {}) {
   const c = getCharge(layer.charge);
   if (!c) return "";
@@ -112,7 +114,9 @@ export function chargeBlazon(layer, mode, opts = {}) {
     if (rp === "1 and 1") arrWord = "in pale";
   }
   const parts = [count, noun, attitude(layer, c), arrWord, tincture, detailPhrase(c, layer, mode)].filter(Boolean);
-  return parts.join(" ");
+  const ring = opts.on ? opts.ring : ["in-orle", "in-annulo"].includes(arr);
+  const face = ring && n > 1 && { in: "their tops to the centre", out: "their tops to the edge" }[layer.facing];
+  return parts.join(" ") + (face ? ", " + face : "");
 }
 
 function ordinaryBlazon(o, mode) {
@@ -148,14 +152,14 @@ export function blazon(doc) {
     const between = fieldCharges.length ? " between " + fieldCharges.map((l) => chargeBlazon(l, mode, { between: true })).join(" and ") : "";
     if (on.length) {
       const sameCount = fieldCharges.length === 1 && on.length === 1 && (fieldCharges[0].count || 1) === (on[0].count || 1) && (on[0].count || 1) > 1;
-      main.push(`on ${ordinaryBlazon(principal, mode)}${between} ${on.map((l) => chargeBlazon(l, mode, { on: true, asMany: sameCount })).join(" and ")}`);
+      main.push(`on ${ordinaryBlazon(principal, mode)}${between} ${on.map((l) => chargeBlazon(l, mode, { on: true, asMany: sameCount, ring: isRing(principal) })).join(" and ")}`);
     } else main.push(ordinaryBlazon(principal, mode) + between);
   } else if (fieldCharges.length) {
     main.push(fieldCharges.map((l) => chargeBlazon(l, mode)).join(", and "));
   }
   for (const o of secondary) {
     const on = chargesOn(o);
-    main.push(on.length ? `on ${ordinaryBlazon(o, mode)} ${on.map((l) => chargeBlazon(l, mode, { on: true })).join(" and ")}` : ordinaryBlazon(o, mode));
+    main.push(on.length ? `on ${ordinaryBlazon(o, mode)} ${on.map((l) => chargeBlazon(l, mode, { on: true, ring: isRing(o) })).join(" and ")}` : ordinaryBlazon(o, mode));
   }
   let s = out[0];
   if (main.length) s += ", " + main.join(", ");
