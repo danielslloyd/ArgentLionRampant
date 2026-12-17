@@ -13,8 +13,8 @@ Features: flag and shield shapes (heater, French, Iberian, Norman kite, lozenge,
 preset ratios, pennant, swallowtail, burgee, gonfalon, double pennon); field divisions; ordinaries with
 lines of partition and fimbriation; charge groups with heraldic auto-arrangement (two and one, between
 an ordinary, on an ordinary, in orle, semé…) or free drag placement; counterchanging; live blazon;
-rule-of-tincture checking; region-aware random generation; a flag sheet with ZIP export; a cloth/wind
-view; SVG, PNG and JPEG export; undo/redo; autosave; light and dark themes.
+rule-of-tincture checking; region-aware random generation; a flag sheet with ZIP export; a simulated
+cloth view (three renderers: 2D canvas, WebGL, three.js); SVG, PNG and JPEG export; undo/redo; autosave; light and dark themes.
 
 ## Run it
 
@@ -69,7 +69,7 @@ travel with exports: SVG metadata, the flag-sheet ZIP, and the Credits dialog. S
 ```
 src/
   geometry/   shapes, lines of partition, divisions, ordinaries, arrangement engine
-  render/     SVG renderer (pure string output), furs, cloth view
+  render/     SVG renderer (pure string output), furs, cloth view (cloth/: simulation + renderers)
   charges/    original drawings and the Commons registry
   ui/         editor panels, pickers, flag sheet, export
   blazon.js   blazon / flag description generator

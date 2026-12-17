@@ -1,23 +1,19 @@
-// Cloth view: the flat design drawn in vertical strips displaced along a travelling wave, with
-// light and shadow following the slope and a faint weave. Hoist edge stays fixed.
+// Cloth view: the flat design rasterised to a texture and draped over a simulated cloth
+// (render/cloth/sim.js), drawn by one of three renderers the user can compare:
+//   "2d"    canvas 2D, triangle by triangle (no GPU needed)
+//   "webgl" raw WebGL (falls back to 2D)
+//   "three" three.js with shadows, loaded on demand (falls back to WebGL, then 2D)
+// Flags fly from a pole on the hoist; shields and gonfalons hang from a crossbar.
+import { ClothSim, viewRect } from "./cloth/sim.js";
+import { createCanvas2D } from "./cloth/canvas2d.js";
+import { createWebGL } from "./cloth/webgl.js";
+import { createThree } from "./cloth/three.js";
 
-let weave = null;
-function weavePattern(ctx) {
-  if (!weave) {
-    weave = document.createElement("canvas");
-    weave.width = weave.height = 64;
-    const w = weave.getContext("2d");
-    const img = w.createImageData(64, 64);
-    for (let i = 0; i < img.data.length; i += 4) {
-      const x = (i / 4) % 64, y = Math.floor(i / 4 / 64);
-      const v = ((x % 2) ^ (y % 2)) * 18 + Math.random() * 30;
-      img.data[i] = img.data[i + 1] = img.data[i + 2] = v > 24 ? 255 : 0;
-      img.data[i + 3] = 14 + Math.random() * 10;
-    }
-    w.putImageData(img, 0, 0);
-  }
-  return ctx.createPattern(weave, "repeat");
-}
+export const CLOTH_RENDERERS = [
+  ["2d", "Cloth 2D"],
+  ["webgl", "Cloth WebGL"],
+  ["three", "Cloth 3D"],
+];
 
 export function svgToImage(svg) {
   return new Promise((resolve, reject) => {
@@ -29,62 +25,119 @@ export function svgToImage(svg) {
   });
 }
 
-/**
- * Draw the image as cloth into ctx at (0,0)–(w, h + 2A). t is the wave phase.
- */
-export function drawCloth(ctx, img, w, h, t, opts = {}) {
-  const amp = (opts.amp ?? 0.04) * h;
-  const waves = opts.waves ?? 1.5;
-  const k = (waves * Math.PI * 2) / w;
-  const strip = Math.max(1, Math.round(w / 400));
-  const sx = img.width / w;
-  ctx.save();
-  ctx.clearRect(0, 0, w, h + amp * 2 + 2);
-  for (let x = 0; x < w; x += strip) {
-    const f = 0.15 + 0.85 * (x / w);
-    const ph = k * x - t;
-    const dy = amp * Math.sin(ph) * f;
-    ctx.drawImage(img, x * sx, 0, strip * sx, img.height, x, amp + dy, strip + 0.6, h);
+function rasterise(img, w, h) {
+  const c = document.createElement("canvas");
+  c.width = w; c.height = h;
+  c.getContext("2d").drawImage(img, 0, 0, w, h);
+  return c;
+}
+
+async function makeRenderer(kind, canvas, tex, opts) {
+  if (kind === "three") {
+    try { const r = await createThree(canvas, tex); if (r) return r; } catch (e) { console.warn("three.js cloth unavailable", e); }
+    kind = "webgl";
   }
-  ctx.globalCompositeOperation = "source-atop";
-  for (let x = 0; x < w; x += strip) {
-    const f = 0.15 + 0.85 * (x / w);
-    const ph = k * x - t;
-    const slope = Math.cos(ph) * f;
-    ctx.fillStyle = slope > 0 ? `rgba(255,255,255,${(0.2 * slope).toFixed(3)})` : `rgba(0,0,0,${(-0.28 * slope).toFixed(3)})`;
-    ctx.fillRect(x, 0, strip + 0.6, h + amp * 2);
+  if (kind === "webgl") {
+    try { const r = createWebGL(canvas, tex, opts); if (r) return r; } catch (e) { console.warn("WebGL cloth unavailable", e); }
   }
-  ctx.fillStyle = weavePattern(ctx);
-  ctx.fillRect(0, 0, w, h + amp * 2);
-  ctx.restore();
+  return createCanvas2D(canvas, tex);
+}
+
+/** Size a canvas for the view rect so the cloth's rest width maps to about `clothPx` pixels. */
+function sizeCanvas(canvas, sim, view, clothPx) {
+  const sc = clothPx / sim.cw;
+  canvas.width = Math.round(view.w * sc);
+  canvas.height = Math.round(view.h * sc);
 }
 
 export class ClothView {
-  constructor(canvas) {
-    this.canvas = canvas;
-    this.ctx = canvas.getContext("2d");
-    this.t = 0;
+  /** host: an element the view puts its canvas into (a canvas is replaced when the renderer changes). */
+  constructor(host) {
+    this.host = host;
     this.playing = true;
-    this.img = null;
+    this.kind = "webgl";
     this.raf = 0;
+    this.token = 0;
   }
-  async setSvg(svg, w, h) {
-    const scale = Math.min(2, 1400 / w);
-    this.w = Math.round(w * scale); this.h = Math.round(h * scale);
-    this.img = await svgToImage(svg);
-    this.canvas.width = this.w;
-    this.canvas.height = Math.round(this.h * 1.1);
-    this.draw();
+  /**
+   * @param svg flat design as an SVG string, rendered at width w
+   * @param hang "pole" or "bar"
+   */
+  async show(kind, svg, w, h, hang) {
+    const token = ++this.token;
+    this.stop();
+    const img = await svgToImage(svg);
+    if (token !== this.token) return;
+    const texScale = Math.min(1, 2048 / Math.max(w, h));
+    const tex = rasterise(img, Math.round(w * texScale), Math.round(h * texScale));
+    const sim = new ClothSim(w / h, hang, kind === "2d" ? 26 : 40);
+    sim.settle(1.5);
+    const view = viewRect(sim);
+    const canvas = document.createElement("canvas");
+    canvas.setAttribute("aria-label", "Design shown as cloth");
+    sizeCanvas(canvas, sim, view, Math.min(kind === "2d" ? 900 : 1400, w));
+    const renderer = await makeRenderer(kind, canvas, tex);
+    if (token !== this.token) { renderer.dispose(); return; }
+    this.renderer?.dispose();
+    Object.assign(this, { renderer, sim, view, kind, canvas });
+    this.host.replaceChildren(canvas);
+    renderer.draw(sim, view);
+    this.fallback = renderer.kind !== kind ? renderer.kind : null;
     if (this.playing) this.start();
   }
-  draw() { if (this.img) drawCloth(this.ctx, this.img, this.w, this.h, this.t, { amp: 0.04 }); }
   start() {
     cancelAnimationFrame(this.raf);
-    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce) { this.draw(); return; }
-    const tick = () => { this.t += 0.045; this.draw(); this.raf = requestAnimationFrame(tick); };
+    if (!this.renderer) return;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let last = performance.now();
+    const tick = (now) => {
+      const steps = this.sim.advance((now - last) / 1000);
+      last = now;
+      if (steps) this.renderer.draw(this.sim, this.view);
+      this.raf = requestAnimationFrame(tick);
+    };
     this.raf = requestAnimationFrame(tick);
   }
   stop() { cancelAnimationFrame(this.raf); }
+  hide() { this.token++; this.stop(); this.renderer?.dispose(); this.renderer = null; this.host.replaceChildren(); }
   toggle() { this.playing = !this.playing; this.playing ? this.start() : this.stop(); return this.playing; }
+}
+
+/**
+ * Export: the cloth after a fixed settling time, so the same design always gives the same picture.
+ * Draws with WebGL where available, else 2D, then crops to the cloth.
+ */
+export async function renderClothStill(img, width, hang) {
+  const w = img.width, h = img.height;
+  const tex = rasterise(img, w, h);
+  const sim = new ClothSim(w / h, hang, 48);
+  sim.settle(6);
+  const view = viewRect(sim);
+  const canvas = document.createElement("canvas");
+  canvas.width = width;
+  canvas.height = Math.round((view.h / view.w) * width);
+  const r = await makeRenderer("webgl", canvas, tex, { preserve: true });
+  r.draw(sim, view);
+  // copy out to a plain 2D canvas, cropped to the cloth plus a small margin
+  const full = document.createElement("canvas");
+  full.width = canvas.width; full.height = canvas.height;
+  const fctx = full.getContext("2d", { willReadFrequently: true });
+  fctx.drawImage(canvas, 0, 0);
+  r.dispose();
+  const { data } = fctx.getImageData(0, 0, full.width, full.height);
+  let x0 = full.width, y0 = full.height, x1 = -1, y1 = -1;
+  for (let y = 0; y < full.height; y++) for (let x = 0; x < full.width; x++) {
+    if (data[(y * full.width + x) * 4 + 3] > 8) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+  }
+  if (x1 < 0) return full;
+  const m = Math.round(width * 0.02);
+  x0 = Math.max(0, x0 - m); y0 = Math.max(0, y0 - m); x1 = Math.min(full.width - 1, x1 + m); y1 = Math.min(full.height - 1, y1 + m);
+  const out = document.createElement("canvas");
+  out.width = x1 - x0 + 1; out.height = y1 - y0 + 1;
+  out.getContext("2d").drawImage(full, -x0, -y0);
+  return out;
+}
+
+export function hangFor(doc, isShieldShape) {
+  return isShieldShape || doc.shape === "gonfalon" ? "bar" : "pole";
 }

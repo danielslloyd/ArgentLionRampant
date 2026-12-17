@@ -14,7 +14,8 @@
     "assets:credits": "node tools/write-credits.mjs"
   },
   "dependencies": {
-    "jszip": "^3.10.2"
+    "jszip": "^3.10.2",
+    "three": "^0.187.0"
   },
   "devDependencies": {
     "jsdom": "^25.0.1",
