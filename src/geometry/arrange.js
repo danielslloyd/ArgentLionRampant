@@ -102,16 +102,32 @@ function orlePoints(n, ctx, inset) {
   const { W, H } = ctx;
   const field = ctx.field;
   const samples = [];
-  const top = field.y + inset, bot = (ctx.shape ? H : field.y + field.h) - inset * 1.2;
+  const top = field.y + inset, bot = (ctx.shape ? H : field.y + field.h) - inset;
   const steps = 60;
   const left = [], right = [];
+  // Inset perpendicular to the outline, not just sideways: a point is on the path when a disc of
+  // radius inset around it touches the outline, so slanted flanks and pointed bases keep the
+  // charges centred on the bordure. Rows past the bottom of that path are dropped.
+  const span = (y) => {
+    const [a, b] = ctx.shape ? widthAt(ctx.shape, W, H, Math.min(H - 0.01, Math.max(0.01, y))) : [0, W];
+    return [Math.max(a, field.x), Math.min(b, field.x + field.w)];
+  };
+  const K = 8;
   for (let i = 0; i <= steps; i++) {
     const y = top + ((bot - top) * i) / steps;
-    let [a, b] = ctx.shape ? widthAt(ctx.shape, W, H, y) : [0, W];
-    a = Math.max(a, field.x) + inset; b = Math.min(b, field.x + field.w) - inset;
-    if (b - a < inset * 0.5) { a = b = (a + b) / 2; }
+    let a = -Infinity, b = Infinity;
+    for (let k = -K; k <= K; k++) {
+      const dy = (inset * k) / K, dx = Math.sqrt(Math.max(0, inset * inset - dy * dy));
+      const [l, r] = span(y + dy);
+      a = Math.max(a, l + dx); b = Math.min(b, r - dx);
+    }
+    if (b - a < 0) {
+      if (i && i > steps / 2) break;
+      continue;
+    }
     left.push([a, y]); right.push([b, y]);
   }
+  const topW = right[0][0] - left[0][0];
   samples.push(...right, ...left.reverse());
   const cum = [0];
   for (let i = 1; i <= samples.length; i++) {
@@ -121,7 +137,7 @@ function orlePoints(n, ctx, inset) {
   const L = cum[cum.length - 1];
   const pts = [];
   // start a little in from the dexter chief corner so a chief row of three appears
-  const start = cum[steps + 1] + (L - cum[steps + 1]) - (field.w - 2 * inset) * 0.5;
+  const start = L - topW * 0.5; // the top edge is the closing segment
   for (let k = 0; k < n; k++) {
     const s = (start + (k * L) / n) % L;
     let i = 1;
@@ -143,7 +159,9 @@ export function arrangeGroup(group, ctx) {
   const field = ctx.field;
   const arr = group.arrangement || "auto";
   const ref = ctx.ref;
-  const sc = (slots) => slots.map((p) => ({ ...p, s: p.s * scale }));
+  // maxS: the most room a slot has (a charge on a bordure must stay within its width, or the
+  // shield's edge clips it), whatever the size slider asks for
+  const sc = (slots) => slots.map(({ maxS, ...p }) => ({ ...p, s: Math.min(p.s * scale, maxS ?? Infinity) }));
 
   if (arr === "free" && group.positions?.length) {
     return group.positions.slice(0, n).map((p) => ({ x: p.x * ctx.W, y: p.y * ctx.H, s: (p.s ?? 0.3) * ref * scale, r: p.r || 0 }));
@@ -306,7 +324,8 @@ function onOrdinary(on, n, ctx) {
     case "orle": {
       const { pts, perim } = orlePoints(n, { ...ctx, field: { x: 0, y: 0, w: ctx.W, h: ctx.H } }, on.orle.inset);
       const s = Math.min((perim / n) * 0.55, on.orle.inset * 1.7);
-      return pts.map(([x, y]) => ({ x, y, s }));
+      const maxS = on.orle.width ? Math.min((perim / n) * 0.9, on.orle.width * 0.95) : undefined;
+      return pts.map(([x, y]) => ({ x, y, s, maxS }));
     }
     default:
       return [];
