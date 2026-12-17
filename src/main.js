@@ -25,6 +25,8 @@ function ringed(d, l) {
   if (l.placement?.startsWith("on:")) return ["bordure", "orle"].includes(d.layers.find((o) => o.id === l.placement.slice(3))?.type);
   return ["in-orle", "in-annulo"].includes(l.arrangement);
 }
+// Arrangements whose pattern the Reverse checkbox turns over (rings are handled by ringed()).
+const REVERSIBLE = new Set(["auto", "rows", "grid", "in-chevron"]);
 import { getCharge, ensureLoaded, chargesFor } from "./charges/index.js";
 import { isHex, tinctureName } from "./tinctures.js";
 
@@ -416,7 +418,8 @@ function renderInspector() {
     if (d.outline) sec.append(outlineRow(l, d, set, row, "c"));
     sec.append(row("Rotation", select([[0, "Upright"], [45, "Bendwise (45°)"], [90, "Fesswise (90°)"], [180, "Inverted (180°)"], [270, "270°"], [315, "Bendwise sinister"]], l.rotation || 0, (v) => set((t) => { t.rotation = +v; }), { id: "c-rot" }), "c-rot"));
     if (ringed(d, l)) sec.append(row("Facing", select([["upright", "Upright"], ["out", "Outward (tops to the edge)"], ["in", "Inward (tops to the centre)"]], l.facing || "upright", (v) => set((t) => { t.facing = v; }), { id: "c-face" }), "c-face"));
-    if (ringed(d, l)) sec.append(el("label", { class: "hint", style: { display: "flex", gap: "6px" }, title: "Turn the ring half a step: an odd number starts at the bottom instead of the top, an even number moves into the gaps. Two layers, one reversed, alternate." }, el("input", { type: "checkbox", checked: !!l.reverse, onchange: (e) => set((t) => { t.reverse = e.target.checked; }) }), "Reverse (into the gaps)"));
+    const ring = ringed(d, l), flips = !l.placement?.startsWith("on:") && REVERSIBLE.has(l.arrangement || "auto");
+    if (ring || flips) sec.append(el("label", { class: "hint", style: { display: "flex", gap: "6px" }, title: ring ? "Turn the ring half a step: an odd number starts at the bottom instead of the top, an even number moves into the gaps. Two layers, one reversed, alternate." : "Turn the pattern over: rows of 2 and 1 become 1 and 2, charges about an ordinary swap sides, a chevron is inverted." }, el("input", { type: "checkbox", checked: !!l.reverse, onchange: (e) => set((t) => { t.reverse = e.target.checked; }) }), ring ? "Reverse (into the gaps)" : "Reverse (turn the pattern over)"));
     sec.append(el("label", { class: "hint", style: { display: "flex", gap: "6px" } }, el("input", { type: "checkbox", checked: !!l.flip, onchange: (e) => set((t) => { t.flip = e.target.checked; }) }), "Face sinister (contourné)"));
     if (c?.source?.kind === "commons") sec.append(el("p", { class: "hint", html: `Artwork: <a href="${c.source.descUrl}" target="_blank" rel="noopener">${c.source.file}</a> by ${c.source.author}, ${c.source.license}` }));
     else sec.append(el("p", { class: "hint", text: "Original drawing for this project (MIT)." }));

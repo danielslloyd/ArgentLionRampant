@@ -209,12 +209,16 @@ export function arrangeGroup(group, ctx) {
 
   if (arr === "auto" && ctx.principal?.zones?.length) {
     const g = ctx.principal;
-    const share = g.share ? g.share(n) : [n];
+    // reversed: the zones trade their shares (two in chief and one in base become one and two);
+    // a lone zone turns its pyramid over instead
+    let share = g.share ? g.share(n) : [n];
+    if (group.reverse && g.zones.length > 1) share = g.zones.map((_, i) => share[g.zones.length - 1 - i] || 0);
     const out = [];
     g.zones.forEach((z, i) => {
       const k = share[i] || 0;
       if (!k) return;
-      const rows = z.flow === "column" ? Array(k).fill(1) : z.flow === "row" ? [k] : pyramid(k);
+      let rows = z.flow === "column" ? Array(k).fill(1) : z.flow === "row" ? [k] : pyramid(k);
+      if (group.reverse && g.zones.length === 1) rows = rows.slice().reverse();
       out.push(...fillRows(rows, pad(z.box, 0.06), ctx, { maxSize: ref * 0.32 }));
     });
     // equalise sizes: heraldic charges in one group share one size
@@ -257,12 +261,15 @@ export function arrangeGroup(group, ctx) {
       break;
     }
     case "in-chevron": {
-      const apex = [ctx.fx, field.y + field.h * 0.25];
+      // reversed: a chevron inverted, its point in base
+      const inv = !!group.reverse;
+      const apex = [ctx.fx, field.y + field.h * (inv ? 0.75 : 0.25)];
+      const endY = field.y + field.h * (inv ? 0.25 : 0.75);
       const half = Math.ceil(n / 2);
-      const left = along(apex, [field.x + field.w * 0.12, field.y + field.h * 0.75], half, ref * 0.25);
-      const right = along(apex, [field.x + field.w * 0.88, field.y + field.h * 0.75], n - half, ref * 0.25);
+      const left = along(apex, [field.x + field.w * 0.12, endY], half, ref * 0.25);
+      const right = along(apex, [field.x + field.w * 0.88, endY], n - half, ref * 0.25);
       slots = [...left, ...right];
-      if (n % 2) slots[0] = { ...slots[0], x: apex[0], y: apex[1] + slots[0].s * 0.2 };
+      if (n % 2) slots[0] = { ...slots[0], x: apex[0], y: apex[1] + slots[0].s * (inv ? -0.2 : 0.2) };
       const s = Math.min(...slots.map((p) => p.s));
       slots = slots.map((p) => ({ ...p, s }));
       break;
@@ -287,13 +294,14 @@ export function arrangeGroup(group, ctx) {
       const cols = Math.ceil(Math.sqrt(n * (box.w / box.h)));
       const rows = [];
       for (let left = n; left > 0; left -= cols) rows.push(Math.min(cols, left));
-      slots = fillRows(rows, box, ctx);
+      slots = fillRows(group.reverse ? rows.reverse() : rows, box, ctx);
       break;
     }
     default: {
       // auto / rows on an open field
       let rows = rowPattern(n);
       if (!ctx.shield && n === 2) rows = [2];
+      if (group.reverse) rows = rows.slice().reverse();
       if (n === 1) {
         const s = Math.min(field.w, field.h) * (ctx.shield ? 0.8 : 0.62);
         const cy = ctx.shield ? Math.min(ctx.fy + field.h * 0.04, field.y + field.h * 0.5) : field.y + field.h / 2;
