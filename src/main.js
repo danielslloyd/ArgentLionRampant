@@ -224,7 +224,7 @@ function renderLeft() {
   const n = divisionSlots(f);
   for (let i = 0; i < n; i++) {
     fieldSec.append(el("div", { class: "row", style: { alignItems: "start" } }, el("span", { class: "lbl" }, n === 1 ? "Tincture" : `Tincture ${i + 1}`),
-      tincturePicker({ value: f.tinctures[i], mode: d.mode, rendition: d.rendition, compact: n > 2, onPick: (v, cont) => change((x) => { x.field.tinctures[i] = v; }, { mergeKey: cont ? "field-t" + i : null }) })));
+      tincturePicker({ value: f.tinctures[i], mode: d.mode, rendition: d.rendition, compact: n > 2, onPick: (v, cont) => change((x) => { x.field.tinctures[i] = v; }, { kind: cont === "live" ? "canvas" : "all", mergeKey: cont ? "field-t" + i : null }) })));
   }
 
   const finishSec = el("section", { class: "section" }, el("h2", {}, "Finish"),
@@ -438,7 +438,7 @@ function renderInspector() {
   const row = (label, node, id) => el("div", { class: "row", style: { alignItems: "start" } }, el("label", { for: id }, label), node);
   if (l.kind === "ordinary") {
     sec.append(row("Type", select(m.ordinaries.filter((k) => ORDINARIES[k]).map((k) => [k, ORDINARIES[k].label]), l.type, (v) => set((t) => { t.type = v; if (ORDINARIES[v]?.count && !t.count) t.count = ORDINARIES[v].count; }), { id: "o-type" }), "o-type"));
-    sec.append(row("Tincture", tincturePicker({ value: l.tincture, mode: d.mode, rendition: d.rendition, allowCounter: party, onPick: (v, cont) => set((t) => { t.tincture = v; }, { mergeKey: cont ? "ot" : null }) })));
+    sec.append(row("Tincture", tincturePicker({ value: l.tincture, mode: d.mode, rendition: d.rendition, allowCounter: party, onPick: (v, cont) => set((t) => { t.tincture = v; }, { kind: cont === "live" ? "canvas" : "all", mergeKey: cont ? "ot" : null }) })));
     if (!["canton", "quarter", "label", "flaunches", "hoist-triangle", "y-pall", "orle"].includes(l.type)) sec.append(row("Line", select(m.lines.map((k) => [k, LINES[k].label]), l.line || "straight", (v) => set((t) => { t.line = v; }), { id: "o-line" }), "o-line"));
     sec.append(row("Size", el("input", { id: "o-size", type: "range", min: 0.4, max: 2, step: 0.05, value: l.size ?? 1, oninput: (e) => set((t) => { t.size = +e.target.value; }, { kind: "canvas", mergeKey: "osize" + l.id }) }), "o-size"));
     if (d.outline) sec.append(outlineRow(l, d, set, row, "o"));
@@ -447,15 +447,15 @@ function renderInspector() {
     if (["canton", "quarter", "stripe"].includes(l.type)) sec.append(el("label", { class: "hint", style: { display: "flex", gap: "6px" } }, el("input", { type: "checkbox", checked: !!l.sinister, onchange: (e) => set((t) => { t.sinister = e.target.checked; }) }), l.type === "stripe" ? "Run the other way (sinister)" : "Sinister side (fly)"));
     const fim = !!l.fimbriation?.tincture;
     sec.append(el("label", { class: "hint", style: { display: "flex", gap: "6px" } }, el("input", { type: "checkbox", checked: fim, onchange: (e) => set((t) => { t.fimbriation = e.target.checked ? { tincture: d.mode === "modern" || d.mode === "whimsy" ? "#ffffff" : "argent", width: 0.035 } : null; }) }), "Fimbriated (narrow edging)"));
-    if (fim) sec.append(row("Edging", tincturePicker({ value: l.fimbriation.tincture, mode: d.mode, rendition: d.rendition, compact: true, onPick: (v) => set((t) => { t.fimbriation.tincture = v; }) })));
+    if (fim) sec.append(row("Edging", tincturePicker({ value: l.fimbriation.tincture, mode: d.mode, rendition: d.rendition, compact: true, onPick: (v, cont) => set((t) => { t.fimbriation.tincture = v; }, { kind: cont === "live" ? "canvas" : "all", mergeKey: cont ? "ft" + l.id : null }) })));
     sec.append(el("button", { class: "btn", onclick: () => openChargePicker({ mode: d.mode, region: d.region, tincture: contrasting(), rendition: d.rendition, onPick: (id) => { selectLayer(l.id); addChargeLayer(id); } }) }, "+ Charge on this " + (ORDINARIES[l.type]?.label || "ordinary").toLowerCase()));
   } else {
     const c = getCharge(l.charge);
     sec.append(row("Charge", el("button", { class: "btn", style: { justifyContent: "flex-start" }, onclick: () => openChargePicker({ mode: d.mode, region: d.region, tincture: l.tincture === "counterchanged" ? "argent" : l.tincture, rendition: d.rendition, onPick: (id) => set((t) => { t.charge = id; }) }) }, el("span", { style: { width: "26px", height: "26px", display: "inline-block" }, html: chargePreview(l.charge, l.tincture === "counterchanged" ? "argent" : l.tincture, l.second, d.rendition) }), c?.name || l.charge)));
-    sec.append(row("Tincture", tincturePicker({ value: l.tincture, mode: d.mode, rendition: d.rendition, allowCounter: party, onPick: (v, cont) => set((t) => { t.tincture = v; t.tinctureSet = true; }, { mergeKey: cont ? "ct" : null }) })));
+    sec.append(row("Tincture", tincturePicker({ value: l.tincture, mode: d.mode, rendition: d.rendition, allowCounter: party, onPick: (v, cont) => set((t) => { t.tincture = v; t.tinctureSet = true; }, { kind: cont === "live" ? "canvas" : "all", mergeKey: cont ? "ct" : null }) })));
     if (c?.slots?.includes("second")) {
       const lab = c.cat === "beast" || c.cat === "monster" ? "Armed & langued" : c.cat === "bird" ? "Beaked & membered" : c.second?.label || "Detail";
-      sec.append(row(lab, tincturePicker({ value: l.second, mode: d.mode, rendition: d.rendition, compact: true, allowNone: true, onPick: (v, cont) => set((t) => { t.second = v; }, { mergeKey: cont ? "cs" : null }) })));
+      sec.append(row(lab, tincturePicker({ value: l.second, mode: d.mode, rendition: d.rendition, compact: true, allowNone: true, onPick: (v, cont) => set((t) => { t.second = v; }, { kind: cont === "live" ? "canvas" : "all", mergeKey: cont ? "cs" : null }) })));
     }
     sec.append(row("Number", el("input", { id: "c-count", type: "number", min: 1, max: 24, value: l.count || 1, onchange: (e) => set((t) => { t.count = Math.max(1, Math.min(24, +e.target.value || 1)); if (t.arrangement === "free") t.arrangement = "auto"; }) }), "c-count"));
     const onOpts = [["field", "The field"], ...d.layers.filter((o) => o.kind === "ordinary").map((o) => ["on:" + o.id, "On the " + (ORDINARIES[o.type]?.label || o.type).toLowerCase()])];

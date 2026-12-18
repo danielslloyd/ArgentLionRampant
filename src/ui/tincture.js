@@ -4,6 +4,8 @@ import { paletteFor, MODES } from "../modes.js";
 import { tinctureName, isHex, TINCTURES } from "../tinctures.js";
 import { swatchSvg } from "../render/svg.js";
 
+// onPick(value, cont): cont is "live" while the custom colour is being dragged (the caller should
+// redraw only the canvas, so the native picker isn't destroyed and closed), "done" when it closes.
 export function tincturePicker({ value, mode, rendition, onPick, allowCounter = false, allowNone = false, compact = false }) {
   const pal = paletteFor(mode);
   const groups = new Map();
@@ -25,7 +27,7 @@ export function tincturePicker({ value, mode, rendition, onPick, allowCounter = 
   if (allowCounter) extra.append(el("button", { class: "sw cc", type: "button", title: "Counterchanged", "aria-label": "Counterchanged", "aria-pressed": String(value === "counterchanged"), onclick: () => onPick("counterchanged") }));
   if (allowNone) extra.append(el("button", { class: "chip", type: "button", "aria-pressed": String(!value), onclick: () => onPick(null) }, "None"));
   if (MODES[mode]?.customColours) {
-    const input = el("input", { type: "color", value: isHex(value) ? value : "#3366cc", "aria-label": "Custom colour", oninput: (e) => onPick(e.target.value, true) });
+    const input = el("input", { type: "color", value: isHex(value) ? value : "#3366cc", "aria-label": "Custom colour", oninput: (e) => onPick(e.target.value, "live"), onchange: (e) => onPick(e.target.value, "done") });
     extra.append(el("label", { class: "sw custom", title: "Custom colour" }, input));
   }
   if (extra.childNodes.length) wrap.append(extra);
