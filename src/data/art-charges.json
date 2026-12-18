@@ -25,7 +25,8 @@
     "cat": "fish",
     "modes": ["fantasy", "whimsy"],
     "regions": ["*"],
-    "slots": ["main"],
+    "slots": ["main", "second"],
+    "second": { "label": "Eyed & suckered", "default": "ink" },
     "vb": [512, 512],
     "source": {
       "kind": "art",

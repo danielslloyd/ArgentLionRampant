@@ -52,9 +52,10 @@ function chargeSymbol(charge, colours, defs, ctx, rendition, outline) {
   const m = colours.main, s = colours.second;
   const mHex = hexFor(m === "counterchanged" ? "argent" : m, rendition);
   const sDefault = charge.fixed?.s || charge.second?.default;
-  const sHex = s ? hexFor(s, rendition) : sDefault ? hexFor(sDefault, rendition) : mHex;
   const furFill = TINCTURES[m]?.fur ? fillFor(m, defs, ctx, rendition) : null;
   const k = inkFor(mHex);
+  // second.default "ink": the detail is drawn in the outline colour until a tincture is chosen
+  const sHex = s ? hexFor(s, rendition) : sDefault === "ink" ? k : sDefault ? hexFor(sDefault, rendition) : mHex;
   const key = `sym:${charge.id}:${m}:${s}:${isTemplated(charge) ? !!outline : outline}:${rendition}`;
   return defs.add(key, (id) => {
     const [w, h] = charge.vb || [100, 100];
