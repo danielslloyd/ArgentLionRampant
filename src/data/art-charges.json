@@ -16,5 +16,23 @@
       "author": "made with QuiverAI Arrow for this project",
       "license": "project artwork"
     }
+  },
+  {
+    "id": "squid",
+    "name": "Squid",
+    "blazon": "squid",
+    "plural": "squids",
+    "cat": "fish",
+    "modes": ["fantasy", "whimsy"],
+    "regions": ["*"],
+    "slots": ["main"],
+    "vb": [512, 512],
+    "source": {
+      "kind": "art",
+      "path": "charges/art/squid.svg",
+      "file": "octopus.svg",
+      "author": "made with QuiverAI Arrow for this project",
+      "license": "project artwork"
+    }
   }
 ]

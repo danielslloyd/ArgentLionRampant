@@ -13,6 +13,7 @@ released under the MIT licence (see `LICENSE`).
 ## Other charge artwork
 
 - Hapex rampant (`public/charges/art/hapex-rampant.svg`): made with QuiverAI Arrow for this project.
+- Squid (`public/charges/art/squid.svg`): made with QuiverAI Arrow for this project.
 
 ## Wikimedia Commons charges
 
