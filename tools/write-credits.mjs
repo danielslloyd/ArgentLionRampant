@@ -7,6 +7,7 @@ import { fileURLToPath } from "node:url";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const { charges } = JSON.parse(fs.readFileSync(path.join(ROOT, "tools/commons-sources.json"), "utf8"));
 const meta = JSON.parse(fs.readFileSync(path.join(ROOT, "tools/commons-meta.json"), "utf8"));
+const art = JSON.parse(fs.readFileSync(path.join(ROOT, "src/data/art-charges.json"), "utf8"));
 const manifest = new Set(JSON.parse(fs.readFileSync(path.join(ROOT, "src/data/commons-manifest.json"), "utf8")).map((m) => m.id));
 
 const RANK = [/^public domain|^pdm|^cc0/i, /^cc by \d/i, /^cc by-sa/i, /gfdl/i];
@@ -36,6 +37,10 @@ released under the MIT licence (see \`LICENSE\`).
 ## Libraries
 
 - [Clipper](https://sourceforge.net/projects/jsclipper/) (\`clipper-lib\`, Angus Johnson and Timo Kähkönen, Boost Software License 1.0) offsets shield and flag outlines for bordures and orles.
+
+## Other charge artwork
+
+${art.map((c) => `- ${c.name} (\`public/${c.source.path}\`): ${c.source.author}.`).join("\n")}
 
 ## Wikimedia Commons charges
 

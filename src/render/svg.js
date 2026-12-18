@@ -11,7 +11,7 @@ import { arrangeGroup, facingRotation } from "../geometry/arrange.js";
 import { geometryContext } from "../model.js";
 import { TINCTURES, hexFor, inkFor, isHex } from "../tinctures.js";
 import { furPattern } from "./furs.js";
-import { getCharge, templateFor } from "../charges/index.js";
+import { getCharge, templateFor, isTemplated } from "../charges/index.js";
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
 const r1 = (n) => Math.round(n * 10) / 10;
@@ -55,11 +55,11 @@ function chargeSymbol(charge, colours, defs, ctx, rendition, outline) {
   const sHex = s ? hexFor(s, rendition) : sDefault ? hexFor(sDefault, rendition) : mHex;
   const furFill = TINCTURES[m]?.fur ? fillFor(m, defs, ctx, rendition) : null;
   const k = inkFor(mHex);
-  const key = `sym:${charge.id}:${m}:${s}:${charge.source?.kind === "commons" ? !!outline : outline}:${rendition}`;
+  const key = `sym:${charge.id}:${m}:${s}:${isTemplated(charge) ? !!outline : outline}:${rendition}`;
   return defs.add(key, (id) => {
     const [w, h] = charge.vb || [100, 100];
     let body;
-    if (charge.source?.kind === "commons") {
+    if (isTemplated(charge)) {
       const tpl = templateFor(charge.id);
       if (!tpl) return `<symbol id="${id}" viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="${k}" stroke-width="3" stroke-dasharray="8 6"/></symbol>`;
       const shade = mix(mHex, k, 0.35);

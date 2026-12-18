@@ -1,7 +1,9 @@
-// Charge registry: original drawings plus Wikimedia Commons charges listed in the manifest written by
-// tools/commons-fetch.mjs. Commons SVG templates load lazily from public/charges/commons/.
+// Charge registry: original drawings, Wikimedia Commons charges listed in the manifest written by
+// tools/commons-fetch.mjs, and other contributed artwork listed in src/data/art-charges.json. SVG
+// templates load lazily: Commons ones from public/charges/commons/, others from their source.path.
 import { ORIGINAL_CHARGES } from "./original.js";
 import commonsManifest from "../data/commons-manifest.json";
+import artCharges from "../data/art-charges.json";
 import commonsSources from "../../tools/commons-sources.json";
 
 const registry = new Map();
@@ -10,6 +12,13 @@ for (const c of ORIGINAL_CHARGES) {
   registry.set(c.id, { slots: ["main"], vb: [100, 100], ...c, source: { kind: "original" } });
 }
 for (const c of commonsManifest) registry.set(c.id, { ...c, vb: c.vb || [100, 100] });
+for (const c of artCharges) registry.set(c.id, { ...c, vb: c.vb || [100, 100] });
+
+// True for charges drawn from a recoloured SVG template (Commons or contributed art) rather than code.
+export function isTemplated(c) {
+  const k = c?.source?.kind;
+  return k === "commons" || k === "art";
+}
 
 // Commons charges that are curated but not downloaded yet (see README → "Commons artwork").
 export const PENDING_COMMONS = commonsSources.charges.filter((c) => !registry.has(c.id));
@@ -45,10 +54,10 @@ export function setTemplate(id, text) {
 }
 
 export function ensureLoaded(ids, base = typeof document !== "undefined" ? document.baseURI : "") {
-  const want = [...new Set(ids)].filter((id) => registry.get(id)?.source?.kind === "commons" && !templates.has(id));
+  const want = [...new Set(ids)].filter((id) => isTemplated(registry.get(id)) && !templates.has(id));
   return Promise.all(want.map((id) => {
     if (!pending.has(id)) {
-      pending.set(id, fetch(new URL(`charges/commons/${id}.svg`, base)).then((r) => (r.ok ? r.text() : null)).then((t) => {
+      pending.set(id, fetch(new URL(registry.get(id).source.path || `charges/commons/${id}.svg`, base)).then((r) => (r.ok ? r.text() : null)).then((t) => {
         if (t) templates.set(id, t);
         pending.delete(id);
       }).catch(() => pending.delete(id)));
@@ -58,6 +67,6 @@ export function ensureLoaded(ids, base = typeof document !== "undefined" ? docum
 }
 
 export function sourceCredit(c) {
-  if (!c?.source || c.source.kind !== "commons") return null;
-  return { name: c.name, file: c.source.file, author: c.source.author, license: c.source.license, licenseUrl: c.source.licenseUrl, descUrl: c.source.descUrl };
+  if (!isTemplated(c)) return null;
+  return { kind: c.source.kind, name: c.name, file: c.source.file, author: c.source.author, license: c.source.license, licenseUrl: c.source.licenseUrl, descUrl: c.source.descUrl };
 }

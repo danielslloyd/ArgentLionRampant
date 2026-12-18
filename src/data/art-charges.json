@@ -1,0 +1,20 @@
+[
+  {
+    "id": "hapex-rampant",
+    "name": "Hapex rampant",
+    "blazon": "hapex rampant",
+    "plural": "hapexes rampant",
+    "cat": "monster",
+    "modes": ["fantasy", "whimsy"],
+    "regions": ["*"],
+    "slots": ["main"],
+    "vb": [512, 512],
+    "source": {
+      "kind": "art",
+      "path": "charges/art/hapex-rampant.svg",
+      "file": "winged-beast-1.svg",
+      "author": "made with QuiverAI Arrow for this project",
+      "license": "project artwork"
+    }
+  }
+]
