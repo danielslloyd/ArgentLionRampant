@@ -12,6 +12,7 @@ import { ClothView, CLOTH_RENDERERS, hangFor } from "./render/cloth.js";
 import { blazon } from "./blazon.js";
 import { checkTinctures } from "./rules.js";
 import { randomDoc } from "./random.js";
+import { COLOUR_SCHEMES, SCHEME_MODES, DEFAULT_SCHEME } from "./palettes.js";
 import { createDoc, ordinaryLayer, chargeLayer, normalizeDoc, geometryContext } from "./model.js";
 import { MODES, MODE_ORDER } from "./modes.js";
 import { REGIONS } from "./regions.js";
@@ -35,6 +36,13 @@ const app = document.getElementById("app");
 const doc = () => state.doc;
 const modeDef = () => MODES[doc().mode] || MODES.strict;
 let keepShape = false;
+// colour scheme for generated designs, per open mode (see palettes.js)
+const colourScheme = { ...DEFAULT_SCHEME };
+try { Object.assign(colourScheme, JSON.parse(localStorage.getItem("alr:colours") || "{}")); } catch { /* ignore */ }
+function setColourScheme(mode, v) {
+  colourScheme[mode] = v;
+  try { localStorage.setItem("alr:colours", JSON.stringify(colourScheme)); } catch { /* ignore */ }
+}
 
 // ---------------- skeleton ----------------
 const top = el("header", { class: "topbar" });
@@ -71,6 +79,9 @@ function renderTop() {
   const regs = REGIONS[d.mode]?.list || {};
   const regionSel = select([["any", `Any ${REGIONS[d.mode]?.label.toLowerCase() || "region"}`], ...Object.entries(regs).map(([k, v]) => [k, v.label])], d.region || "any", (v) => change((x) => { x.region = v; }), { "aria-label": REGIONS[d.mode]?.label || "Region" });
   const gen = el("button", { class: "btn primary", title: "Generate a design (G)", onclick: generate }, "⟳ Generate");
+  const coloursSel = SCHEME_MODES.includes(d.mode)
+    ? select(Object.entries(COLOUR_SCHEMES).map(([k, v]) => [k, v.label]), colourScheme[d.mode], (v) => { setColourScheme(doc().mode, v); generate(); }, { "aria-label": "Colours for generated designs", title: Object.values(COLOUR_SCHEMES).map((v) => `${v.label}: ${v.blurb}`).join("\n") })
+    : null;
   const keep = el("label", { class: "hint", style: { display: "inline-flex", gap: "4px", alignItems: "center" } }, el("input", { type: "checkbox", checked: keepShape, onchange: (e) => { keepShape = e.target.checked; } }), "Keep shape");
   const file = menu("File", [
     ["New design", () => { replaceDoc(createDoc(d.mode)); selectLayer(null); }],
@@ -78,7 +89,7 @@ function renderTop() {
     ["Save project (.json)", () => exportJson(doc())],
     ["Copy share link", copyShareLink],
     "-",
-    ["Flag sheet…", () => openSheet({ mode: doc().mode, region: doc().region, onOpen: (nd) => { replaceDoc(nd); } })],
+    ["Flag sheet…", () => openSheet({ mode: doc().mode, region: doc().region, colours: colourScheme, onOpen: (nd) => { replaceDoc(nd); } })],
   ]);
   const exp = menu("Export", [
     ["SVG (vector)", () => exportSvg(doc())],
@@ -93,7 +104,7 @@ function renderTop() {
   const theme = el("button", { class: "btn ghost", title: "Switch light / dark", "aria-label": "Switch light or dark theme", onclick: toggleTheme, html: '<svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 2a8 8 0 0 1 0 16Z" fill="currentColor"/></svg>' });
   top.replaceChildren(
     el("div", { class: "brand", html: `<svg viewBox="0 0 60 70" aria-hidden="true"><path d="M0 0H60V32C60 52 46 63 30 70C14 63 0 52 0 32Z" fill="#c8102e"/><path d="M30 12L36 30H54L39 40L45 58L30 47L15 58L21 40L6 30H24Z" fill="#f6f5f0"/></svg><span>Argent Lion Rampant</span>` }),
-    modes, regionSel, gen, keep, el("span", { class: "spacer" }), file, exp,
+    modes, regionSel, ...(coloursSel ? [coloursSel] : []), gen, keep, el("span", { class: "spacer" }), file, exp,
     el("button", { class: "btn", onclick: () => openCredits(doc()) }, "Credits"), theme,
   );
 }
@@ -118,7 +129,7 @@ function switchMode(mode) {
 
 function generate() {
   const d = doc();
-  const nd = randomDoc(d.mode, d.region, Math.floor(Math.random() * 1e9), { shape: keepShape ? d.shape : null });
+  const nd = randomDoc(d.mode, d.region, Math.floor(Math.random() * 1e9), { shape: keepShape ? d.shape : null, colours: colourScheme[d.mode] });
   nd.region = d.region;
   if (keepShape) nd.ratio = d.ratio;
   replaceDoc(nd);
