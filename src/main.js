@@ -20,7 +20,7 @@ import { SHAPES, RATIOS, isShield } from "./geometry/shapes.js";
 import { DIVISIONS, divisionSlots } from "./geometry/divisions.js";
 import { ORDINARIES } from "./geometry/ordinaries.js";
 import { LINES } from "./geometry/lines.js";
-import { ARRANGEMENTS, facingRotation } from "./geometry/arrange.js";
+import { ARRANGEMENTS, PAIRINGS, facingRotation, formationApplies } from "./geometry/arrange.js";
 
 // Charges set round a ring or along the edge, which can be turned to face in or out.
 function ringed(d, l) {
@@ -329,7 +329,7 @@ canvasWrap.addEventListener("pointermove", (e) => {
     if (!l) return;
     if (l.arrangement !== "free") {
       const slots = layout(d).charges[l.id] || [];
-      l.positions = slots.map((p) => ({ x: p.x / ctx.W, y: p.y / ctx.H, s: p.s / ctx.ref / (l.size || 1), r: facingRotation(l.facing, p) }));
+      l.positions = slots.map((p) => ({ x: p.x / ctx.W, y: p.y / ctx.H, s: p.s / ctx.ref / (l.size || 1), r: facingRotation(l.facing, p), ...(p.f ? { f: true } : {}) }));
       l.arrangement = "free";
     }
     const p = l.positions[drag.index];
@@ -464,7 +464,13 @@ function renderInspector() {
     sec.append(row("Size", el("input", { id: "c-size", type: "range", min: 0.3, max: 2, step: 0.05, value: l.size ?? 1, oninput: (e) => set((t) => { t.size = +e.target.value; }, { kind: "canvas", mergeKey: "csize" + l.id }) }), "c-size"));
     if (d.outline) sec.append(outlineRow(l, d, set, row, "c"));
     sec.append(row("Rotation", select([[0, "Upright"], [45, "Bendwise (45°)"], [90, "Fesswise (90°)"], [180, "Inverted (180°)"], [270, "270°"], [315, "Bendwise sinister"]], l.rotation || 0, (v) => set((t) => { t.rotation = +v; }), { id: "c-rot" }), "c-rot"));
-    if (ringed(d, l)) sec.append(row("Facing", select([["upright", "Upright"], ["out", "Outward (tops to the edge)"], ["in", "Inward (tops to the centre)"]], l.facing || "upright", (v) => set((t) => { t.facing = v; }), { id: "c-face" }), "c-face"));
+    const form = formationApplies(l) && (l.count || 1) > 1;
+    if (form) {
+      sec.append(row("Spacing", el("input", { id: "c-spread", type: "range", min: 0.2, max: 2.5, step: 0.05, value: l.spread ?? 1, title: "Draw the charges together or spread them apart", oninput: (e) => set((t) => { t.spread = +e.target.value; }, { kind: "canvas", mergeKey: "cspread" + l.id }) }), "c-spread"));
+      sec.append(row("Turn set", el("input", { id: "c-turn", type: "range", min: -180, max: 180, step: 5, value: l.turn || 0, title: "Turn the whole formation about its centre (double-click to reset)", oninput: (e) => set((t) => { t.turn = +e.target.value; }, { kind: "canvas", mergeKey: "cturn" + l.id }), ondblclick: () => set((t) => { t.turn = 0; }) }), "c-turn"));
+      sec.append(row("Pairs", select(Object.entries(PAIRINGS), l.pairing || "", (v) => set((t) => { t.pairing = v || undefined; }), { id: "c-pair" }), "c-pair"));
+    }
+    if (ringed(d, l) || form) sec.append(row("Facing", select([["upright", "Upright"], ["out", "Outward (tops away from the centre)"], ["in", "Inward (tops to the centre)"]], l.facing || "upright", (v) => set((t) => { t.facing = v; }), { id: "c-face" }), "c-face"));
     const ring = ringed(d, l), flips = !l.placement?.startsWith("on:") && REVERSIBLE.has(l.arrangement || "auto");
     if (ring || flips) sec.append(el("label", { class: "hint", style: { display: "flex", gap: "6px" }, title: ring ? "Turn the ring half a step: an odd number starts at the bottom instead of the top, an even number moves into the gaps. Two layers, one reversed, alternate." : "Turn the pattern over: rows of 2 and 1 become 1 and 2, charges about an ordinary swap sides, a chevron is inverted." }, el("input", { type: "checkbox", checked: !!l.reverse, onchange: (e) => set((t) => { t.reverse = e.target.checked; }) }), ring ? "Reverse (into the gaps)" : "Reverse (turn the pattern over)"));
     sec.append(el("label", { class: "hint", style: { display: "flex", gap: "6px" } }, el("input", { type: "checkbox", checked: !!l.flip, onchange: (e) => set((t) => { t.flip = e.target.checked; }) }), "Face sinister (contourné)"));

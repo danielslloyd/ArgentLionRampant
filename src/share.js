@@ -24,10 +24,10 @@ const TOP_IN = flip(TOP);
 const SKIP = new Set(["format", "version", "seed", "field", "layers"]);
 
 // Layer and field settings written as key:value tokens (bare key = true).
-const LKEY = { count: "n", arrangement: "a", size: "z", rotation: "r", flip: "f", hidden: "h", reverse: "rv", line: "l", second: "s", outlineWeight: "w", facing: "x", fimbriation: "fm", positions: "p", weights: "wt", bandSlots: "bs" };
+const LKEY = { count: "n", arrangement: "a", size: "z", rotation: "r", flip: "f", hidden: "h", reverse: "rv", line: "l", second: "s", outlineWeight: "w", facing: "x", fimbriation: "fm", positions: "p", weights: "wt", bandSlots: "bs", spread: "sp", turn: "tn", pairing: "pr" };
 const LKEY_IN = flip(LKEY);
 const BOOLS = new Set(["flip", "hidden", "reverse"]);
-const NUMS = new Set(["count", "size", "rotation", "outlineWeight", "points"]);
+const NUMS = new Set(["count", "size", "rotation", "outlineWeight", "points", "spread", "turn"]);
 const TINCT_KEYS = new Set(["second"]);
 
 // ---------- helpers ----------
@@ -42,7 +42,12 @@ const tIn = (s) => (/^[0-9a-f]{6}$/i.test(s) ? "#" + s.toLowerCase() : TINCT_IN[
 function valOut(key, v) {
   if (TINCT_KEYS.has(key)) return tOut(v);
   if (key === "fimbriation") return tOut(v.tincture) + (v.width !== undefined ? "~" + num(v.width) : "");
-  if (key === "positions") return v.map((p) => [p.x, p.y, p.s ?? 1, p.r || 0].map(num).join("~").replace(/~1~0$|~0$/, "")).join("!");
+  if (key === "positions") return v.map((p) => {
+    // x~y~size~rotation~flipped, dropping trailing defaults
+    const a = [p.x, p.y, p.s ?? 1, p.r || 0, p.f ? 1 : 0].map(num), dflt = [null, null, "1", "0", "0"];
+    while (a.length > 2 && a[a.length - 1] === dflt[a.length - 1]) a.pop();
+    return a.join("~");
+  }).join("!");
   if (Array.isArray(v) && v.every((x) => typeof x === "number")) return v.map(num).join("~");
   if (NUMS.has(key) && typeof v === "number") return num(v);
   if (typeof v === "string") { try { JSON.parse(v); } catch { return esc(v); } }
@@ -51,7 +56,7 @@ function valOut(key, v) {
 function valIn(key, s) {
   if (TINCT_KEYS.has(key)) return tIn(s);
   if (key === "fimbriation") { const [t, w] = s.split("~"); return { tincture: tIn(t), width: w !== undefined ? +w : 0.035 }; }
-  if (key === "positions") return s.split("!").map((e) => { const [x, y, sc = 1, r = 0] = e.split("~").map(Number); return { x, y, s: sc, r }; });
+  if (key === "positions") return s.split("!").map((e) => { const [x, y, sc = 1, r = 0, f = 0] = e.split("~").map(Number); return { x, y, s: sc, r, ...(f ? { f: true } : {}) }; });
   if (key === "weights" || key === "bandSlots") return s.split("~").map(Number);
   if (NUMS.has(key)) return +s;
   const raw = unesc(s);

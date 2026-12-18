@@ -216,7 +216,8 @@ export function renderDoc(doc, opts = {}) {
           const symId = chargeSymbol(charge, { main, second: l.second, userSet: !!l.tinctureSet }, defs, ctx, rendition, lw > 0 && s > 0 ? r2((lw * Math.max(vw, vh)) / s) : false);
           const w = vw >= vh ? s : (s * vw) / vh, h = vw >= vh ? (s * vh) / vw : s;
           const rot = ((l.rotation || 0) + (p.r || 0) + facingRotation(l.facing, p)) % 360;
-          const tf = rot || l.flip ? ` transform="translate(${r1(p.x)} ${r1(p.y)})${rot ? ` rotate(${rot})` : ""}${l.flip ? " scale(-1 1)" : ""} translate(${r1(-p.x)} ${r1(-p.y)})"` : "";
+          const fl = !!l.flip !== !!p.f;
+          const tf = rot || fl ? ` transform="translate(${r1(p.x)} ${r1(p.y)})${rot ? ` rotate(${rot})` : ""}${fl ? " scale(-1 1)" : ""} translate(${r1(-p.x)} ${r1(-p.y)})"` : "";
           const hit = interactive ? ` data-index="${i}"` : "";
           return `<g${tf}${hit}><use href="#${symId}" x="${r1(p.x - w / 2)}" y="${r1(p.y - h / 2)}" width="${r1(w)}" height="${r1(h)}"/>${interactive ? `<rect class="hit" x="${r1(p.x - w / 2)}" y="${r1(p.y - h / 2)}" width="${r1(w)}" height="${r1(h)}" fill="transparent"/>` : ""}</g>`;
         }).join("");
