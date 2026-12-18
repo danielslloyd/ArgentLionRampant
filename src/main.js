@@ -6,6 +6,7 @@ import { openChargePicker } from "./ui/picker.js";
 import { openSheet } from "./ui/sheet.js";
 import { openCredits } from "./ui/credits.js";
 import { exportSvg, exportPng, exportJson } from "./ui/exporting.js";
+import { encodeDoc, decodeDoc, codeFromHash, shareUrl } from "./share.js";
 import { renderDoc, layout, chargePreview, ordinaryPreview } from "./render/svg.js";
 import { ClothView, CLOTH_RENDERERS, hangFor } from "./render/cloth.js";
 import { blazon } from "./blazon.js";
@@ -75,6 +76,7 @@ function renderTop() {
     ["New design", () => { replaceDoc(createDoc(d.mode)); selectLayer(null); }],
     ["Open…", openFile],
     ["Save project (.json)", () => exportJson(doc())],
+    ["Copy share link", copyShareLink],
     "-",
     ["Flag sheet…", () => openSheet({ mode: doc().mode, region: doc().region, onOpen: (nd) => { replaceDoc(nd); } })],
   ]);
@@ -131,6 +133,30 @@ function openFile() {
   } });
   input.click();
 }
+
+async function copyShareLink() {
+  const url = await shareUrl(doc());
+  try { await navigator.clipboard.writeText(url); toast("Link copied — it opens this exact design"); } catch { prompt("Copy this link:", url); }
+}
+
+// Keep the address bar's #d=… in step with the design, so the URL itself can be bookmarked or shared.
+let hashTimer = 0, lastCode = codeFromHash(location.hash);
+function syncHash() {
+  clearTimeout(hashTimer);
+  hashTimer = setTimeout(async () => {
+    const code = await encodeDoc(doc());
+    if (code === lastCode) return;
+    lastCode = code;
+    history.replaceState(null, "", "#d=" + code);
+  }, 300);
+}
+async function openFromHash() {
+  const code = codeFromHash(location.hash);
+  if (!code || code === lastCode) return;
+  lastCode = code;
+  try { replaceDoc(await decodeDoc(code)); selectLayer(null); } catch { toast("That link doesn't hold a design this app can read."); }
+}
+window.addEventListener("hashchange", openFromHash);
 
 async function copyBlazon() {
   const text = blazon(doc());
@@ -437,6 +463,7 @@ function renderPanels() {
   renderInspector();
 }
 subscribe((kind) => {
+  if (kind !== "view") syncHash();
   if (kind === "canvas") { renderCanvas(); return; }
   if (kind === "view") { renderStageTools(); renderCanvas(); return; }
   renderPanels();
@@ -459,7 +486,8 @@ document.addEventListener("keydown", (e) => {
 
 // first run: a sample design rather than an empty field
 const seen = (() => { try { return localStorage.getItem("alr:seen"); } catch { return "1"; } })();
-if (!doc().layers.length && doc().field.type === "plain" && !seen) {
+const linked = codeFromHash(location.hash);
+if (!doc().layers.length && doc().field.type === "plain" && !seen && !linked) {
   try { localStorage.setItem("alr:seen", "1"); } catch { /* ignore */ }
   const d = createDoc("strict");
   d.field.tinctures = ["azure", "or", "gules"];
@@ -470,6 +498,7 @@ if (!doc().layers.length && doc().field.type === "plain" && !seen) {
 }
 renderPanels();
 renderCanvas();
+if (linked) { lastCode = null; openFromHash(); } else syncHash();
 
 // expose for debugging and tests
 window.ALR = { state, change, replaceDoc, randomDoc, blazon, chargesFor };
