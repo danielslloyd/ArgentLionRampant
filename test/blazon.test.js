@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { createDoc, ordinaryLayer, chargeLayer } from "../src/model.js";
 import { blazon, blazonSegments } from "../src/blazon.js";
-import { usedTinctures, recolour } from "../src/colours.js";
+import { setTinctureRef } from "../src/colours.js";
 
 const d = (mode = "strict") => createDoc(mode);
 
@@ -60,16 +60,18 @@ describe("blazon", () => {
 });
 
 describe("blazon colour words", () => {
-  it("tags each tincture word and recolours every use", () => {
+  it("gives each colour word its own slot, even for a repeated tincture", () => {
     const d = createDoc("strict");
     d.field = { type: "plain", tinctures: ["azure", "or"] };
     d.layers = [ordinaryLayer("fess", "argent"), chargeLayer("mullet", "argent", { count: 3 })];
     const segs = blazonSegments(d);
     expect(segs.map((s) => s.text).join("")).toBe(blazon(d));
-    expect(segs.filter((s) => s.t === "argent").length).toBe(2);
-    expect(usedTinctures(d)).toEqual(["azure", "argent"]);
-    recolour(d, "argent", "or");
-    expect(usedTinctures(d)).toEqual(["azure", "or"]);
+    const words = segs.filter((s) => s.ref);
+    expect(words.map((s) => s.t)).toEqual(["azure", "argent", "argent"]);
+    expect(new Set(words.map((s) => s.ref)).size).toBe(3);
+    setTinctureRef(d, words[2].ref, "or");
+    expect(d.layers[0].tincture).toBe("argent");
+    expect(d.layers[1].tincture).toBe("or");
     expect(blazon(d)[0]).toBe("A");
   });
 });

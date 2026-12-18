@@ -10,7 +10,7 @@ import { encodeParams, decodeParams, decodeDoc, codeFromHash, shareUrl } from ".
 import { renderDoc, layout, chargePreview, ordinaryPreview, swatchSvg } from "./render/svg.js";
 import { ClothView, CLOTH_RENDERERS, hangFor } from "./render/cloth.js";
 import { blazon, blazonSegments } from "./blazon.js";
-import { usedTinctures, recolour } from "./colours.js";
+import { setTinctureRef } from "./colours.js";
 import { checkTinctures } from "./rules.js";
 import { randomDoc } from "./random.js";
 import { COLOUR_SCHEMES, SCHEME_MODES, DEFAULT_SCHEME } from "./palettes.js";
@@ -31,7 +31,7 @@ function ringed(d, l) {
 // Arrangements whose pattern the Reverse checkbox turns over (rings are handled by ringed()).
 const REVERSIBLE = new Set(["auto", "rows", "grid", "in-chevron"]);
 import { getCharge, ensureLoaded, chargesFor, isTemplated } from "./charges/index.js";
-import { isHex, tinctureName, hexFor } from "./tinctures.js";
+import { isHex, tinctureName } from "./tinctures.js";
 
 const app = document.getElementById("app");
 const doc = () => state.doc;
@@ -300,49 +300,35 @@ function renderBlazon() {
   const issues = checkTinctures(d);
   const mode = modeDef();
   const label = { violation: "Rule of tincture", advice: mode.rule ? "Advice" : "Contrast" };
-  const words = blazonSegments(d).map((seg) => (seg.t ? el("span", { class: "bz-t", "data-t": seg.t, text: seg.text }) : seg.text));
+  const words = blazonSegments(d).map((seg) => (seg.t ? el("span", { class: "bz-t", "data-ref": seg.ref, text: seg.text }) : seg.text));
   blazonBody.replaceChildren(...[
     el("div", { class: "blazon-row" }, el("p", { class: "blazon" }, el("span", { class: "blazon-label", text: "Blazon: " }), ...words), el("button", { class: "btn small", onclick: copyBlazon }, "Copy")),
     issues.length ? el("div", { class: "issues" }, issues.map((i) => el("div", { class: "issue " + i.level }, el("b", { text: label[i.level] }), el("span", { text: i.message })))) : mode.rule ? el("span", { class: "ok-badge", text: "✓ Follows the rule of tincture" }) : null,
   ].filter(Boolean));
-  if (hoveredTincture) highlightTincture(hoveredTincture);
+  if (hoveredRef) highlightRef(hoveredRef);
 }
 
-// One picker per distinct colour in the design; picking recolours every use of it. Hovering a
-// picker bolds and colours that tincture's words in the blazon.
-let hoveredTincture = null;
-function highlightTincture(t) {
-  hoveredTincture = t;
-  const panel = getComputedStyle(document.documentElement).getPropertyValue("--panel").trim() || "#ffffff";
-  const hex = t ? hexFor(t, doc().rendition) : null;
-  const halo = hex && contrastRatio(hex, panel) < 2 ? (luminance(hex) > 0.4 ? "#000" : "#fff") : null;
-  for (const w of blazonBody.querySelectorAll(".bz-t")) {
-    const on = !!t && w.dataset.t === t;
-    w.classList.toggle("hl", on);
-    w.style.color = on ? hex : "";
-    w.style.textShadow = on && halo ? `0 0 1px ${halo}, 0 0 2px ${halo}` : "";
-  }
-}
-function luminance(hex) {
-  if (!isHex(hex)) return 0.5;
-  const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
-  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
-}
-function contrastRatio(a, b) {
-  const [x, y] = [luminance(a), luminance(b)].sort((p, q) => q - p);
-  return (x + 0.05) / (y + 0.05);
+// One picker per colour word in the blazon (so a tincture used twice gets two); picking changes
+// only the part of the design that word describes. Hovering a picker bolds its word.
+let hoveredRef = null;
+function highlightRef(ref) {
+  hoveredRef = ref;
+  for (const w of blazonBody.querySelectorAll(".bz-t")) w.classList.toggle("hl", !!ref && w.dataset.ref === ref);
 }
 
 function renderColours() {
   const d = doc();
-  hoveredTincture = null;
-  const items = usedTinctures(d).map((t0) => {
-    let cur = t0; // follows a custom colour while it is being dragged
+  hoveredRef = null;
+  const seen = new Set();
+  const items = [];
+  for (const { ref, t } of blazonSegments(d)) {
+    if (!ref || seen.has(ref)) continue;
+    seen.add(ref);
+    const name = tinctureName(t, { hexLabel: true });
     const pop = el("div", { class: "colour-pop", hidden: true, onclick: (e) => e.stopPropagation() });
     const btn = el("button", {
       class: "sw", type: "button", "aria-haspopup": "dialog", "aria-expanded": "false",
-      title: tinctureName(cur, { hexLabel: true }), "aria-label": "Change " + tinctureName(cur, { hexLabel: true }),
-      html: swatchSvg(cur, d.rendition),
+      title: name, "aria-label": "Change " + name, html: swatchSvg(t, d.rendition),
       onclick: (e) => {
         e.stopPropagation();
         const open = pop.hidden;
@@ -350,20 +336,18 @@ function renderColours() {
         pop.hidden = !open;
         btn.setAttribute("aria-expanded", String(open));
       },
-      onmouseenter: () => highlightTincture(cur), onmouseleave: () => highlightTincture(null),
-      onfocus: () => highlightTincture(cur), onblur: () => highlightTincture(null),
+      onmouseenter: () => highlightRef(ref), onmouseleave: () => highlightRef(null),
+      onfocus: () => highlightRef(ref), onblur: () => highlightRef(null),
     });
     pop.append(tincturePicker({
-      value: cur, mode: d.mode, rendition: d.rendition,
+      value: t, mode: d.mode, rendition: d.rendition,
       onPick: (v, cont) => {
-        const from = cur;
-        cur = v;
         if (cont === "live") btn.innerHTML = swatchSvg(v, d.rendition);
-        change((x) => recolour(x, from, v), { kind: cont === "live" ? "canvas" : "all", mergeKey: cont ? "recolour-" + t0 : null });
+        change((x) => setTinctureRef(x, ref, v), { kind: cont === "live" ? "canvas" : "all", mergeKey: cont ? "colour-" + ref : null });
       },
     }));
-    return el("div", { class: "colour-item" }, btn, pop);
-  });
+    items.push(el("div", { class: "colour-item" }, btn, pop));
+  }
   colourRow.replaceChildren(...(items.length ? [el("span", { class: "lbl", text: "Colours" }), ...items] : []));
 }
 function closeColourPops() {
