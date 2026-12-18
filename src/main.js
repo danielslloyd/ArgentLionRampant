@@ -6,7 +6,7 @@ import { openChargePicker } from "./ui/picker.js";
 import { openSheet } from "./ui/sheet.js";
 import { openCredits } from "./ui/credits.js";
 import { exportSvg, exportPng, exportJson } from "./ui/exporting.js";
-import { encodeDoc, decodeDoc, codeFromHash, shareUrl } from "./share.js";
+import { encodeParams, decodeParams, decodeDoc, codeFromHash, shareUrl } from "./share.js";
 import { renderDoc, layout, chargePreview, ordinaryPreview } from "./render/svg.js";
 import { ClothView, CLOTH_RENDERERS, hangFor } from "./render/cloth.js";
 import { blazon } from "./blazon.js";
@@ -135,25 +135,29 @@ function openFile() {
 }
 
 async function copyShareLink() {
-  const url = await shareUrl(doc());
+  const url = shareUrl(doc(), state.view);
   try { await navigator.clipboard.writeText(url); toast("Link copied — it opens this exact design"); } catch { prompt("Copy this link:", url); }
 }
 
-// Keep the address bar's #d=… in step with the design, so the URL itself can be bookmarked or shared.
-let hashTimer = 0, lastCode = codeFromHash(location.hash);
-function syncHash() {
-  clearTimeout(hashTimer);
-  hashTimer = setTimeout(async () => {
-    const code = await encodeDoc(doc());
-    if (code === lastCode) return;
-    lastCode = code;
-    history.replaceState(null, "", "#d=" + code);
+// Keep the address bar's ?… in step with the design and view, so the URL itself can be bookmarked or shared.
+let urlTimer = 0;
+function syncUrl() {
+  clearTimeout(urlTimer);
+  urlTimer = setTimeout(() => {
+    const qs = encodeParams(doc(), state.view);
+    const next = location.pathname + (qs ? "?" + qs : "");
+    if (next !== location.pathname + location.search || location.hash) history.replaceState(null, "", next);
   }, 300);
 }
+function openFromUrl() {
+  const got = decodeParams(location.search);
+  if (got?.doc) { replaceDoc(got.doc); selectLayer(null); }
+  if (got?.view) setView(got.view);
+}
+// Links made before parameters: #d=<deflated JSON>
 async function openFromHash() {
   const code = codeFromHash(location.hash);
-  if (!code || code === lastCode) return;
-  lastCode = code;
+  if (!code) return;
   try { replaceDoc(await decodeDoc(code)); selectLayer(null); } catch { toast("That link doesn't hold a design this app can read."); }
 }
 window.addEventListener("hashchange", openFromHash);
@@ -463,7 +467,7 @@ function renderPanels() {
   renderInspector();
 }
 subscribe((kind) => {
-  if (kind !== "view") syncHash();
+  syncUrl();
   if (kind === "canvas") { renderCanvas(); return; }
   if (kind === "view") { renderStageTools(); renderCanvas(); return; }
   renderPanels();
@@ -486,7 +490,7 @@ document.addEventListener("keydown", (e) => {
 
 // first run: a sample design rather than an empty field
 const seen = (() => { try { return localStorage.getItem("alr:seen"); } catch { return "1"; } })();
-const linked = codeFromHash(location.hash);
+const linked = codeFromHash(location.hash) || decodeParams(location.search)?.doc;
 if (!doc().layers.length && doc().field.type === "plain" && !seen && !linked) {
   try { localStorage.setItem("alr:seen", "1"); } catch { /* ignore */ }
   const d = createDoc("strict");
@@ -498,7 +502,9 @@ if (!doc().layers.length && doc().field.type === "plain" && !seen && !linked) {
 }
 renderPanels();
 renderCanvas();
-if (linked) { lastCode = null; openFromHash(); } else syncHash();
+openFromUrl();
+openFromHash();
+syncUrl();
 
 // expose for debugging and tests
 window.ALR = { state, change, replaceDoc, randomDoc, blazon, chargesFor };
