@@ -41,8 +41,8 @@ export async function pngBlob(doc, width = 1024, { cloth = false, type = "image/
   const img = await svgToImage(svg);
   const w = width, h = Math.round((img.height / img.width) * width);
   let canvas = document.createElement("canvas");
-  if (cloth) {
-    canvas = await renderClothStill(img, w, hangFor(doc, isShield(doc.shape)));
+  if (cloth && !isShield(doc.shape)) {
+    canvas = await renderClothStill(img, w, hangFor(doc));
   } else {
     canvas.width = w; canvas.height = h;
     const ctx = canvas.getContext("2d");

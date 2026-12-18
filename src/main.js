@@ -85,7 +85,8 @@ function renderTop() {
     ["PNG 1024 px", () => exportPng(doc(), 1024)],
     ["PNG 2048 px", () => exportPng(doc(), 2048)],
     ["PNG 4096 px", () => exportPng(doc(), 4096)],
-    ["PNG 1024 px, as cloth", () => exportPng(doc(), 1024, { cloth: true })],
+    // shields are rigid, so they have no cloth view
+    ...(isShield(d.shape) ? [] : [["PNG 1024 px, as cloth", () => exportPng(doc(), 1024, { cloth: true })]]),
     ["JPEG 2048 px", () => exportPng(doc(), 2048, { type: "image/jpeg" })],
     "-",
     ["Copy blazon", copyBlazon],
@@ -239,12 +240,16 @@ function defaultSecondTincture(existing) {
 }
 
 // ---------------- stage ----------------
+// Shields are rigid: they always show flat, whatever view is chosen for flags.
+const viewFor = (d) => (isShield(d.shape) ? "flat" : state.view);
+
 function renderStageTools() {
-  const v = state.view;
+  const shield = isShield(doc().shape);
+  const v = viewFor(doc());
   stageTools.replaceChildren(...[
     el("div", { class: "seg", role: "group", "aria-label": "View" },
       el("button", { "aria-pressed": String(v === "flat"), onclick: () => setView("flat") }, "Flat"),
-      ...CLOTH_RENDERERS.map(([k, label]) => el("button", { "aria-pressed": String(v === "cloth:" + k), onclick: () => setView("cloth:" + k) }, label))),
+      ...(shield ? [] : CLOTH_RENDERERS).map(([k, label]) => el("button", { "aria-pressed": String(v === "cloth:" + k), onclick: () => setView("cloth:" + k) }, label))),
     v.startsWith("cloth:") ? el("button", { class: "btn small", onclick: (e) => { e.target.textContent = cloth.toggle() ? "Pause wind" : "Resume wind"; } }, cloth.playing ? "Pause wind" : "Resume wind") : null,
     el("span", { class: "spacer" }),
     el("button", { class: "btn small", title: "Undo (Ctrl+Z)", disabled: !state.history.length, onclick: undo }, "↶ Undo"),
@@ -261,13 +266,14 @@ function renderCanvas() {
   const token = ++renderToken;
   const ids = d.layers.map((l) => l.charge).filter(Boolean);
   ensureLoaded(ids).then(() => { if (token === renderToken && ids.some((id) => isTemplated(getCharge(id)))) svgHost.innerHTML = renderDoc(doc(), { interactive: true, selected: state.selected, idPrefix: "ed" }); });
-  const isCloth = state.view.startsWith("cloth:");
+  const view = viewFor(d);
+  const isCloth = view.startsWith("cloth:");
   svgHost.style.display = isCloth ? "none" : "contents";
   clothHost.hidden = !isCloth;
   if (isCloth) {
     const ctx = geometryContext(d);
     const h = Math.round(1400 * ((ctx.H + ctx.ref * 0.04) / (ctx.W + ctx.ref * 0.04)));
-    cloth.show(state.view.slice(6), renderDoc(d, { idPrefix: "cl", width: 1400 }), 1400, h, hangFor(d, isShield(d.shape)))
+    cloth.show(view.slice(6), renderDoc(d, { idPrefix: "cl", width: 1400 }), 1400, h, hangFor(d))
       .then(() => { if (cloth.fallback && !warnedFallback.has(state.view)) warnedFallback.add(state.view), toast(`This browser can't draw that view, so it is shown with ${cloth.fallback === "2d" ? "the 2D renderer" : "WebGL"}.`); });
   } else cloth.hide();
   renderBlazon();
