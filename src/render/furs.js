@@ -7,11 +7,14 @@ const DOTS = (x, y, s) => [[0, -7.5], [-3.6, -4.8], [3.6, -4.8]].map(([dx, dy]) 
 export function furPattern(id, key, ref, rendition) {
   const def = TINCTURES[key];
   if (!def?.fur) return "";
-  const [a, b] = def.colors.map((c) => hexFor(c, rendition));
+  // colouring sheet: blank ground, spots and bells drawn as black outlines
+  const lineArt = rendition === "line-art";
+  const [a, b] = lineArt ? ["#ffffff", "#ffffff"] : def.colors.map((c) => hexFor(c, rendition));
+  const spots = lineArt ? ` stroke="#000000" stroke-width="${ref * 0.0025}" stroke-linejoin="round"` : "";
   if (def.fur === "ermine") {
     const w = ref * 0.13, h = w * 1.25, s = w / 26;
     const spot = (x, y) => `<path d="${SPOT}" transform="translate(${x} ${y}) scale(${s})"/>` + DOTS(x, y, s);
-    return `<pattern id="${id}" patternUnits="userSpaceOnUse" width="${w}" height="${h}"><rect width="${w}" height="${h}" fill="${a}"/><g fill="${b}">${spot(w / 4, h * 0.28)}${spot((w * 3) / 4, h * 0.78)}</g></pattern>`;
+    return `<pattern id="${id}" patternUnits="userSpaceOnUse" width="${w}" height="${h}"><rect width="${w}" height="${h}" fill="${a}"/><g fill="${b}"${spots}>${spot(w / 4, h * 0.28)}${spot((w * 3) / 4, h * 0.78)}</g></pattern>`;
   }
   const w = ref * 0.16, h = w * 0.62;
   const bell = (x, y, flip) => {
@@ -27,5 +30,5 @@ export function furPattern(id, key, ref, rendition) {
   if (def.fur === "counter-vair") row2 = shape(0, h, true);
   else if (def.fur === "vair-en-pointe") row2 = shape(-w / 2, h, true) + shape(w / 2, h, true);
   else row2 = shape(-w / 2, h, false) + shape(w / 2, h, false);
-  return `<pattern id="${id}" patternUnits="userSpaceOnUse" width="${w}" height="${h * 2}"><rect width="${w}" height="${h * 2}" fill="${a}"/><g fill="${b}">${shape(0, 0, false)}${row2}</g></pattern>`;
+  return `<pattern id="${id}" patternUnits="userSpaceOnUse" width="${w}" height="${h * 2}"><rect width="${w}" height="${h * 2}" fill="${a}"/><g fill="${b}"${spots}>${shape(0, 0, false)}${row2}</g></pattern>`;
 }

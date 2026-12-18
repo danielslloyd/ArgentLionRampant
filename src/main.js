@@ -5,7 +5,7 @@ import { tincturePicker } from "./ui/tincture.js";
 import { openChargePicker } from "./ui/picker.js";
 import { openSheet } from "./ui/sheet.js";
 import { openCredits } from "./ui/credits.js";
-import { exportSvg, exportPng, exportJson } from "./ui/exporting.js";
+import { exportSvg, exportPng, exportJson, exportColoringSheet } from "./ui/exporting.js";
 import { encodeParams, decodeParams, decodeDoc, codeFromHash, shareUrl } from "./share.js";
 import { renderDoc, layout, chargePreview, ordinaryPreview } from "./render/svg.js";
 import { ClothView, CLOTH_RENDERERS, hangFor } from "./render/cloth.js";
@@ -99,6 +99,7 @@ function renderTop() {
     // shields are rigid, so they have no cloth view
     ...(isShield(d.shape) ? [] : [["PNG 1024 px, as cloth", () => exportPng(doc(), 1024, { cloth: true })]]),
     ["JPEG 2048 px", () => exportPng(doc(), 2048, { type: "image/jpeg" })],
+    ["Coloring sheet (PDF)", () => exportColoringSheet(doc())],
     "-",
     ["Copy blazon", copyBlazon],
   ]);

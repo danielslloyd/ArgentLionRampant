@@ -5,6 +5,7 @@ import { isShield } from "../geometry/shapes.js";
 import { blazon } from "../blazon.js";
 import { getCharge, ensureLoaded, sourceCredit } from "../charges/index.js";
 import { download } from "./dom.js";
+import { canvasToPdf, LETTER } from "./pdf.js";
 
 export function creditsFor(doc) {
   const seen = new Map();
@@ -55,6 +56,26 @@ export async function pngBlob(doc, width = 1024, { cloth = false, type = "image/
 export async function exportPng(doc, width, opts) {
   const blob = await pngBlob(doc, width, opts);
   download(blob, `${slug(doc)}-${width}${opts?.cloth ? "-cloth" : ""}.${opts?.type === "image/jpeg" ? "jpg" : "png"}`);
+}
+
+// A colouring sheet: the design as black line art on white (every outline drawn, no colour),
+// on a US Letter page at 300 dpi, turned to landscape for wide designs.
+export async function exportColoringSheet(doc) {
+  await ensureLoaded(doc.layers.map((l) => l.charge).filter(Boolean));
+  const svg = renderDoc(doc, { idPrefix: "c", lineArt: true, width: 1000 });
+  const img = await svgToImage(svg);
+  const landscape = img.width > img.height;
+  const page = landscape ? [LETTER[1], LETTER[0]] : LETTER;
+  const margin = 36, dpi = 300;
+  const maxW = ((page[0] - 2 * margin) / 72) * dpi, maxH = ((page[1] - 2 * margin) / 72) * dpi;
+  const k = Math.min(maxW / img.width, maxH / img.height);
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.round(img.width * k); canvas.height = Math.round(img.height * k);
+  const ctx = canvas.getContext("2d");
+  ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+  const pdf = await canvasToPdf(canvas, { page, margin, title: doc.name || blazon(doc) });
+  download(pdf, `${slug(doc)}-coloring-sheet.pdf`);
 }
 
 export function exportJson(doc) {
