@@ -5,6 +5,16 @@ import { REGIONS, regionWeight } from "./regions.js";
 import { chargesFor } from "./charges/index.js";
 import { STRICT_CORE, tinctureClass, WHIMSY_COLOURS, FLAG_COLOURS } from "./tinctures.js";
 import { SHIELD_SHAPES, FLAG_SHAPES } from "./geometry/shapes.js";
+import { schemePalette, DEFAULT_SCHEME } from "./palettes.js";
+
+// pick from the scheme's colours, avoiding `not`; when the scheme runs out, fall back to a neutral, then to `extra`
+function pickFrom(R, pal, not, extra) {
+  const free = (list) => list.filter((c) => !not.includes(c));
+  const a = free(pal);
+  if (a.length) return R.pick(a);
+  const n = free(["#ffffff", "#1c1c22"]);
+  return n.length ? R.pick(n) : R.pick(free(extra).length ? free(extra) : extra);
+}
 
 export function rng(seed) {
   let a = seed >>> 0 || 1;
@@ -185,8 +195,9 @@ function heraldic(R, mode, region, opts) {
 
 function whimsy(R, region, opts) {
   const doc = createDoc("whimsy");
-  const cols = WHIMSY_COLOURS.map(([, h]) => h);
-  const pickCol = (not = []) => R.pick(cols.filter((c) => !not.includes(c)));
+  const all = WHIMSY_COLOURS.map(([, h]) => h);
+  const cols = schemePalette(R, opts.colours || DEFAULT_SCHEME.whimsy, "whimsy");
+  const pickCol = (not = []) => pickFrom(R, cols, not, all);
   doc.shape = opts.shape || (R.chance(0.6) ? R.pick(FLAG_SHAPES) : R.pick(SHIELD_SHAPES));
   doc.region = region || "any";
   const a = pickCol(), b = pickCol([a]), c = pickCol([a, b]);
@@ -211,9 +222,9 @@ function modern(R, region, opts) {
   doc.finish = "flat";
   doc.outline = false;
   const reg = REGIONS.modern.list[region];
-  const pal = (reg?.palette || FLAG_COLOURS.map(([n]) => n)).map((n) => flagColourHex(n)).filter(Boolean);
+  const pal = schemePalette(R, opts.colours || DEFAULT_SCHEME.modern, "modern", reg?.palette);
   const all = FLAG_COLOURS.map(([, h]) => h);
-  const pick = (not = []) => R.pick(pal.filter((c) => !not.includes(c)).length ? pal.filter((c) => !not.includes(c)) : all.filter((c) => !not.includes(c)));
+  const pick = (not = []) => pickFrom(R, pal, not, all);
   const white = "#ffffff";
   const layout = R.pick(reg?.layouts || ["triband-h", "tricolour-v", "nordic", "bicolour", "hoist-triangle", "disc", "canton-stars", "diagonal"]);
   const emblems = chargesFor("modern");
@@ -233,7 +244,7 @@ function modern(R, region, opts) {
       break;
     }
     case "bicolour":
-      doc.field = { type: R.pick(["per-fess", "per-pale"]), tinctures: [a, R.chance(0.5) ? white : b] };
+      doc.field = { type: R.pick(["per-fess", "per-pale"]), tinctures: [a, R.chance(0.5) && a !== white ? white : b] };
       if (R.chance(0.4)) { const e = emblem(small); if (e) doc.layers.push(chargeLayer(e.id, pick([a]), { arrangement: "in-canton", size: 0.8 })); }
       break;
     case "nordic": {

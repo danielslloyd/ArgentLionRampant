@@ -7,23 +7,29 @@ import { blazon } from "../blazon.js";
 import { ensureLoaded } from "../charges/index.js";
 import { REGIONS } from "../regions.js";
 import { MODES, MODE_ORDER } from "../modes.js";
+import { COLOUR_SCHEMES, SCHEME_MODES, DEFAULT_SCHEME } from "../palettes.js";
 import { pngBlob, slug, creditText } from "./exporting.js";
 
-export function openSheet({ mode, region, onOpen }) {
+export function openSheet({ mode, region, colours, onOpen }) {
+  const schemes = { ...DEFAULT_SCHEME, ...colours };
   let count = 12, seed = Date.now() % 1e9, docs = [];
   let m = mode, reg = region || "any";
   const grid = el("div", { class: "sheet-grid" });
   async function build() {
-    docs = Array.from({ length: count }, (_, i) => randomDoc(m, reg, seed + i * 7919));
+    docs = Array.from({ length: count }, (_, i) => randomDoc(m, reg, seed + i * 7919, { colours: schemes[m] }));
     await ensureLoaded(docs.flatMap((d) => d.layers.map((l) => l.charge).filter(Boolean)));
     grid.replaceChildren(...docs.map((d, i) => el("button", { class: "sheet-cell", type: "button", title: "Open in editor", onclick: () => { onOpen(d); dlg.close(); } },
       el("span", { html: renderDoc(d, { idPrefix: `sh${i}-` }) }), el("p", { text: blazon(d) }))));
   }
-  const modeSel = select(MODE_ORDER.map((k) => [k, MODES[k].label]), m, (v) => { m = v; reg = "any"; regionSel.replaceWith(regionSel = mkRegion()); build(); }, { "aria-label": "Mode" });
+  const modeSel = select(MODE_ORDER.map((k) => [k, MODES[k].label]), m, (v) => { m = v; reg = "any"; regionSel.replaceWith(regionSel = mkRegion()); coloursSel.replaceWith(coloursSel = mkColours()); build(); }, { "aria-label": "Mode" });
   const mkRegion = () => select([["any", "Any region"], ...Object.entries(REGIONS[m]?.list || {}).map(([k, v]) => [k, v.label])], reg, (v) => { reg = v; build(); }, { "aria-label": "Region" });
   let regionSel = mkRegion();
+  const mkColours = () => SCHEME_MODES.includes(m)
+    ? select(Object.entries(COLOUR_SCHEMES).map(([k, v]) => [k, v.label]), schemes[m], (v) => { schemes[m] = v; build(); }, { "aria-label": "Colours" })
+    : el("span", { hidden: true });
+  let coloursSel = mkColours();
   const countSel = select([[12, "12 designs"], [24, "24 designs"], [48, "48 designs"]], count, (v) => { count = +v; build(); }, { "aria-label": "How many" });
-  const tools = [modeSel, regionSel, countSel, el("button", { class: "btn", onclick: () => { seed = (seed + 104729) % 1e9; build(); } }, "↻ Regenerate")];
+  const tools = [modeSel, regionSel, coloursSel, countSel, el("button", { class: "btn", onclick: () => { seed = (seed + 104729) % 1e9; build(); } }, "↻ Regenerate")];
   const dlg = dialog({
     title: "Flag sheet",
     body: { node: el("div", {}, el("p", { class: "hint", text: "Click a design to open it in the editor." }), el("div", { style: { height: "8px" } }), grid), tools },
