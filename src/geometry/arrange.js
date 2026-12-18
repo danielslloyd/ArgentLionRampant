@@ -182,6 +182,51 @@ function orlePoints(n, ctx, inset, reverse = false) {
  * ctx: { W, H, fx, fy, ref, shape (for shields), field, ordinaryGeo (map id -> geometry), principal }
  */
 export function arrangeGroup(group, ctx) {
+  const slots = baseArrange(group, ctx);
+  return formationApplies(group) ? formation(slots, group, ctx) : slots;
+}
+
+// Charges on the field in a set arrangement can be spread out or drawn in, turned about their
+// common centre, and paired off to face each other (respectant) or turn their backs (addorsed).
+export function formationApplies(group) {
+  const arr = group.arrangement || "auto";
+  return !(group.placement && group.placement.startsWith("on:")) && arr !== "free" && arr !== "semy";
+}
+
+export const PAIRINGS = {
+  "": "All alike",
+  respectant: "Facing each other (respectant)",
+  addorsed: "Back to back (addorsed)",
+};
+
+function formation(slots, group, ctx) {
+  if (!slots.length) return slots;
+  const spread = group.spread ?? 1;
+  const turn = group.turn || 0;
+  const pairing = group.pairing || "";
+  const arr = group.arrangement || "auto";
+  // the centre the formation turns about: the ring's own centre, else the middle of the charges
+  let cx, cy;
+  if (arr === "in-annulo") { cx = ctx.fx; cy = ctx.fy; }
+  else if (arr === "in-orle") { cx = ctx.field.x + ctx.field.w / 2; cy = ctx.field.y + ctx.field.h / 2; }
+  else { cx = slots.reduce((t, p) => t + p.x, 0) / slots.length; cy = slots.reduce((t, p) => t + p.y, 0) / slots.length; }
+  const rad = (turn * Math.PI) / 180, cos = Math.cos(rad), sin = Math.sin(rad);
+  const eps = ctx.ref * 0.01;
+  return slots.map((p) => {
+    const dx = (p.x - cx) * spread, dy = (p.y - cy) * spread;
+    const q = { ...p, x: cx + dx * cos - dy * sin, y: cy + dx * sin + dy * cos };
+    // every charge off the centre gets an outward direction, so Facing works for any formation
+    let a = p.a;
+    if (a === undefined && Math.hypot(dx, dy) > eps) a = outwardAngle(dx, dy);
+    if (a !== undefined) q.a = (((a + turn) % 360) + 360) % 360;
+    // pairs are told apart by side before the turn: charges face dexter, so a dexter-side charge
+    // turns (contourné) to face one on the sinister side
+    if (pairing && Math.abs(dx) > eps) q.f = pairing === "respectant" ? dx < 0 : dx > 0;
+    return q;
+  });
+}
+
+function baseArrange(group, ctx) {
   const n = Math.max(1, group.count || 1);
   const scale = group.size ?? 1;
   const field = ctx.field;
@@ -192,7 +237,7 @@ export function arrangeGroup(group, ctx) {
   const sc = (slots) => slots.map(({ maxS, ...p }) => ({ ...p, s: Math.min(p.s * scale, maxS ?? Infinity) }));
 
   if (arr === "free" && group.positions?.length) {
-    return group.positions.slice(0, n).map((p) => ({ x: p.x * ctx.W, y: p.y * ctx.H, s: (p.s ?? 0.3) * ref * scale, r: p.r || 0 }));
+    return group.positions.slice(0, n).map((p) => ({ x: p.x * ctx.W, y: p.y * ctx.H, s: (p.s ?? 0.3) * ref * scale, r: p.r || 0, ...(p.f ? { f: true } : {}) }));
   }
 
   // charges placed on an ordinary

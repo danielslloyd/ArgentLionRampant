@@ -85,6 +85,7 @@ function attitude(layer, c) {
   if (r === 180) bits.push(c?.cat === "beast" || c?.cat === "bird" ? "reversed" : "inverted");
   else if (r === 90 || r === 270) bits.push("fesswise");
   else if (r === 45 || r === 315) bits.push(r === 45 ? "bendwise" : "bendwise sinister");
+  if (layer.pairing && (layer.count || 1) > 1 && !(layer.placement || "").startsWith("on:") && !["free", "semy"].includes(layer.arrangement)) bits.push(layer.pairing);
   if (layer.flip) bits.push(c && ["beast", "monster", "bird", "fish"].includes(c.cat) ? "contourné" : "reversed");
   return bits.join(" ");
 }
@@ -115,7 +116,8 @@ export function chargeBlazon(layer, mode, opts = {}) {
   }
   const parts = [count, noun, attitude(layer, c), arrWord, tincture, detailPhrase(c, layer, mode)].filter(Boolean);
   const ring = opts.on ? opts.ring : ["in-orle", "in-annulo"].includes(arr);
-  const face = ring && n > 1 && { in: "their tops to the centre", out: "their tops to the edge" }[layer.facing];
+  const formed = !opts.on && arr !== "free" && arr !== "semy";
+  const face = n > 1 && (ring ? { in: "their tops to the centre", out: "their tops to the edge" } : formed ? { in: "their tops to the centre", out: "their tops outward" } : {})[layer.facing];
   return parts.join(" ") + (face ? ", " + face : "");
 }
 
