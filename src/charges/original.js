@@ -110,6 +110,10 @@ function tower(x, y, w, h, merlons = 3) {
   return d;
 }
 
+// Chess pieces share a stepped foot and, all but the pawn and knight, a flared body under the head.
+const CHESS_BASE = "M5 97V89C5 85 9 83 13 83H57C61 83 65 85 65 89V97Z M11 84C13 79 17 77 22 77H48C53 77 57 79 59 84Z";
+const CHESS_BODY = "M25 47C25 62 22 70 18 79H52C48 70 45 62 45 47Z M18 40H52V48H18Z";
+
 export const ORIGINAL_CHARGES = [
   // ---------------- geometric / heraldic (all modes) ----------------
   { id: "mullet", name: "Mullet (star)", blazon: "mullet", plural: "mullets", cat: "celestial", modes: [...S, "modern"], regions: ["scotland", "england", "france", "*"], draw: (c) => P(star(5, 50, 52, 48, 0.4), c.m, c.st) },
@@ -196,7 +200,7 @@ export const ORIGINAL_CHARGES = [
   } },
   { id: "tree-o", name: "Tree", blazon: "tree", plural: "trees", cat: "plant", modes: S, regions: ["germany", "iberia", "*"], vb: [90, 100], draw: (c) => P("M40 60H50V94H40Z M28 94H62V98H28Z", c.m, c.st) + PU(circle(45, 36, 33) + circle(22, 50, 18) + circle(68, 50, 18), c.m, c.st) },
   { id: "escarbuncle-o", name: "Escarbuncle", blazon: "escarbuncle", plural: "escarbuncles", cat: "object", modes: S, regions: ["germany", "lowcountries", "iberia"], draw: (c) => PS("escarbuncle", () => sub(uni(radialU(8, "M48 50L48 12L44 10L50 2L56 10L52 12L52 50Z"), circle(50, 50, 13)), circle(50, 50, 7)), c.m, c.st) },
-  { id: "chess-rook-o", name: "Chess rook", blazon: "chess rook", plural: "chess rooks", cat: "object", modes: S, regions: ["england", "lowcountries", "persia"], vb: [80, 100], draw: (c) => P("M12 4H28V14H34V4H46V14H52V4H68V26L58 32V74L68 82V96H12V82L22 74V32L12 26Z", c.m, c.st) },
+  { id: "chess-rook-o", name: "Chess rook", blazon: "chess rook", plural: "chess rooks", cat: "game", modes: S, regions: ["england", "lowcountries", "persia"], vb: [70, 100], draw: (c) => PS("chess-rook", () => shape(CHESS_BASE + "M19 79C22 66 23 52 23 37H47C47 52 48 66 51 79Z M13 6H24V13H30V6H40V13H46V6H57V29L48 38H22L13 29Z"), c.m, c.st) },
   { id: "label-charge", name: "Bezant (gold roundel)", hidden: true, blazon: "bezant", plural: "bezants", cat: "geometric", modes: [], regions: [], draw: (c) => P(circle(50, 50, 46), c.m, c.st) },
 
   // ---------------- fantasy: regional, pre-modern ----------------
@@ -263,6 +267,17 @@ export const ORIGINAL_CHARGES = [
   { id: "magnifier", name: "Magnifying glass", blazon: "magnifying glass", plural: "magnifying glasses", cat: "modern", modes: W, regions: ["science"], draw: (c) => PS("magnifier", () => sub(uni(circle(40, 40, 34), "M60 68L68 60L96 84A6 6 0 0 1 88 92Z"), circle(40, 40, 25)), c.m, c.st) },
   { id: "smiley-sun", name: "Smiling sun", blazon: "sun with a smile", plural: "suns with a smile", cat: "modern", modes: W, regions: ["nature", "arts"], draw: (c) => P(sunRays(12, 30, 48, false), c.m, c.st) + P(circle(50, 50, 30), c.m, c.st) + P(circle(40, 44, 4) + circle(60, 44, 4), c.k) + `<path d="M36 58Q50 70 64 58" fill="none" stroke="${c.k}" stroke-width="4" stroke-linecap="round"/>` },
   { id: "peace", name: "Peace symbol", blazon: "peace symbol", plural: "peace symbols", cat: "modern", modes: W, regions: ["arts"], draw: (c) => PS("peace", () => uni(sub(circle(50, 50, 46), circle(50, 50, 38)), "M46 10H54V90H46Z", radialU(1, "M46 50H54V90H46Z", 50, 50, 45), radialU(1, "M46 50H54V90H46Z", 50, 50, -45)), c.m, c.st) },
+
+  // ---------------- games: chess pieces and card suits ----------------
+  { id: "chess-king", name: "Chess king", blazon: "chess king", plural: "chess kings", cat: "game", modes: F, regions: ["arts", "persia", "s-asia", "*"], vb: [70, 100], draw: (c) => PS("chess-king", () => shape(CHESS_BASE + CHESS_BODY + "M32 1H38V7H44V13H38V19H32V13H26V7H32Z M21 20C28 16 42 16 49 20L45 40H25Z"), c.m, c.st) },
+  { id: "chess-queen", name: "Chess queen", blazon: "chess queen", plural: "chess queens", cat: "game", modes: F, regions: ["arts", "persia", "s-asia", "*"], vb: [70, 100], draw: (c) => PS("chess-queen", () => shape(CHESS_BASE + CHESS_BODY + "M12 18L23.5 30L35 12L46.5 30L58 18L50 41H20Z" + circle(12, 16, 4) + circle(23.5, 13, 4) + circle(35, 9, 4.5) + circle(46.5, 13, 4) + circle(58, 16, 4)), c.m, c.st) },
+  { id: "chess-bishop", name: "Chess bishop", blazon: "chess bishop", plural: "chess bishops", cat: "game", modes: F, regions: ["arts", "persia", "s-asia", "*"], vb: [70, 100], draw: (c) => PS("chess-bishop", () => sub(uni(shape(CHESS_BASE + CHESS_BODY + "M35 8C49 17 53 31 46 42H24C17 31 21 17 35 8Z" + circle(35, 7, 4.5))), "M37 15L49 28L46 31L34 18Z"), c.m, c.st) },
+  { id: "chess-knight", name: "Chess knight", blazon: "chess knight", plural: "chess knights", cat: "game", modes: F, regions: ["arts", "persia", "s-asia", "*"], vb: [70, 100], draw: (c) => PS("chess-knight", () => sub(shape(CHESS_BASE + "M18 79C21 68 30 61 31 53C25 54 20 53 16 52L10 50C5 49 3 44 6 40L22 18C26 13 30 12 34 12L38 3L42 11C53 15 59 29 59 45C59 59 55 69 53 79Z"), circle(31, 24, 2.8)), c.m, c.st) },
+  { id: "chess-pawn", name: "Chess pawn", blazon: "chess pawn", plural: "chess pawns", cat: "game", modes: F, regions: ["arts", "persia", "s-asia", "*"], vb: [70, 100], draw: (c) => PS("chess-pawn", () => shape(CHESS_BASE + "M24 46C24 61 22 70 18 79H52C48 70 46 61 46 46Z M19 40H51V47H19Z M30 30H40V41H30Z" + circle(35, 22, 13)), c.m, c.st) },
+  { id: "suit-heart", name: "Heart (card suit)", blazon: "heart", plural: "hearts", cat: "game", modes: W, regions: ["arts"], draw: (c) => P("M50 95C38 76 4 58 4 32A23 23 0 0 1 50 24A23 23 0 0 1 96 32C96 58 62 76 50 95Z", c.m, c.st) },
+  { id: "suit-diamond", name: "Diamond (card suit)", blazon: "diamond", plural: "diamonds", cat: "game", modes: W, regions: ["arts"], vb: [76, 100], draw: (c) => P("M38 2Q50 30 74 50Q50 70 38 98Q26 70 2 50Q26 30 38 2Z", c.m, c.st) },
+  { id: "suit-spade", name: "Spade (card suit)", blazon: "spade", plural: "spades", cat: "game", modes: W, regions: ["arts"], draw: (c) => PS("suit-spade", () => shape("M50 3C62 24 96 40 96 62A22 22 0 0 1 55 72C57 84 62 90 71 97H29C38 90 43 84 45 72A22 22 0 0 1 4 62C4 40 38 24 50 3Z"), c.m, c.st) },
+  { id: "suit-club", name: "Club (card suit)", blazon: "club", plural: "clubs", cat: "game", modes: W, regions: ["arts"], draw: (c) => PS("suit-club", () => shape(circle(50, 26, 22) + circle(26, 58, 22) + circle(74, 58, 22) + circle(50, 50, 14) + "M45 56C45 76 40 88 29 97H71C60 88 55 76 55 56Z"), c.m, c.st) },
 
   // ---------------- modern: national-flag components (original constructions) ----------------
   { id: "star-flag", name: "Five-pointed star (flag)", blazon: "star", plural: "stars", cat: "national", modes: M, regions: ["*"], draw: (c) => P(star(5, 50, 52.5, 50, 0.382), c.m) },

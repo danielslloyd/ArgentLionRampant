@@ -26,7 +26,7 @@ export const PENDING_COMMONS = commonsSources.charges.filter((c) => !registry.ha
 export const CATEGORIES = {
   beast: "Beasts", bird: "Birds", monster: "Monsters", fish: "Sea creatures", plant: "Plants", celestial: "Celestial",
   geometric: "Geometric", cross: "Crosses", object: "Objects", building: "Buildings", weapon: "Weapons & tools",
-  symbol: "Symbols", modern: "Modern", national: "Flag emblems",
+  symbol: "Symbols", game: "Games", modern: "Modern", national: "Flag emblems",
 };
 
 export function getCharge(id) {
