@@ -16,13 +16,24 @@ const SEMY = { "fleur-de-lis": "semé-de-lis", "fleur-de-lis-o": "semé-de-lis",
 const GOUTTES = { or: "goutty d'or", argent: "goutty d'eau", gules: "goutty de sang", azure: "goutty de larmes", vert: "goutty d'huile", sable: "goutty de poix" };
 const SEMY_ROUNDEL = { or: "bezanty", argent: "platy", gules: "semé of torteaux", azure: "semé of hurts", sable: "pellety" };
 
-const cap = (s) => (s ? s[0].toUpperCase() + s.slice(1) : s);
+// Colour words are wrapped in invisible markers (OPEN value MID word CLOSE) so the UI can find
+// the words for each tincture; blazon() strips them, blazonSegments() splits on them.
+const OPEN = "\uE000", MID = "\uE001", CLOSE = "\uE002";
+const MARK_RE = /\uE000([^\uE001]*)\uE001([^\uE002]*)\uE002/g;
+const tag = (t, word) => (t && word ? OPEN + t + MID + word + CLOSE : word);
+const strip = (s) => s.replace(MARK_RE, "$2");
+
+const cap = (s) => {
+  if (!s) return s;
+  // a leading colour marker: capitalise the first letter of its word, not the marker
+  const i = s[0] === OPEN ? s.indexOf(MID) + 1 : 0;
+  return s.slice(0, i) + s[i].toUpperCase() + s.slice(i + 1);
+};
 const article = (word) => (/^[aeiou]/i.test(word) && !/^(uni|eu|one)/i.test(word) ? "an" : "a");
 
 function T(t, mode) {
   if (t === "counterchanged") return "counterchanged";
-  const n = tinctureName(t);
-  return mode === "whimsy" || mode === "modern" ? n : n;
+  return tag(t, tinctureName(t));
 }
 
 function lineWord(line) {
@@ -30,6 +41,10 @@ function lineWord(line) {
 }
 
 export function fieldBlazon(field, mode, semyLayer) {
+  return strip(fieldTagged(field, mode, semyLayer));
+}
+
+function fieldTagged(field, mode, semyLayer) {
   const tins = field.tinctures || ["argent"];
   const type = field.type || "plain";
   const lw = lineWord(field.line);
@@ -60,12 +75,10 @@ export function fieldBlazon(field, mode, semyLayer) {
     const t = semyLayer.tincture;
     const id = semyLayer.charge;
     let term;
-    if (id === "goutte" && GOUTTES[t]) term = GOUTTES[t];
-    else if (id === "roundel" && SEMY_ROUNDEL[t]) term = SEMY_ROUNDEL[t];
+    if (id === "goutte" && GOUTTES[t]) term = tag(t, GOUTTES[t]);
+    else if (id === "roundel" && SEMY_ROUNDEL[t]) term = tag(t, SEMY_ROUNDEL[t]);
     else term = SEMY[id] ? `${SEMY[id]} ${T(t, mode)}` : `semé of ${c?.plural || "charges"} ${T(t, mode)}`;
-    if (id === "goutte" && GOUTTES[t]) s += " " + term;
-    else if (id === "roundel" && SEMY_ROUNDEL[t]) s += " " + term;
-    else s += " " + term;
+    s += " " + term;
   }
   return s;
 }
@@ -93,6 +106,10 @@ function attitude(layer, c) {
 const isRing = (o) => o.type === "bordure" || o.type === "orle";
 
 export function chargeBlazon(layer, mode, opts = {}) {
+  return strip(chargeTagged(layer, mode, opts));
+}
+
+function chargeTagged(layer, mode, opts = {}) {
   const c = getCharge(layer.charge);
   if (!c) return "";
   const n = Math.max(1, layer.count || 1);
@@ -102,9 +119,10 @@ export function chargeBlazon(layer, mode, opts = {}) {
   if ((c.id === "roundel" || c.id === "disc") && ROUNDELS[layer.tincture] && mode !== "modern") {
     noun = ROUNDELS[layer.tincture];
     if (n > 1) noun = ROUNDEL_PL[noun] || noun + "s";
+    noun = tag(layer.tincture, noun);
     tincture = "";
   }
-  const count = opts.asMany ? "as many" : n === 1 ? article(noun) : NUM[n] || String(n);
+  const count = opts.asMany ? "as many" : n === 1 ? article(strip(noun)) : NUM[n] || String(n);
   const arr = layer.arrangement || "auto";
   let arrWord = "";
   if (!opts.between && arr !== "auto" && arr !== "free" && arr !== "semy" && arr !== "grid" && arr !== "rows" && n > 1) arrWord = ARRANGEMENTS[arr]?.blazon || "";
@@ -137,6 +155,24 @@ function ordinaryBlazon(o, mode) {
 }
 
 export function blazon(doc) {
+  return strip(blazonTagged(doc));
+}
+
+// The blazon as runs of text; a run with t set names that tincture (a document tincture value).
+export function blazonSegments(doc) {
+  const s = blazonTagged(doc);
+  const out = [];
+  let last = 0;
+  for (const m of s.matchAll(MARK_RE)) {
+    if (m.index > last) out.push({ text: s.slice(last, m.index) });
+    out.push({ text: m[2], t: m[1] });
+    last = m.index + m[0].length;
+  }
+  if (last < s.length) out.push({ text: s.slice(last) });
+  return out;
+}
+
+function blazonTagged(doc) {
   const mode = doc.mode || "strict";
   if (MODES[mode]?.blazon === "vexillological") return flagDescription(doc);
   const layers = doc.layers.filter((l) => !l.hidden);
@@ -147,21 +183,21 @@ export function blazon(doc) {
   const chargesOn = (o) => layers.filter((l) => l.kind === "charge" && l.placement === "on:" + o.id);
   const fieldCharges = layers.filter((l) => l.kind === "charge" && l !== semy && (!l.placement || l.placement === "field" || !ords.some((o) => l.placement === "on:" + o.id)));
 
-  const out = [fieldBlazon(doc.field || {}, mode, semy)];
+  const out = [fieldTagged(doc.field || {}, mode, semy)];
   const main = [];
   if (principal) {
     const on = chargesOn(principal);
-    const between = fieldCharges.length ? " between " + fieldCharges.map((l) => chargeBlazon(l, mode, { between: true })).join(" and ") : "";
+    const between = fieldCharges.length ? " between " + fieldCharges.map((l) => chargeTagged(l, mode, { between: true })).join(" and ") : "";
     if (on.length) {
       const sameCount = fieldCharges.length === 1 && on.length === 1 && (fieldCharges[0].count || 1) === (on[0].count || 1) && (on[0].count || 1) > 1;
-      main.push(`on ${ordinaryBlazon(principal, mode)}${between} ${on.map((l) => chargeBlazon(l, mode, { on: true, asMany: sameCount, ring: isRing(principal) })).join(" and ")}`);
+      main.push(`on ${ordinaryBlazon(principal, mode)}${between} ${on.map((l) => chargeTagged(l, mode, { on: true, asMany: sameCount, ring: isRing(principal) })).join(" and ")}`);
     } else main.push(ordinaryBlazon(principal, mode) + between);
   } else if (fieldCharges.length) {
-    main.push(fieldCharges.map((l) => chargeBlazon(l, mode)).join(", and "));
+    main.push(fieldCharges.map((l) => chargeTagged(l, mode)).join(", and "));
   }
   for (const o of secondary) {
     const on = chargesOn(o);
-    main.push(on.length ? `on ${ordinaryBlazon(o, mode)} ${on.map((l) => chargeBlazon(l, mode, { on: true, ring: isRing(o) })).join(" and ")}` : ordinaryBlazon(o, mode));
+    main.push(on.length ? `on ${ordinaryBlazon(o, mode)} ${on.map((l) => chargeTagged(l, mode, { on: true, ring: isRing(o) })).join(" and ")}` : ordinaryBlazon(o, mode));
   }
   let s = out[0];
   if (main.length) s += ", " + main.join(", ");
@@ -171,7 +207,8 @@ export function blazon(doc) {
 // ---- Modern: a flag description in plain vexillological English ----
 function flagDescription(doc) {
   const f = doc.field || {};
-  const tins = (f.tinctures || []).map((t) => tinctureName(t).toLowerCase());
+  const tins = (f.tinctures || []).map((t) => tag(t, tinctureName(t).toLowerCase()));
+  const tn = (t) => tag(t, tinctureName(t).toLowerCase());
   const type = f.type || "plain";
   let s;
   const list = (a) => (a.length > 2 ? a.slice(0, -1).join(", ") + " and " + a[a.length - 1] : a.join(" and "));
@@ -202,15 +239,15 @@ function flagDescription(doc) {
   for (const l of doc.layers.filter((x) => !x.hidden)) {
     if (l.kind === "ordinary") {
       const name = { "nordic-cross": "an off-centre Nordic cross", "hoist-triangle": "a triangle at the hoist", "y-pall": "a horizontal Y from the hoist", stripe: "a diagonal band", canton: "a canton", cross: "a centred cross", saltire: "a saltire", bordure: "a border", chevron: "a chevron", pale: "a central vertical band", fess: "a central horizontal band", pile: "a pile from the top" }[l.type] || "a " + (ORDINARIES[l.type]?.label || l.type).toLowerCase();
-      let b = `${name} in ${tinctureName(l.tincture).toLowerCase()}`;
-      if (l.fimbriation?.tincture) b += ` edged ${tinctureName(l.fimbriation.tincture).toLowerCase()}`;
+      let b = `${name} in ${tn(l.tincture)}`;
+      if (l.fimbriation?.tincture) b += ` edged ${tn(l.fimbriation.tincture)}`;
       bits.push(b);
     } else {
       const c = getCharge(l.charge);
       if (!c) continue;
       const n = l.count || 1;
       const where = l.placement?.startsWith("on:") ? " on it" : l.arrangement === "in-canton" ? " in the canton" : "";
-      bits.push(`${n === 1 ? article(c.blazon) : NUM[n] || n} ${tinctureName(l.tincture).toLowerCase()} ${n === 1 ? c.blazon : c.plural}${where}`);
+      bits.push(`${n === 1 ? article(c.blazon) : NUM[n] || n} ${tn(l.tincture)} ${n === 1 ? c.blazon : c.plural}${where}`);
     }
   }
   if (bits.length) s += ", with " + list(bits);
