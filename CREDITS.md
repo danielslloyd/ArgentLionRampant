@@ -10,6 +10,10 @@ released under the MIT licence (see `LICENSE`).
 
 - [Clipper](https://sourceforge.net/projects/jsclipper/) (`clipper-lib`, Angus Johnson and Timo Kähkönen, Boost Software License 1.0) offsets shield and flag outlines for bordures and orles.
 
+## Other charge artwork
+
+- Hapex rampant (`public/charges/art/hapex-rampant.svg`): made with QuiverAI Arrow for this project.
+
 ## Wikimedia Commons charges
 
 The charges below are curated from Wikimedia Commons, mostly from the *Coa Illustration* series

@@ -27,7 +27,7 @@ function ringed(d, l) {
 }
 // Arrangements whose pattern the Reverse checkbox turns over (rings are handled by ringed()).
 const REVERSIBLE = new Set(["auto", "rows", "grid", "in-chevron"]);
-import { getCharge, ensureLoaded, chargesFor } from "./charges/index.js";
+import { getCharge, ensureLoaded, chargesFor, isTemplated } from "./charges/index.js";
 import { isHex, tinctureName } from "./tinctures.js";
 
 const app = document.getElementById("app");
@@ -230,7 +230,7 @@ function renderCanvas() {
   svgHost.innerHTML = svg;
   const token = ++renderToken;
   const ids = d.layers.map((l) => l.charge).filter(Boolean);
-  ensureLoaded(ids).then(() => { if (token === renderToken && ids.some((id) => getCharge(id)?.source?.kind === "commons")) svgHost.innerHTML = renderDoc(doc(), { interactive: true, selected: state.selected, idPrefix: "ed" }); });
+  ensureLoaded(ids).then(() => { if (token === renderToken && ids.some((id) => isTemplated(getCharge(id)))) svgHost.innerHTML = renderDoc(doc(), { interactive: true, selected: state.selected, idPrefix: "ed" }); });
   const isCloth = state.view.startsWith("cloth:");
   svgHost.style.display = isCloth ? "none" : "contents";
   clothHost.hidden = !isCloth;
@@ -421,7 +421,8 @@ function renderInspector() {
     const ring = ringed(d, l), flips = !l.placement?.startsWith("on:") && REVERSIBLE.has(l.arrangement || "auto");
     if (ring || flips) sec.append(el("label", { class: "hint", style: { display: "flex", gap: "6px" }, title: ring ? "Turn the ring half a step: an odd number starts at the bottom instead of the top, an even number moves into the gaps. Two layers, one reversed, alternate." : "Turn the pattern over: rows of 2 and 1 become 1 and 2, charges about an ordinary swap sides, a chevron is inverted." }, el("input", { type: "checkbox", checked: !!l.reverse, onchange: (e) => set((t) => { t.reverse = e.target.checked; }) }), ring ? "Reverse (into the gaps)" : "Reverse (turn the pattern over)"));
     sec.append(el("label", { class: "hint", style: { display: "flex", gap: "6px" } }, el("input", { type: "checkbox", checked: !!l.flip, onchange: (e) => set((t) => { t.flip = e.target.checked; }) }), "Face sinister (contourné)"));
-    if (c?.source?.kind === "commons") sec.append(el("p", { class: "hint", html: `Artwork: <a href="${c.source.descUrl}" target="_blank" rel="noopener">${c.source.file}</a> by ${c.source.author}, ${c.source.license}` }));
+    if (c?.source?.kind === "art") sec.append(el("p", { class: "hint", text: `Artwork: ${c.source.file}, ${c.source.author}.` }));
+    else if (c?.source?.kind === "commons") sec.append(el("p", { class: "hint", html: `Artwork: <a href="${c.source.descUrl}" target="_blank" rel="noopener">${c.source.file}</a> by ${c.source.author}, ${c.source.license}` }));
     else sec.append(el("p", { class: "hint", text: "Original drawing for this project (MIT)." }));
   }
   inspectorBox.replaceChildren(sec);
