@@ -42,20 +42,27 @@ class Defs {
 export function fillFor(t, defs, ctx, rendition) {
   if (!t) return "none";
   const def = TINCTURES[t];
-  if (def?.fur) return `url(#${defs.add("fur:" + t, (id) => furPattern(id, t, ctx.ref, rendition))})`;
+  if (def?.fur) return `url(#${defs.add("fur:" + t + ":" + rendition, (id) => furPattern(id, t, ctx.ref, rendition))})`;
+  if (rendition === LINE_ART) return PAPER;
   return hexFor(t, rendition);
 }
+
+// The "rendition" of a colouring sheet: every tincture is blank paper, every line is black ink,
+// and furs keep their spots as outlines to colour in.
+export const LINE_ART = "line-art";
+const PAPER = "#ffffff", LINE_INK = "#000000";
 
 // Colour-substituted charge markup wrapped in a <symbol>. `outline`: false for none, true for the
 // default weight, or the stroke width in the charge's own viewBox units.
 function chargeSymbol(charge, colours, defs, ctx, rendition, outline) {
   const m = colours.main, s = colours.second;
-  const mHex = hexFor(m === "counterchanged" ? "argent" : m, rendition);
+  const lineArt = rendition === LINE_ART;
+  const mHex = lineArt ? PAPER : hexFor(m === "counterchanged" ? "argent" : m, rendition);
   const sDefault = charge.fixed?.s || charge.second?.default;
   const furFill = TINCTURES[m]?.fur ? fillFor(m, defs, ctx, rendition) : null;
-  const k = inkFor(mHex);
+  const k = lineArt ? LINE_INK : inkFor(mHex);
   // second.default "ink": the detail is drawn in the outline colour until a tincture is chosen
-  const sHex = s ? hexFor(s, rendition) : sDefault === "ink" ? k : sDefault ? hexFor(sDefault, rendition) : mHex;
+  const sHex = sDefault === "ink" && (!s || lineArt) ? k : lineArt ? PAPER : s ? hexFor(s, rendition) : sDefault ? hexFor(sDefault, rendition) : mHex;
   const key = `sym:${charge.id}:${m}:${s}:${isTemplated(charge) ? !!outline : outline}:${rendition}`;
   return defs.add(key, (id) => {
     const [w, h] = charge.vb || [100, 100];
@@ -63,7 +70,7 @@ function chargeSymbol(charge, colours, defs, ctx, rendition, outline) {
     if (isTemplated(charge)) {
       const tpl = templateFor(charge.id);
       if (!tpl) return `<symbol id="${id}" viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="${k}" stroke-width="3" stroke-dasharray="8 6"/></symbol>`;
-      const shade = mix(mHex, k, 0.35);
+      const shade = lineArt ? PAPER : mix(mHex, k, 0.35);
       body = tpl.replace(/^[\s\S]*?<svg\b[^>]*>/, "").replace(/<\/svg>\s*$/, "")
         .replace(/__MAIN__/g, furFill || mHex).replace(/__SECOND__/g, sHex).replace(/__SHADE__/g, shade).replace(/__INK__/g, k)
         .replace(/__P__/g, id + "-");
@@ -72,10 +79,28 @@ function chargeSymbol(charge, colours, defs, ctx, rendition, outline) {
     }
     const sw = outline === true ? Math.max(w, h) * 0.018 : outline;
     const st = outline ? ` stroke="${k}" stroke-width="${sw}" stroke-linejoin="round"` : "";
-    const fixedM = charge.fixed?.m && !colours.userSet ? hexFor(charge.fixed.m, rendition) : null;
+    const fixedM = charge.fixed?.m && !colours.userSet && !lineArt ? hexFor(charge.fixed.m, rendition) : null;
     body = charge.draw({ m: fixedM || furFill || mHex, s: sHex, k, st, o: outline }).replace(/__P__/g, id + "-");
+    if (lineArt) body = lineArtBody(body, outline === true ? Math.max(w, h) * 0.018 : outline || Math.max(w, h) * 0.018);
     return `<symbol id="${id}" viewBox="0 0 ${w} ${h}" overflow="visible">${body}</symbol>`;
   });
+}
+
+// Line art for a drawn charge: lines drawn in a tincture (a bicycle, a ring) become ink, every fill
+// (including the colours a few emblems hard-code) becomes paper, and a charge drawn as flat fills
+// with no outline (the flag emblems) gets one.
+function lineArtBody(body, sw) {
+  // a band drawn as a wide stroke in a tincture (Wi-Fi arcs, a bicycle frame, the union's crosses)
+  // becomes an outlined band: the stroke in ink a little wider, then in paper on top
+  const band = /<g\b[^>]*\sstroke="(#[0-9a-f]{6})"[^>]*\sstroke-width="([\d.]+)"[^>]*>[\s\S]*?<\/g>|<(?:path|ellipse|circle|line|polyline|polygon|rect)\b[^>]*\sstroke="(#[0-9a-f]{6})"[^>]*\sstroke-width="([\d.]+)"[^>]*\/>/gi;
+  body = body.replace(band, (m, gc, gw, ec, ew) => {
+    const colour = (gc || ec).toLowerCase(), width = +(gw || ew);
+    if (colour === LINE_INK || width <= sw * 2) return m;
+    const as = (c, wd) => m.replace(/\sstroke="#[0-9a-f]{6}"/i, ` stroke="${c}"`).replace(/\sstroke-width="[\d.]+"/, ` stroke-width="${r2(wd)}"`);
+    return as(LINE_INK, width + sw * 2) + as(PAPER, width).replace(/\sstroke="#ffffff"/, ' stroke="#fffffe"');
+  });
+  body = body.replace(/(stroke|fill)="(#[0-9a-f]{6})"/gi, (m, attr, h) => `${attr}="${h.toLowerCase() === LINE_INK || (attr === "stroke" && h.toLowerCase() !== "#fffffe") ? LINE_INK : PAPER}"`);
+  return /stroke="#000000"/.test(body) ? body : `<g stroke="${LINE_INK}" stroke-width="${r2(sw)}" stroke-linejoin="round">${body}</g>`;
 }
 
 function mix(a, b, t) {
@@ -145,15 +170,21 @@ function clearOfNotches(box, poly) {
 }
 
 export function renderDoc(doc, opts = {}) {
-  const { interactive = false, selected = null, idPrefix = "alr", showOutline = true } = opts;
-  const rendition = doc.rendition || "vivid";
+  const { interactive = false, selected = null, idPrefix = "alr", showOutline = true, lineArt = false } = opts;
+  // a colouring sheet: every outline on (at least the default weight), no colour, no gloss
+  if (lineArt) {
+    const atLeast1 = (w) => Math.max(w ?? 1, 1);
+    doc = { ...doc, outline: true, outlineWeight: atLeast1(doc.outlineWeight), finish: "flat",
+      layers: doc.layers.map((l) => (l.outlineWeight !== undefined ? { ...l, outlineWeight: atLeast1(l.outlineWeight) } : l)) };
+  }
+  const rendition = lineArt ? LINE_ART : doc.rendition || "vivid";
   const L = layout(doc);
   const { ctx } = L;
   const { W, H, ref } = ctx;
   const defs = new Defs(idPrefix + "-");
   const outline = outlinePath(doc.shape, W, H, ctx.shapeOpt);
   const clipId = `${idPrefix}-clip`;
-  const ink = "#111111";
+  const ink = lineArt ? LINE_INK : "#111111";
   // one weight for every outline (the "Outline weight" slider), which a layer can override
   const lineW = ref * OUTLINE_BASE * (doc.outlineWeight ?? 1);
   const weightOf = (l) => (doc.outline ? (l.outlineWeight ?? doc.outlineWeight ?? 1) * ref * OUTLINE_BASE : 0);
@@ -164,7 +195,7 @@ export function renderDoc(doc, opts = {}) {
   const parts = divisionParts(field, ctx);
   let body = `<rect x="-10" y="-10" width="${W + 20}" height="${H + 20}" fill="${fillFor(tinctures[0], defs, ctx, rendition)}"/>`;
   for (const p of parts) {
-    body += `<path d="${regionPath(p.reg, p.line, ref)}" fill="${fillFor(tinctures[p.slot] ?? tinctures[p.slot % 2], defs, ctx, rendition)}"${doc.outline && p.slot && lineW > 0 ? ` stroke="${ink}" stroke-width="${r2(lineW)}"` : ""}/>`;
+    body += `<path d="${regionPath(p.reg, p.line, ref)}" fill="${fillFor(tinctures[p.slot] ?? tinctures[p.slot % 2], defs, ctx, rendition)}"${doc.outline && (p.slot || lineArt) && lineW > 0 ? ` stroke="${ink}" stroke-width="${r2(lineW)}"` : ""}/>`;
   }
   const nSlots = divisionSlots(field);
 
@@ -193,7 +224,10 @@ export function renderDoc(doc, opts = {}) {
         let s = "";
         if (l.fimbriation?.tincture) {
           const fw = ref * (l.fimbriation.width ?? 0.04);
-          s += paths.map((p) => `<path d="${p.d}" fill="${fillFor(l.fimbriation.tincture, defs, ctx, rendition)}"${p.evenodd ? ' fill-rule="evenodd"' : ""} stroke="${fillFor(l.fimbriation.tincture, defs, ctx, rendition)}" stroke-width="${r1(fw * 2)}" stroke-linejoin="miter"/>`).join("");
+          const ff = fillFor(l.fimbriation.tincture, defs, ctx, rendition);
+          // line art: a wider black stroke underneath gives the fimbriation its outer edge
+          if (lineArt) s += paths.map((p) => `<path d="${p.d}" fill="none" stroke="${ink}" stroke-width="${r1(fw * 2 + lw * 2)}" stroke-linejoin="miter"/>`).join("");
+          s += paths.map((p) => `<path d="${p.d}" fill="${ff}"${p.evenodd ? ' fill-rule="evenodd"' : ""} stroke="${ff}" stroke-width="${r1(fw * 2)}" stroke-linejoin="miter"/>`).join("");
         }
         s += paths.map((p) => `<path d="${p.d}" fill="${fill}"${p.evenodd ? ' fill-rule="evenodd"' : ""}${strokeAttr}/>`).join("");
         return s;
