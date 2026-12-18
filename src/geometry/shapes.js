@@ -8,7 +8,6 @@ export const SHAPES = {
   swallowtail: { kind: "flag", label: "Swallowtail" },
   burgee: { kind: "flag", label: "Burgee" },
   gonfalon: { kind: "flag", label: "Gonfalon" },
-  "double-pennon": { kind: "flag", label: "Double pennon" },
   // ---- shields ----
   heater: { kind: "shield", label: "Heater" },
   french: { kind: "shield", label: "French" },
@@ -35,7 +34,6 @@ export function shapeSize(shape, ratio = [3, 2]) {
     return { W: 600, H: 700 };
   }
   if (shape === "gonfalon") return { W: 480, H: 720 };
-  if (shape === "double-pennon") return { W: 480, H: 600 };
   const [rw, rh] = ratio;
   return { W: Math.round((FLAG_H * rw) / rh), H: FLAG_H };
 }
@@ -65,8 +63,6 @@ export function outlinePath(shape, W, H, opt = {}) {
       for (let i = n - 1; i >= 0; i--) p += `L${r3(w * (i + 0.5))} ${d}L${r3(w * i)} ${t}`;
       return p + "Z";
     }
-    case "double-pennon":
-      return `M0 0L${W} ${H * 0.46}L${W * 0.3} ${H * 0.46}L${W} ${H}H0Z`;
     case "heater":
       return `M0 0H${W}V${H * 0.46}C${W} ${H * 0.73} ${W * 0.78} ${H * 0.9} ${W / 2} ${H}C${W * 0.22} ${H * 0.9} 0 ${H * 0.73} 0 ${H * 0.46}Z`;
     case "french":
@@ -105,7 +101,6 @@ export function chargeBox(shape, W, H, opt = {}) {
     case "burgee": return { x: 0, y: H * 0.08, w: W * 0.6, h: H * 0.84 };
     case "swallowtail": return { x: 0, y: 0, w: W * (1 - (opt.notch ?? 0.28)), h: H };
     case "gonfalon": return { x: 0, y: 0, w: W, h: H * 0.78 };
-    case "double-pennon": return { x: 0, y: H * 0.46, w: W * 0.55, h: H * 0.54 };
     default: return { x: 0, y: 0, w: W, h: H };
   }
 }

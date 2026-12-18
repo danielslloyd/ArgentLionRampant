@@ -138,6 +138,6 @@ export async function renderClothStill(img, width, hang) {
   return out;
 }
 
-export function hangFor(doc, isShieldShape) {
-  return isShieldShape || doc.shape === "gonfalon" ? "bar" : "pole";
+export function hangFor(doc) {
+  return doc.shape === "gonfalon" ? "bar" : "pole";
 }
