@@ -112,6 +112,14 @@ input[type="checkbox"] { accent-color: var(--accent); }
 .blazon-strip { background: var(--panel); border-top: 1px solid var(--line); padding: 10px 16px; display: grid; gap: 6px; }
 .blazon { font: italic 400 18px/1.35 var(--font-blazon); margin: 0; text-wrap: balance; }
 .blazon-row { display: flex; gap: 10px; align-items: baseline; justify-content: space-between; }
+.blazon-body { display: grid; gap: 6px; }
+.blazon-label { font: 700 14px/1 var(--font-display); font-style: normal; letter-spacing: .04em; color: var(--muted); }
+.blazon .bz-t.hl { font-weight: 700; }
+.colour-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.colour-row:empty { display: none; }
+.colour-row .lbl { margin-right: 2px; color: var(--muted); font-size: 12px; }
+.colour-item { position: relative; }
+.colour-pop { position: absolute; left: 0; bottom: calc(100% + 6px); z-index: 30; width: max-content; max-width: min(320px, 80vw); background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); box-shadow: 0 8px 28px rgba(0,0,0,.18); padding: 8px; }
 .issues { display: grid; gap: 4px; }
 .issue { display: flex; gap: 8px; align-items: baseline; font-size: 12px; padding: 4px 8px; border-radius: 6px; }
 .issue.violation { background: var(--warn-soft); color: var(--warn); }

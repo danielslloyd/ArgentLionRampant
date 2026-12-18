@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { createDoc, ordinaryLayer, chargeLayer } from "../src/model.js";
-import { blazon } from "../src/blazon.js";
+import { blazon, blazonSegments } from "../src/blazon.js";
+import { usedTinctures, recolour } from "../src/colours.js";
 
 const d = (mode = "strict") => createDoc(mode);
 
@@ -55,5 +56,20 @@ describe("blazon", () => {
   it("modern mode describes a flag", () => {
     const x = d("modern"); x.field = { type: "tierced-pale", tinctures: ["#0038a8", "#ffffff", "#ce1126"] };
     expect(blazon(x)).toBe("A vertical tricolour of royal blue, white and red.");
+  });
+});
+
+describe("blazon colour words", () => {
+  it("tags each tincture word and recolours every use", () => {
+    const d = createDoc("strict");
+    d.field = { type: "plain", tinctures: ["azure", "or"] };
+    d.layers = [ordinaryLayer("fess", "argent"), chargeLayer("mullet", "argent", { count: 3 })];
+    const segs = blazonSegments(d);
+    expect(segs.map((s) => s.text).join("")).toBe(blazon(d));
+    expect(segs.filter((s) => s.t === "argent").length).toBe(2);
+    expect(usedTinctures(d)).toEqual(["azure", "argent"]);
+    recolour(d, "argent", "or");
+    expect(usedTinctures(d)).toEqual(["azure", "or"]);
+    expect(blazon(d)[0]).toBe("A");
   });
 });
