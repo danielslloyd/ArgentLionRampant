@@ -1,1 +1,6413 @@
-[]
+[
+ {
+  "id": "hd-laurel-wreath-fructed",
+  "name": "Laurel wreath fructed",
+  "blazon": "laurel wreath fructed",
+  "plural": "laurel wreaths fructed",
+  "cat": "plant",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   452.99,
+   407.86
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-laurel-wreath-fructed.svg",
+   "file": "Laurel-wreath-fructed",
+   "author": "vlk2020 on Heraldicon",
+   "uploader": "vlk2020",
+   "descUrl": "https://heraldicon.org/charges/xTOBkd/1",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "nature": "own work"
+  }
+ },
+ {
+  "id": "hd-ash-tree",
+  "name": "Ash tree",
+  "blazon": "ash tree",
+  "plural": "ash trees",
+  "cat": "plant",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main",
+   "second"
+  ],
+  "vb": [
+   568.12,
+   533.85
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-ash-tree.svg",
+   "file": "Ash Tree",
+   "author": "cobbit on Heraldicon, after Christie L. Ward (\"SVG Images for Heralds\")",
+   "uploader": "cobbit",
+   "descUrl": "https://heraldicon.org/charges/9qjbnI/1",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nature": "derivative",
+   "sourceName": "SVG Images for Heralds",
+   "sourceLink": "http://www.vikinganswerlady.com/Stars/Heraldry_SVG_Images/Plants.htm",
+   "sourceCreator": "Christie L. Ward",
+   "sourceCreatorLink": "http://www.vikinganswerlady.com/Stars/Heraldry_SVG_Images/Plants.htm",
+   "sourceLicense": "CC BY-SA 3.0"
+  }
+ },
+ {
+  "id": "hd-roses-slipped",
+  "name": "Three roses slipped",
+  "blazon": "sprig of three roses",
+  "plural": "sprigs of three roses",
+  "cat": "plant",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main",
+   "second"
+  ],
+  "vb": [
+   1092.27,
+   819.2
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-roses-slipped.svg",
+   "file": "3 Roses",
+   "author": "korfi2go on Heraldicon, after Tibidibtibo (\"Héraldique meuble 3 roses\")",
+   "uploader": "korfi2go",
+   "descUrl": "https://heraldicon.org/charges/t070pL/1",
+   "license": "Public domain",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "nature": "derivative",
+   "sourceName": "Héraldique meuble 3 roses",
+   "sourceLink": "https://commons.wikimedia.org/wiki/File:H%C3%A9raldique_meuble_3_roses.svg",
+   "sourceCreator": "Tibidibtibo",
+   "sourceCreatorLink": "https://commons.wikimedia.org/wiki/User:Tibidibtibo",
+   "sourceLicense": "Public domain"
+  }
+ },
+ {
+  "id": "hd-stag-rampant",
+  "name": "Stag rampant",
+  "blazon": "stag rampant",
+  "plural": "stags rampant",
+  "cat": "beast",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main",
+   "second"
+  ],
+  "vb": [
+   290.75,
+   492.51
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-stag-rampant.svg",
+   "file": "Rampant stag with separator (Sodacan)",
+   "author": "flame9067 on Heraldicon, after Sodacan (\"Coat_of_Arms_of_the_children_of_Margriet_of_the_Netherlands\")",
+   "uploader": "flame9067",
+   "descUrl": "https://heraldicon.org/charges/E0xe7r/4",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nature": "derivative",
+   "sourceName": "Coat_of_Arms_of_the_children_of_Margriet_of_the_Netherlands",
+   "sourceLink": "https://commons.wikimedia.org/wiki/File:Coat_of_Arms_of_the_children_of_Margriet_of_the_Netherlands.svg",
+   "sourceCreator": "Sodacan",
+   "sourceCreatorLink": "https://commons.wikimedia.org/wiki/User:Sodacan",
+   "sourceLicense": "CC BY-SA 3.0"
+  }
+ },
+ {
+  "id": "hd-book-open",
+  "name": "Open book",
+  "blazon": "book open",
+  "plural": "books open",
+  "cat": "object",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main",
+   "second"
+  ],
+  "vb": [
+   347.5,
+   199.83
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-book-open.svg",
+   "file": "Open Book",
+   "author": "vlk2020 on Heraldicon, after https://heraldicart.org/book/ (\"https://heraldicart.org/book/\")",
+   "uploader": "vlk2020",
+   "descUrl": "https://heraldicon.org/charges/HSnHOl/1",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nature": "derivative",
+   "sourceName": "https://heraldicart.org/book/",
+   "sourceLink": "https://heraldicart.org/book/",
+   "sourceCreator": "https://heraldicart.org/book/",
+   "sourceCreatorLink": "https://heraldicart.org/book/",
+   "sourceLicense": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "hd-chaplet-roses",
+  "name": "Chaplet of roses",
+  "blazon": "chaplet of roses",
+  "plural": "chaplets of roses",
+  "cat": "plant",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main",
+   "second"
+  ],
+  "vb": [
+   292.5,
+   283.5
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-chaplet-roses.svg",
+   "file": "Chaplet of Roses 3",
+   "author": "vlk2020 on Heraldicon, after https://heraldicart.org/rose/#rose-9 (\"https://heraldicart.org/rose/#rose-9\")",
+   "uploader": "vlk2020",
+   "descUrl": "https://heraldicon.org/charges/VX53M5/1",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nature": "derivative",
+   "sourceName": "https://heraldicart.org/rose/#rose-9",
+   "sourceLink": "https://heraldicart.org/rose/#rose-9",
+   "sourceCreator": "https://heraldicart.org/rose/#rose-9",
+   "sourceCreatorLink": "https://heraldicart.org/rose/#rose-9",
+   "sourceLicense": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "hd-lizard-lion",
+  "name": "Lizard-lion",
+  "blazon": "lizard-lion",
+  "plural": "lizard-lions",
+  "cat": "monster",
+  "modes": [
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main",
+   "second"
+  ],
+  "vb": [
+   210,
+   297
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-lizard-lion.svg",
+   "file": "Lizard-lion",
+   "author": "vlk2020 on Heraldicon, after Abjiklam (\"Wikipedia\")",
+   "uploader": "vlk2020",
+   "descUrl": "https://heraldicon.org/charges/5j7nN7/1",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nature": "derivative",
+   "sourceName": "Wikipedia",
+   "sourceLink": "https://awoiaf.westeros.org/index.php/File:House_Reed.svg",
+   "sourceCreator": "Abjiklam",
+   "sourceCreatorLink": "https://awoiaf.westeros.org/index.php/User:Abjiklam",
+   "sourceLicense": "CC BY-SA 3.0"
+  }
+ },
+ {
+  "id": "hd-sphinx-statant",
+  "name": "Sphinx statant guardant",
+  "blazon": "sphinx statant guardant, wings addorsed",
+  "plural": "sphinxes statant guardant",
+  "cat": "monster",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   274.5,
+   268.61
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-sphinx-statant.svg",
+   "file": "Greek Sphinx Statant Guardant Wings Addorsed",
+   "author": "victoremn on Heraldicon, after John Bossewell (\"Heraldic Art\")",
+   "uploader": "victoremn",
+   "descUrl": "https://heraldicon.org/charges/UoJ3KD/2",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nature": "derivative",
+   "sourceName": "Heraldic Art",
+   "sourceLink": "https://heraldicart.org/sphinx/",
+   "sourceCreator": "John Bossewell",
+   "sourceCreatorLink": "https://heraldicart.org/john-bossewell/",
+   "sourceLicense": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "hd-ivy",
+  "name": "Ivy",
+  "blazon": "sprig of ivy",
+  "plural": "sprigs of ivy",
+  "cat": "plant",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   425,
+   150
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-ivy.svg",
+   "file": "ivy",
+   "author": "aerrapc on Heraldicon, after Elisabeth stilton (\"Lierre\")",
+   "uploader": "aerrapc",
+   "descUrl": "https://heraldicon.org/charges/ZKeOc5/2",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "nature": "derivative",
+   "sourceName": "Lierre",
+   "sourceLink": "https://commons.wikimedia.org/w/index.php?title=File:Lierre.svg&oldid=507930498",
+   "sourceCreator": "Elisabeth stilton",
+   "sourceCreatorLink": "https://commons.wikimedia.org/w/index.php?title=User:Elisabeth_stilton&oldid=688016358",
+   "sourceLicense": "CC BY-SA 3.0"
+  }
+ },
+ {
+  "id": "hd-lion-crowned-sword",
+  "name": "Lion crowned holding a sword",
+  "blazon": "lion rampant crowned holding a sword",
+  "plural": "lions rampant crowned holding swords",
+  "cat": "beast",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main",
+   "second"
+  ],
+  "vb": [
+   156.24,
+   226.8
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-lion-crowned-sword.svg",
+   "file": "Crowned Lion Sword Bearing",
+   "author": "rye.bread.88 on Heraldicon, after quivirus (\"Crowned lion with sword\")",
+   "uploader": "rye.bread.88",
+   "descUrl": "https://heraldicon.org/charges/BQX5zq/2",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "nature": "derivative",
+   "sourceName": "Crowned lion with sword",
+   "sourceLink": "https://heraldicon.org/charges/vlc3pi/1",
+   "sourceCreator": "quivirus",
+   "sourceCreatorLink": "https://heraldicon.org/users/quivirus",
+   "sourceLicense": "CC BY-SA 3.0"
+  }
+ },
+ {
+  "id": "hd-foi",
+  "name": "Clasped hands (foi)",
+  "blazon": "foi",
+  "plural": "fois",
+  "cat": "object",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main",
+   "second"
+  ],
+  "vb": [
+   315,
+   117
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-foi.svg",
+   "file": "Foi",
+   "author": "vlk2020 on Heraldicon, after https://heraldicart.org/hand/#foi (\"https://heraldicart.org/hand/#foi\")",
+   "uploader": "vlk2020",
+   "descUrl": "https://heraldicon.org/charges/Hkbkq9/1",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nature": "derivative",
+   "sourceName": "https://heraldicart.org/hand/#foi",
+   "sourceLink": "https://heraldicart.org/hand/#foi",
+   "sourceCreator": "https://heraldicart.org/hand/#foi",
+   "sourceCreatorLink": "https://heraldicart.org/hand/#foi",
+   "sourceLicense": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "hd-star-fiery",
+  "name": "Fiery star",
+  "blazon": "star of eight points enflamed",
+  "plural": "stars of eight points enflamed",
+  "cat": "celestial",
+  "modes": [
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   600,
+   600
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-star-fiery.svg",
+   "file": "Fiery Star",
+   "author": "vlk2020 on Heraldicon, after https://awoiaf.westeros.org/index.php/File:Fiery_Heart.svg (\"https://awoiaf.westeros.org/index.php/File:Fiery_Heart.svg\")",
+   "uploader": "vlk2020",
+   "descUrl": "https://heraldicon.org/charges/IuRKpb/2",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nature": "derivative",
+   "sourceName": "https://awoiaf.westeros.org/index.php/File:Fiery_Heart.svg",
+   "sourceLink": "https://awoiaf.westeros.org/index.php/File:Fiery_Heart.svg",
+   "sourceCreator": "https://awoiaf.westeros.org/index.php/File:Fiery_Heart.svg",
+   "sourceCreatorLink": "https://awoiaf.westeros.org/index.php/File:Fiery_Heart.svg",
+   "sourceLicense": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "hd-corn-wheat",
+  "name": "Corn and wheat",
+  "blazon": "ear of maize and ear of wheat in saltire",
+  "plural": "ears of maize and wheat",
+  "cat": "plant",
+  "modes": [
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   600,
+   300
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-corn-wheat.svg",
+   "file": "Corn and Wheat",
+   "author": "nathanielthelood on Heraldicon",
+   "uploader": "nathanielthelood",
+   "descUrl": "https://heraldicon.org/charges/62OlY8/1",
+   "license": "Public domain",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "nature": "own work"
+  }
+ },
+ {
+  "id": "hd-anchor-fouled",
+  "name": "Anchor",
+  "blazon": "anchor",
+  "plural": "anchors",
+  "cat": "object",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   243,
+   319.5
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-anchor-fouled.svg",
+   "file": "Anchor",
+   "author": "askilaskin on Heraldicon, after Gunnvôr silfrahárr (\"Anchor (3)\")",
+   "uploader": "askilaskin",
+   "descUrl": "https://heraldicon.org/charges/FWXeGH/1",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nature": "derivative",
+   "sourceName": "Anchor (3)",
+   "sourceLink": "https://heraldicart.org/anchor/",
+   "sourceCreator": "Gunnvôr silfrahárr",
+   "sourceCreatorLink": "https://heraldicart.org/gunnvor-silfraharr/",
+   "sourceLicense": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "hd-sacred-heart",
+  "name": "Sacred heart",
+  "blazon": "sacred heart",
+  "plural": "sacred hearts",
+  "cat": "symbol",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main",
+   "second"
+  ],
+  "vb": [
+   387.07,
+   484.17
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-sacred-heart.svg",
+   "file": "Sacred Heart 2",
+   "author": "vlk2020 on Heraldicon, after https://en.m.wikipedia.org/wiki/File:Sagrado_Corazon_mueble_heraldico.svg (\"https://en.m.wikipedia.org/wiki/File:Sagrado_Corazon_mueble_heraldico.svg\")",
+   "uploader": "vlk2020",
+   "descUrl": "https://heraldicon.org/charges/W5CBhR/2",
+   "license": "Public domain",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "nature": "derivative",
+   "sourceName": "https://en.m.wikipedia.org/wiki/File:Sagrado_Corazon_mueble_heraldico.svg",
+   "sourceLink": "https://en.m.wikipedia.org/wiki/File:Sagrado_Corazon_mueble_heraldico.svg",
+   "sourceCreator": "https://en.m.wikipedia.org/wiki/File:Sagrado_Corazon_mueble_heraldico.svg",
+   "sourceCreatorLink": "https://en.m.wikipedia.org/wiki/File:Sagrado_Corazon_mueble_heraldico.svg",
+   "sourceLicense": "Public domain"
+  }
+ },
+ {
+  "id": "hd-star-bethlehem",
+  "name": "Star of Bethlehem",
+  "blazon": "star of Bethlehem",
+  "plural": "stars of Bethlehem",
+  "cat": "celestial",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   800,
+   1000
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-star-bethlehem.svg",
+   "file": "Bethlehem Star",
+   "author": "vlk2020 on Heraldicon, after https://commons.wikimedia.org/wiki/File:BethlehemStar.svg (\"https://commons.wikimedia.org/wiki/File:BethlehemStar.svg\")",
+   "uploader": "vlk2020",
+   "descUrl": "https://heraldicon.org/charges/cTTzyz/4",
+   "license": "Public domain",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "nature": "derivative",
+   "sourceName": "https://commons.wikimedia.org/wiki/File:BethlehemStar.svg",
+   "sourceLink": "https://commons.wikimedia.org/wiki/File:BethlehemStar.svg",
+   "sourceCreator": "https://commons.wikimedia.org/wiki/File:BethlehemStar.svg",
+   "sourceCreatorLink": "https://commons.wikimedia.org/wiki/File:BethlehemStar.svg",
+   "sourceLicense": "Public domain"
+  }
+ },
+ {
+  "id": "hd-dragon-passant",
+  "name": "Dragon passant",
+  "blazon": "dragon passant",
+  "plural": "dragons passant",
+  "cat": "monster",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main",
+   "second"
+  ],
+  "vb": [
+   1401,
+   618
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-dragon-passant.svg",
+   "file": "Dragon Passant",
+   "author": "threecrownsor on Heraldicon",
+   "uploader": "threecrownsor",
+   "descUrl": "https://heraldicon.org/charges/Eex9Pu/2",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "nature": "own work"
+  }
+ },
+ {
+  "id": "hd-chalice",
+  "name": "Chalice",
+  "blazon": "chalice",
+  "plural": "chalices",
+  "cat": "object",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   201.6,
+   346.32
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-chalice.svg",
+   "file": "Chalice",
+   "author": "quivirus on Heraldicon, after Heralder (\"File:Arms of Galicia (Spain).svg\")",
+   "uploader": "quivirus",
+   "descUrl": "https://heraldicon.org/charges/HMv10B/2",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "nature": "derivative",
+   "sourceName": "File:Arms of Galicia (Spain).svg",
+   "sourceLink": "https://commons.wikimedia.org/wiki/File:Arms_of_Galicia_(Spain).svg",
+   "sourceCreator": "Heralder",
+   "sourceCreatorLink": "https://commons.wikimedia.org/wiki/User:Heralder",
+   "sourceLicense": "CC BY-SA 3.0"
+  }
+ },
+ {
+  "id": "hd-knight",
+  "name": "Knight with sword",
+  "blazon": "knight in armour affronty holding a sword",
+  "plural": "knights in armour",
+  "cat": "object",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main",
+   "second"
+  ],
+  "vb": [
+   347,
+   933
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-knight.svg",
+   "file": "Knight with Sword Statant Affronty",
+   "author": "theothermeisnthere on Heraldicon",
+   "uploader": "theothermeisnthere",
+   "descUrl": "https://heraldicon.org/charges/dCllia/3",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nature": "own work"
+  }
+ },
+ {
+  "id": "hd-vine",
+  "name": "Vine",
+  "blazon": "vine",
+  "plural": "vines",
+  "cat": "plant",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   2560,
+   1704
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-vine.svg",
+   "file": "Vines",
+   "author": "bob on Heraldicon",
+   "uploader": "bob",
+   "descUrl": "https://heraldicon.org/charges/iZUfGW/1",
+   "license": "Public domain",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "nature": "own work"
+  }
+ },
+ {
+  "id": "hd-sphinx-couchant",
+  "name": "Sphinx couchant",
+  "blazon": "sphinx couchant",
+  "plural": "sphinxes couchant",
+  "cat": "monster",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   317.25,
+   234
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-sphinx-couchant.svg",
+   "file": "Greek Sphinx Couchant",
+   "author": "victoremn on Heraldicon, after John Vinycomb (\"Heraldic Art\")",
+   "uploader": "victoremn",
+   "descUrl": "https://heraldicon.org/charges/vX3aM3/1",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nature": "derivative",
+   "sourceName": "Heraldic Art",
+   "sourceLink": "https://heraldicart.org/sphinx/",
+   "sourceCreator": "John Vinycomb",
+   "sourceCreatorLink": "https://heraldicart.org/john-vinycomb/",
+   "sourceLicense": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "hd-antlers",
+  "name": "Stag's attires",
+  "blazon": "stag's attires",
+  "plural": "pairs of stag's attires",
+  "cat": "beast",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   122.06,
+   90.38
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-antlers.svg",
+   "file": "antlers",
+   "author": "pseudomonas on Heraldicon, after MostEpic (\"Province of Cremona\")",
+   "uploader": "pseudomonas",
+   "descUrl": "https://heraldicon.org/charges/NWQbGJ/5",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nature": "derivative",
+   "sourceName": "Province of Cremona",
+   "sourceLink": "https://commons.wikimedia.org/wiki/File:Provincia_di_Cremona-Stemma.svg",
+   "sourceCreator": "MostEpic",
+   "sourceCreatorLink": "https://commons.wikimedia.org/wiki/File:Provincia_di_Cremona-Stemma.svg",
+   "sourceLicense": "CC BY-SA 3.0"
+  }
+ },
+ {
+  "id": "hd-lighthouse",
+  "name": "Lighthouse",
+  "blazon": "lighthouse",
+  "plural": "lighthouses",
+  "cat": "building",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main",
+   "second"
+  ],
+  "vb": [
+   100,
+   280
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-lighthouse.svg",
+   "file": "LIghthouse",
+   "author": "korfi2go on Heraldicon",
+   "uploader": "korfi2go",
+   "descUrl": "https://heraldicon.org/charges/Ukw2bL/1",
+   "license": "Public domain",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "nature": "own work"
+  }
+ },
+ {
+  "id": "hd-quill",
+  "name": "Quill",
+  "blazon": "quill pen",
+  "plural": "quill pens",
+  "cat": "object",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   189.3,
+   192.51
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-quill.svg",
+   "file": "Feather Quill",
+   "author": "korfi2go on Heraldicon, after Gosc (\"Schreibfeder\")",
+   "uploader": "korfi2go",
+   "descUrl": "https://heraldicon.org/charges/YPAT31/2",
+   "license": "Public domain",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "nature": "derivative",
+   "sourceName": "Schreibfeder",
+   "sourceLink": "https://openclipart.org/detail/290694/schreibfeder",
+   "sourceCreator": "Gosc",
+   "sourceCreatorLink": "https://openclipart.org/artist/Gosc",
+   "sourceLicense": "Public domain"
+  }
+ },
+ {
+  "id": "hd-comet",
+  "name": "Comet",
+  "blazon": "comet",
+  "plural": "comets",
+  "cat": "celestial",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   160.83,
+   369
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-comet.svg",
+   "file": "Comet",
+   "author": "vlk2020 on Heraldicon, after https://heraldicart.org/comet/ (\"https://heraldicart.org/comet/\")",
+   "uploader": "vlk2020",
+   "descUrl": "https://heraldicon.org/charges/aE4geg/1",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nature": "derivative",
+   "sourceName": "https://heraldicart.org/comet/",
+   "sourceLink": "https://heraldicart.org/comet/",
+   "sourceCreator": "https://heraldicart.org/comet/",
+   "sourceCreatorLink": "https://heraldicart.org/comet/",
+   "sourceLicense": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "hd-double-eagle",
+  "name": "Double-headed eagle",
+  "blazon": "double-headed eagle displayed",
+  "plural": "double-headed eagles displayed",
+  "cat": "bird",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main",
+   "second"
+  ],
+  "vb": [
+   853.1,
+   879.82
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-double-eagle.svg",
+   "file": "Eagle double Headed V2",
+   "author": "vlk2020 on Heraldicon, after https://commons.wikimedia.org/wiki/File:Aguila_de_dos_cabezas_explayada.svg (\"https://commons.wikimedia.org/wiki/File:Aguila_de_dos_cabezas_explayada.svg\")",
+   "uploader": "vlk2020",
+   "descUrl": "https://heraldicon.org/charges/f63FKE/1",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nature": "derivative",
+   "sourceName": "https://commons.wikimedia.org/wiki/File:Aguila_de_dos_cabezas_explayada.svg",
+   "sourceLink": "https://commons.wikimedia.org/wiki/File:Aguila_de_dos_cabezas_explayada.svg",
+   "sourceCreator": "https://commons.wikimedia.org/wiki/File:Aguila_de_dos_cabezas_explayada.svg",
+   "sourceCreatorLink": "https://commons.wikimedia.org/wiki/File:Aguila_de_dos_cabezas_explayada.svg",
+   "sourceLicense": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "hd-wolf-mace",
+  "name": "Wolf rampant with a mace",
+  "blazon": "wolf rampant holding a mace",
+  "plural": "wolves rampant holding maces",
+  "cat": "beast",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main",
+   "second"
+  ],
+  "vb": [
+   820,
+   952
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-wolf-mace.svg",
+   "file": "Wolf Rampant with Mace",
+   "author": "vlk2020 on Heraldicon, after https://wappenwiki.org/index.php?title=File:Ivan_Viktor_Hreljanovic.svg (\"https://wappenwiki.org/index.php?title=File:Ivan_Viktor_Hreljanovic.svg\")",
+   "uploader": "vlk2020",
+   "descUrl": "https://heraldicon.org/charges/hHdJuj/1",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nature": "derivative",
+   "sourceName": "https://wappenwiki.org/index.php?title=File:Ivan_Viktor_Hreljanovic.svg",
+   "sourceLink": "https://wappenwiki.org/index.php?title=File:Ivan_Viktor_Hreljanovic.svg",
+   "sourceCreator": "https://wappenwiki.org/index.php?title=File:Ivan_Viktor_Hreljanovic.svg",
+   "sourceCreatorLink": "https://wappenwiki.org/index.php?title=File:Ivan_Viktor_Hreljanovic.svg",
+   "sourceLicense": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "hd-lily-valley",
+  "name": "Lily of the valley",
+  "blazon": "lily of the valley",
+  "plural": "lilies of the valley",
+  "cat": "plant",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main",
+   "second"
+  ],
+  "vb": [
+   193,
+   352
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-lily-valley.svg",
+   "file": "Lily of the Valley",
+   "author": "vlk2020 on Heraldicon, after https://heraldicart.org/plants/ (\"https://heraldicart.org/plants/\")",
+   "uploader": "vlk2020",
+   "descUrl": "https://heraldicon.org/charges/mV3vmn/1",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nature": "derivative",
+   "sourceName": "https://heraldicart.org/plants/",
+   "sourceLink": "https://heraldicart.org/plants/",
+   "sourceCreator": "https://heraldicart.org/plants/",
+   "sourceCreatorLink": "https://heraldicart.org/plants/",
+   "sourceLicense": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "hd-claymore",
+  "name": "Claymore",
+  "blazon": "claymore",
+  "plural": "claymores",
+  "cat": "weapon",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main",
+   "second"
+  ],
+  "vb": [
+   94.89,
+   397.75
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-claymore.svg",
+   "file": "Claymore",
+   "author": "vlk2020 on Heraldicon, after https://github.com/drawshield/Drawshield-Code/blob/stable/svg/charges/sword/claymore.svg (\"https://github.com/drawshield/Drawshield-Code/blob/stable/svg/charges/sword/claymore.svg\")",
+   "uploader": "vlk2020",
+   "descUrl": "https://heraldicon.org/charges/mn3nWV/1",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nature": "derivative",
+   "sourceName": "https://github.com/drawshield/Drawshield-Code/blob/stable/svg/charges/sword/claymore.svg",
+   "sourceLink": "https://github.com/drawshield/Drawshield-Code/blob/stable/svg/charges/sword/claymore.svg",
+   "sourceCreator": "https://github.com/drawshield/Drawshield-Code/blob/stable/svg/charges/sword/claymore.svg",
+   "sourceCreatorLink": "https://github.com/drawshield/Drawshield-Code/blob/stable/svg/charges/sword/claymore.svg",
+   "sourceLicense": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "hd-rose",
+  "name": "Rose",
+  "blazon": "rose",
+  "plural": "roses",
+  "cat": "plant",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   184.5,
+   352.23
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-rose.svg",
+   "file": "Rose",
+   "author": "jamestrubb on Heraldicon, after Book of Traceable Heraldic Art (\"Book of Traceable Heraldic Art\")",
+   "uploader": "jamestrubb",
+   "descUrl": "https://heraldicon.org/charges/nFe1hs/1",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nature": "derivative",
+   "sourceName": "Book of Traceable Heraldic Art",
+   "sourceLink": "http://heraldicart.org/rose/",
+   "sourceCreator": "Book of Traceable Heraldic Art",
+   "sourceCreatorLink": "http://heraldicart.org",
+   "sourceLicense": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "hd-tree-of-life",
+  "name": "Tree of life",
+  "blazon": "tree of life",
+  "plural": "trees of life",
+  "cat": "plant",
+  "modes": [
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main",
+   "second"
+  ],
+  "vb": [
+   721.87,
+   721.88
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-tree-of-life.svg",
+   "file": "Tree of Life",
+   "author": "korfi2go on Heraldicon, after Siddymcbill (\"Celtic Tree\")",
+   "uploader": "korfi2go",
+   "descUrl": "https://heraldicon.org/charges/op26Gu/2",
+   "license": "Public domain",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "nature": "derivative",
+   "sourceName": "Celtic Tree",
+   "sourceLink": "https://openclipart.org/detail/191259/celtic-tree",
+   "sourceCreator": "Siddymcbill",
+   "sourceCreatorLink": "https://openclipart.org/artist/Siddymcbill",
+   "sourceLicense": "Public domain"
+  }
+ },
+ {
+  "id": "hd-castle-enflamed",
+  "name": "Castle enflamed",
+  "blazon": "castle enflamed",
+  "plural": "castles enflamed",
+  "cat": "building",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main",
+   "second"
+  ],
+  "vb": [
+   247.5,
+   229.5
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-castle-enflamed.svg",
+   "file": "Castle Enflamed",
+   "author": "vlk2020 on Heraldicon, after https://heraldicart.org/castle/ (\"https://heraldicart.org/castle/\")",
+   "uploader": "vlk2020",
+   "descUrl": "https://heraldicon.org/charges/ryB5W0/1",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nature": "derivative",
+   "sourceName": "https://heraldicart.org/castle/",
+   "sourceLink": "https://heraldicart.org/castle/",
+   "sourceCreator": "https://heraldicart.org/castle/",
+   "sourceCreatorLink": "https://heraldicart.org/castle/",
+   "sourceLicense": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "hd-polypus",
+  "name": "Polypus",
+  "blazon": "polypus",
+  "plural": "polypuses",
+  "cat": "fish",
+  "modes": [
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main",
+   "second"
+  ],
+  "vb": [
+   1808,
+   2048
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-polypus.svg",
+   "file": "Polypus",
+   "author": "vlk2020 on Heraldicon, after https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Animal_Polypus.svg (\"https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Animal_Polypus.svg\")",
+   "uploader": "vlk2020",
+   "descUrl": "https://heraldicon.org/charges/FUBZyC/1",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "nature": "derivative",
+   "sourceName": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Animal_Polypus.svg",
+   "sourceLink": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Animal_Polypus.svg",
+   "sourceCreator": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Animal_Polypus.svg",
+   "sourceCreatorLink": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Animal_Polypus.svg",
+   "sourceLicense": "CC BY-SA 3.0"
+  }
+ },
+ {
+  "id": "hd-scales",
+  "name": "Scales of justice",
+  "blazon": "pair of scales",
+  "plural": "pairs of scales",
+  "cat": "object",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   1279,
+   1280
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-scales.svg",
+   "file": "Scale of Justice",
+   "author": "k3jph on Heraldicon",
+   "uploader": "k3jph",
+   "descUrl": "https://heraldicon.org/charges/GrTMaU/6",
+   "license": "Public domain",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "nature": "own work"
+  }
+ },
+ {
+  "id": "hd-moon-crescent",
+  "name": "Crescent moon",
+  "blazon": "crescent moon",
+  "plural": "crescent moons",
+  "cat": "celestial",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   600,
+   660
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-moon-crescent.svg",
+   "file": "Arryn Moon Proper",
+   "author": "vlk2020 on Heraldicon, after https://awoiaf.westeros.org/index.php/File:House_Arryn.svg (\"https://awoiaf.westeros.org/index.php/File:House_Arryn.svg\")",
+   "uploader": "vlk2020",
+   "descUrl": "https://heraldicon.org/charges/KCV0LD/2",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "nature": "derivative",
+   "sourceName": "https://awoiaf.westeros.org/index.php/File:House_Arryn.svg",
+   "sourceLink": "https://awoiaf.westeros.org/index.php/File:House_Arryn.svg",
+   "sourceCreator": "https://awoiaf.westeros.org/index.php/File:House_Arryn.svg",
+   "sourceCreatorLink": "https://awoiaf.westeros.org/index.php/File:House_Arryn.svg",
+   "sourceLicense": "CC BY-SA 3.0"
+  }
+ },
+ {
+  "id": "hd-serpents-entwined",
+  "name": "Two serpents entwined",
+  "blazon": "two serpents entwined",
+  "plural": "pairs of serpents entwined",
+  "cat": "monster",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main",
+   "second"
+  ],
+  "vb": [
+   100,
+   100
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-serpents-entwined.svg",
+   "file": "Two Serpents Entwined",
+   "author": "victoremn on Heraldicon, after Jacques63 (\"Wikimedia Commons\")",
+   "uploader": "victoremn",
+   "descUrl": "https://heraldicon.org/charges/NT5GAd/1",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nature": "derivative",
+   "sourceName": "Wikimedia Commons",
+   "sourceLink": "https://commons.wikimedia.org/wiki/File:Meuble_h%C3%A9raldique_bisses_nou%C3%A9es.svg",
+   "sourceCreator": "Jacques63",
+   "sourceCreatorLink": "https://commons.wikimedia.org/wiki/User:Jacques63",
+   "sourceLicense": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "hd-hammer-enflamed",
+  "name": "Forge hammer enflamed",
+  "blazon": "forge hammer enflamed",
+  "plural": "forge hammers enflamed",
+  "cat": "weapon",
+  "modes": [
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main",
+   "second"
+  ],
+  "vb": [
+   383,
+   866
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-hammer-enflamed.svg",
+   "file": "Forge Hammer Inflamed",
+   "author": "theothermeisnthere on Heraldicon",
+   "uploader": "theothermeisnthere",
+   "descUrl": "https://heraldicon.org/charges/O1MfuL/3",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nature": "own work"
+  }
+ },
+ {
+  "id": "hd-sun-oriflamme",
+  "name": "Sun in splendour",
+  "blazon": "sun in splendour",
+  "plural": "suns in splendour",
+  "cat": "celestial",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   461.02,
+   1036.3
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-sun-oriflamme.svg",
+   "file": "Oriflama",
+   "author": "rex_hispaniae on Heraldicon, after Tomasz Steifer, Gdansk (\"Fitxer:Oriflamme.svg\")",
+   "uploader": "rex_hispaniae",
+   "descUrl": "https://heraldicon.org/charges/PRPy6Q/2",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "nature": "derivative",
+   "sourceName": "Fitxer:Oriflamme.svg",
+   "sourceLink": "https://ca.m.wikipedia.org/wiki/Fitxer:Oriflamme.svg",
+   "sourceCreator": "Tomasz Steifer, Gdansk",
+   "sourceCreatorLink": "https://ca.m.wikipedia.org/wiki/Fitxer:Oriflamme.svg",
+   "sourceLicense": "CC BY-SA 3.0"
+  }
+ },
+ {
+  "id": "hd-wolf-sword",
+  "name": "Wolf rampant holding a sword",
+  "blazon": "wolf rampant holding a sword",
+  "plural": "wolves rampant holding swords",
+  "cat": "beast",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main",
+   "second"
+  ],
+  "vb": [
+   1000,
+   1597
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-wolf-sword.svg",
+   "file": "WOlf rampant gripping a sword",
+   "author": "threecrownsor on Heraldicon",
+   "uploader": "threecrownsor",
+   "descUrl": "https://heraldicon.org/charges/TnnKcl/1",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "nature": "own work"
+  }
+ },
+ {
+  "id": "hd-waves",
+  "name": "Waves of the sea",
+  "blazon": "waves of the sea",
+  "plural": "waves of the sea",
+  "cat": "geometric",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   99,
+   18
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-waves.svg",
+   "file": "waves of the sea",
+   "author": "roptat on Heraldicon",
+   "uploader": "roptat",
+   "descUrl": "https://heraldicon.org/charges/YurTmJ/4",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nature": "own work"
+  }
+ },
+ {
+  "id": "hd-thistle",
+  "name": "Thistle",
+  "blazon": "thistle",
+  "plural": "thistles",
+  "cat": "plant",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   640,
+   704
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-thistle.svg",
+   "file": "Norrey Thistle",
+   "author": "vlk2020 on Heraldicon, after https://awoiaf.westeros.org/index.php/File:House_Norrey.svg (\"https://awoiaf.westeros.org/index.php/File:House_Norrey.svg\")",
+   "uploader": "vlk2020",
+   "descUrl": "https://heraldicon.org/charges/cIxhF7/1",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "nature": "derivative",
+   "sourceName": "https://awoiaf.westeros.org/index.php/File:House_Norrey.svg",
+   "sourceLink": "https://awoiaf.westeros.org/index.php/File:House_Norrey.svg",
+   "sourceCreator": "https://awoiaf.westeros.org/index.php/File:House_Norrey.svg",
+   "sourceCreatorLink": "https://awoiaf.westeros.org/index.php/File:House_Norrey.svg",
+   "sourceLicense": "CC BY-SA 3.0"
+  }
+ },
+ {
+  "id": "hd-dragon-ouroboros",
+  "name": "Dragon biting its tail",
+  "blazon": "dragon in annulo biting its tail",
+  "plural": "dragons in annulo",
+  "cat": "monster",
+  "modes": [
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main",
+   "second"
+  ],
+  "vb": [
+   600,
+   600
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-dragon-ouroboros.svg",
+   "file": "Toland Dragon biting its tail",
+   "author": "vlk2020 on Heraldicon, after https://awoiaf.westeros.org/index.php/File:House_Toland.svg (\"https://awoiaf.westeros.org/index.php/File:House_Toland.svg\")",
+   "uploader": "vlk2020",
+   "descUrl": "https://heraldicon.org/charges/krchic/1",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "nature": "derivative",
+   "sourceName": "https://awoiaf.westeros.org/index.php/File:House_Toland.svg",
+   "sourceLink": "https://awoiaf.westeros.org/index.php/File:House_Toland.svg",
+   "sourceCreator": "https://awoiaf.westeros.org/index.php/File:House_Toland.svg",
+   "sourceCreatorLink": "https://awoiaf.westeros.org/index.php/File:House_Toland.svg",
+   "sourceLicense": "CC BY-SA 3.0"
+  }
+ },
+ {
+  "id": "hd-marten",
+  "name": "Marten",
+  "blazon": "marten",
+  "plural": "martens",
+  "cat": "beast",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   300,
+   363.26
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-marten.svg",
+   "file": "Marten",
+   "author": "natee on Heraldicon",
+   "uploader": "natee",
+   "descUrl": "https://heraldicon.org/charges/mFUJMJ/1",
+   "license": "Public domain",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "nature": "own work"
+  }
+ },
+ {
+  "id": "hd-compass-star",
+  "name": "Compass star",
+  "blazon": "compass star",
+  "plural": "compass stars",
+  "cat": "celestial",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   198.4,
+   196.7
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-compass-star.svg",
+   "file": "Compass Star",
+   "author": "rathwell on Heraldicon, after ElfQrin (\"Compass rose en 08p.svg\")",
+   "uploader": "rathwell",
+   "descUrl": "https://heraldicon.org/charges/wPMmiv/1",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nature": "derivative",
+   "sourceName": "Compass rose en 08p.svg",
+   "sourceLink": "https://commons.wikimedia.org/wiki/File:Compass_rose_en_08p.svg",
+   "sourceCreator": "ElfQrin",
+   "sourceCreatorLink": "https://commons.wikimedia.org/wiki/User_talk:ElfQrin",
+   "sourceLicense": "CC BY-SA 3.0"
+  }
+ },
+ {
+  "id": "hd-badger-head",
+  "name": "Badger's head",
+  "blazon": "badger's head",
+  "plural": "badgers' heads",
+  "cat": "beast",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main",
+   "second"
+  ],
+  "vb": [
+   400,
+   311.77
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-badger-head.svg",
+   "file": "Badger Head",
+   "author": "dawajh on Heraldicon, after Gunnvôr silfrahárr (\"Heraldic Art\")",
+   "uploader": "dawajh",
+   "descUrl": "https://heraldicon.org/charges/zzxmUv/1",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "nature": "derivative",
+   "sourceName": "Heraldic Art",
+   "sourceLink": "http://heraldicart.org/badger/badgers-head-erased-2-mono.png",
+   "sourceCreator": "Gunnvôr silfrahárr",
+   "sourceCreatorLink": "http://heraldicart.org/gunnvor-silfraharr/",
+   "sourceLicense": "CC BY-SA 3.0"
+  }
+ },
+ {
+  "id": "hd-astrolabe",
+  "name": "Astrolabe",
+  "blazon": "astrolabe",
+  "plural": "astrolabes",
+  "cat": "object",
+  "modes": [
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main",
+   "second"
+  ],
+  "vb": [
+   297,
+   297
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-astrolabe.svg",
+   "file": "Astrolabe",
+   "author": "vlk2020 on Heraldicon, after https://heraldicart.org/astrolabe/#astrolabe-2 (\"https://heraldicart.org/astrolabe/#astrolabe-2\")",
+   "uploader": "vlk2020",
+   "descUrl": "https://heraldicon.org/charges/8xfpr1/1",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nature": "derivative",
+   "sourceName": "https://heraldicart.org/astrolabe/#astrolabe-2",
+   "sourceLink": "https://heraldicart.org/astrolabe/#astrolabe-2",
+   "sourceCreator": "https://heraldicart.org/astrolabe/#astrolabe-2",
+   "sourceCreatorLink": "https://heraldicart.org/astrolabe/#astrolabe-2",
+   "sourceLicense": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "hd-hop",
+  "name": "Hop vine",
+  "blazon": "hop bine",
+  "plural": "hop bines",
+  "cat": "plant",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   500,
+   605.9
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-hop.svg",
+   "file": "Hop",
+   "author": "collegeoflegs on Heraldicon, after Manfred Sturzenbecher (\"Wappen Gammelin\")",
+   "uploader": "collegeoflegs",
+   "descUrl": "https://heraldicon.org/charges/CPSyKi/1",
+   "license": "Public domain",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "nature": "derivative",
+   "sourceName": "Wappen Gammelin",
+   "sourceLink": "https://commons.wikimedia.org/wiki/File:Wappen_Gammelin.svg",
+   "sourceCreator": "Manfred Sturzenbecher",
+   "sourceCreatorLink": "https://commons.wikimedia.org/wiki/Category:Coats_of_arms_by_Manfred_Sturzenbecher",
+   "sourceLicense": "Public domain"
+  }
+ },
+ {
+  "id": "hd-hydra-serpent",
+  "name": "Many-headed serpent",
+  "blazon": "serpent with many heads",
+  "plural": "serpents with many heads",
+  "cat": "monster",
+  "modes": [
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main",
+   "second"
+  ],
+  "vb": [
+   600,
+   660
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-hydra-serpent.svg",
+   "file": "multi headed snake",
+   "author": "vlk2020 on Heraldicon, after https://awoiaf.westeros.org/index.php/File:House_Saltcliffe.svg (\"https://awoiaf.westeros.org/index.php/File:House_Saltcliffe.svg\")",
+   "uploader": "vlk2020",
+   "descUrl": "https://heraldicon.org/charges/Cvas8F/1",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "nature": "derivative",
+   "sourceName": "https://awoiaf.westeros.org/index.php/File:House_Saltcliffe.svg",
+   "sourceLink": "https://awoiaf.westeros.org/index.php/File:House_Saltcliffe.svg",
+   "sourceCreator": "https://awoiaf.westeros.org/index.php/File:House_Saltcliffe.svg",
+   "sourceCreatorLink": "https://awoiaf.westeros.org/index.php/File:House_Saltcliffe.svg",
+   "sourceLicense": "CC BY-SA 3.0"
+  }
+ },
+ {
+  "id": "hd-grapes",
+  "name": "Grapes",
+  "blazon": "bunch of grapes",
+  "plural": "bunches of grapes",
+  "cat": "plant",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   500,
+   600
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-grapes.svg",
+   "file": "Grapes",
+   "author": "ashoppio on Heraldicon, after Macondo (\"Grapes.svg\")",
+   "uploader": "ashoppio",
+   "descUrl": "https://heraldicon.org/charges/Xlr4AT/1",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nature": "derivative",
+   "sourceName": "Grapes.svg",
+   "sourceLink": "https://commons.wikimedia.org/wiki/File:Grape.svg",
+   "sourceCreator": "Macondo",
+   "sourceCreatorLink": "https://commons.wikimedia.org/wiki/User:Macondo",
+   "sourceLicense": "CC BY-SA 3.0"
+  }
+ },
+ {
+  "id": "hd-demi-sun",
+  "name": "Demi-sun",
+  "blazon": "demi-sun",
+  "plural": "demi-suns",
+  "cat": "celestial",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   310.5,
+   166.5
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-demi-sun.svg",
+   "file": "Demi-Sun",
+   "author": "vlk2020 on Heraldicon, after https://heraldicart.org/sun/#demi-sun (\"https://heraldicart.org/sun/#demi-sun\")",
+   "uploader": "vlk2020",
+   "descUrl": "https://heraldicon.org/charges/jtpsBC/1",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nature": "derivative",
+   "sourceName": "https://heraldicart.org/sun/#demi-sun",
+   "sourceLink": "https://heraldicart.org/sun/#demi-sun",
+   "sourceCreator": "https://heraldicart.org/sun/#demi-sun",
+   "sourceCreatorLink": "https://heraldicart.org/sun/#demi-sun",
+   "sourceLicense": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "hd-gauntlet-clenched",
+  "name": "Clenched gauntlet",
+  "blazon": "gauntlet clenched",
+  "plural": "gauntlets clenched",
+  "cat": "weapon",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   166.5,
+   328.5
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-gauntlet-clenched.svg",
+   "file": "Clenched Gauntlet",
+   "author": "korfi2go on Heraldicon, after Torric inn Björn (\"Clenched Gauntlet\")",
+   "uploader": "korfi2go",
+   "descUrl": "https://heraldicon.org/charges/lqvQk8/12",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nature": "derivative",
+   "sourceName": "Clenched Gauntlet",
+   "sourceLink": "http://heraldicart.org/gauntlet/#clenched-gauntlet",
+   "sourceCreator": "Torric inn Björn",
+   "sourceCreatorLink": "http://heraldicart.org/torric-inn-bjorn/",
+   "sourceLicense": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "hd-lindworm",
+  "name": "Lindworm rampant",
+  "blazon": "lindworm rampant",
+  "plural": "lindworms rampant",
+  "cat": "monster",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main",
+   "second"
+  ],
+  "vb": [
+   1000,
+   1597
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-lindworm.svg",
+   "file": "Lindorm rampant",
+   "author": "threecrownsor on Heraldicon",
+   "uploader": "threecrownsor",
+   "descUrl": "https://heraldicon.org/charges/meBVbr/1",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "nature": "own work"
+  }
+ },
+ {
+  "id": "hd-apple-tree",
+  "name": "Apple tree",
+  "blazon": "apple tree fructed",
+  "plural": "apple trees fructed",
+  "cat": "plant",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main",
+   "second"
+  ],
+  "vb": [
+   600,
+   660
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-apple-tree.svg",
+   "file": "Appleton Apple Tree",
+   "author": "vlk2020 on Heraldicon, after https://awoiaf.westeros.org/index.php/File:House_Appleton.svg (\"https://awoiaf.westeros.org/index.php/File:House_Appleton.svg\")",
+   "uploader": "vlk2020",
+   "descUrl": "https://heraldicon.org/charges/1DbJzS/1",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "nature": "derivative",
+   "sourceName": "https://awoiaf.westeros.org/index.php/File:House_Appleton.svg",
+   "sourceLink": "https://awoiaf.westeros.org/index.php/File:House_Appleton.svg",
+   "sourceCreator": "https://awoiaf.westeros.org/index.php/File:House_Appleton.svg",
+   "sourceCreatorLink": "https://awoiaf.westeros.org/index.php/File:House_Appleton.svg",
+   "sourceLicense": "CC BY-SA 3.0"
+  }
+ },
+ {
+  "id": "hd-sword-scales",
+  "name": "Sword and scales",
+  "blazon": "sword and scales",
+  "plural": "swords and scales",
+  "cat": "object",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main",
+   "second"
+  ],
+  "vb": [
+   180,
+   250
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-sword-scales.svg",
+   "file": "Sword with scales",
+   "author": "korfi2go on Heraldicon",
+   "uploader": "korfi2go",
+   "descUrl": "https://heraldicon.org/charges/1xaGtK/1",
+   "license": "Public domain",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "nature": "own work"
+  }
+ },
+ {
+  "id": "hd-tower-rock",
+  "name": "Tower on a rock",
+  "blazon": "tower issuant from a rock",
+  "plural": "towers issuant from rocks",
+  "cat": "building",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main",
+   "second"
+  ],
+  "vb": [
+   238.5,
+   265.5
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-tower-rock.svg",
+   "file": "Tower Issuant from a Rock",
+   "author": "vlk2020 on Heraldicon, after https://heraldicart.org/tower/ (\"https://heraldicart.org/tower/\")",
+   "uploader": "vlk2020",
+   "descUrl": "https://heraldicon.org/charges/ANxqu0/1",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nature": "derivative",
+   "sourceName": "https://heraldicart.org/tower/",
+   "sourceLink": "https://heraldicart.org/tower/",
+   "sourceCreator": "https://heraldicart.org/tower/",
+   "sourceCreatorLink": "https://heraldicart.org/tower/",
+   "sourceLicense": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "hd-monstrance",
+  "name": "Monstrance",
+  "blazon": "monstrance",
+  "plural": "monstrances",
+  "cat": "object",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   80,
+   195
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-monstrance.svg",
+   "file": "Monstrance",
+   "author": "thatoneherald on Heraldicon",
+   "uploader": "thatoneherald",
+   "descUrl": "https://heraldicon.org/charges/B5j3SN/3",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "nature": "own work"
+  }
+ },
+ {
+  "id": "hd-hand-benediction",
+  "name": "Hand of benediction",
+  "blazon": "hand in benediction",
+  "plural": "hands in benediction",
+  "cat": "object",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   169.14,
+   353.25
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-hand-benediction.svg",
+   "file": "Hand-of-benediction",
+   "author": "vlk2020 on Heraldicon, after https://heraldicart.org/hand/ (\"https://heraldicart.org/hand/\")",
+   "uploader": "vlk2020",
+   "descUrl": "https://heraldicon.org/charges/BTBPZw/1",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nature": "derivative",
+   "sourceName": "https://heraldicart.org/hand/",
+   "sourceLink": "https://heraldicart.org/hand/",
+   "sourceCreator": "https://heraldicart.org/hand/",
+   "sourceCreatorLink": "https://heraldicart.org/hand/",
+   "sourceLicense": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "hd-portcullis",
+  "name": "Portcullis",
+  "blazon": "portcullis",
+  "plural": "portcullises",
+  "cat": "building",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   250,
+   260
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-portcullis.svg",
+   "file": "portcullis-sodacan",
+   "author": "pseudomonas on Heraldicon, after Sodacan (\"Beaufort Portcullis Badge\")",
+   "uploader": "pseudomonas",
+   "descUrl": "https://heraldicon.org/charges/Co2cwI/2",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nature": "derivative",
+   "sourceName": "Beaufort Portcullis Badge",
+   "sourceLink": "https://commons.wikimedia.org/wiki/File:Beaufort_Portcullis_Badge_of_the_Tudors.svg",
+   "sourceCreator": "Sodacan",
+   "sourceCreatorLink": "https://commons.wikimedia.org/wiki/User:Sodacan",
+   "sourceLicense": "CC BY-SA 3.0"
+  }
+ },
+ {
+  "id": "hd-candle",
+  "name": "Candle enflamed",
+  "blazon": "candle enflamed",
+  "plural": "candles enflamed",
+  "cat": "object",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main",
+   "second"
+  ],
+  "vb": [
+   89.19,
+   352.66
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-candle.svg",
+   "file": "Candle Enflamed",
+   "author": "vlk2020 on Heraldicon, after https://heraldicart.org/candle/ (\"https://heraldicart.org/candle/\")",
+   "uploader": "vlk2020",
+   "descUrl": "https://heraldicon.org/charges/D5M7Y0/2",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nature": "derivative",
+   "sourceName": "https://heraldicart.org/candle/",
+   "sourceLink": "https://heraldicart.org/candle/",
+   "sourceCreator": "https://heraldicart.org/candle/",
+   "sourceCreatorLink": "https://heraldicart.org/candle/",
+   "sourceLicense": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "hd-phoenix",
+  "name": "Phoenix",
+  "blazon": "phoenix",
+  "plural": "phoenixes",
+  "cat": "monster",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main",
+   "second"
+  ],
+  "vb": [
+   450.11,
+   469.62
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-phoenix.svg",
+   "file": "Phoenix",
+   "author": "korfi2go on Heraldicon, after Gazilion (\"Heraldic charge Phoenix\")",
+   "uploader": "korfi2go",
+   "descUrl": "https://heraldicon.org/charges/F8JAnR/3",
+   "license": "Public domain",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "nature": "derivative",
+   "sourceName": "Heraldic charge Phoenix",
+   "sourceLink": "https://commons.wikimedia.org/wiki/File:Heraldic_charge_Phoenix.svg",
+   "sourceCreator": "Gazilion",
+   "sourceCreatorLink": "https://commons.wikimedia.org/wiki/User:Gazilion",
+   "sourceLicense": "Public domain"
+  }
+ },
+ {
+  "id": "hd-cat-passant",
+  "name": "Cat passant",
+  "blazon": "cat passant",
+  "plural": "cats passant",
+  "cat": "beast",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   319.5,
+   189
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-cat-passant.svg",
+   "file": "Domestic Cat",
+   "author": "twelvesilverpennies on Heraldicon, after Vémundr Syvursson (\"Domestic Cat Passant (4)\")",
+   "uploader": "twelvesilverpennies",
+   "descUrl": "https://heraldicon.org/charges/I2Ujpp/1",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nature": "derivative",
+   "sourceName": "Domestic Cat Passant (4)",
+   "sourceLink": "http://heraldicart.org/domestic-cat/cat-domestic-passant-4.svg",
+   "sourceCreator": "Vémundr Syvursson",
+   "sourceCreatorLink": "http://heraldicart.org/vemundr-syvursson/",
+   "sourceLicense": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "hd-rowan",
+  "name": "Rowan sprig",
+  "blazon": "sprig of rowan",
+  "plural": "sprigs of rowan",
+  "cat": "plant",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main",
+   "second"
+  ],
+  "vb": [
+   201.2,
+   126.7
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-rowan.svg",
+   "file": "Rowan bunch slipped and leaved",
+   "author": "collegeoflegs on Heraldicon, after Lokal_Profil (\"Heraldic_Sorbus_aucuparia.svg\")",
+   "uploader": "collegeoflegs",
+   "descUrl": "https://heraldicon.org/charges/Mr6jbV/6",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nature": "derivative",
+   "sourceName": "Heraldic_Sorbus_aucuparia.svg",
+   "sourceLink": "https://commons.wikimedia.org/wiki/File:Heraldic_Sorbus_aucuparia.svg",
+   "sourceCreator": "Lokal_Profil",
+   "sourceCreatorLink": "https://commons.wikimedia.org/wiki/User:Lokal_Profil",
+   "sourceLicense": "CC BY-SA 2.5"
+  }
+ },
+ {
+  "id": "hd-fleur-de-lis",
+  "name": "Fleur-de-lis",
+  "blazon": "fleur-de-lis",
+  "plural": "fleurs-de-lis",
+  "cat": "plant",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   265.5,
+   351
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-fleur-de-lis.svg",
+   "file": "Fleur de Lys 6",
+   "author": "vlk2020 on Heraldicon, after https://heraldicart.org/plants/ (\"https://heraldicart.org/plants/\")",
+   "uploader": "vlk2020",
+   "descUrl": "https://heraldicon.org/charges/QnkALj/4",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nature": "derivative",
+   "sourceName": "https://heraldicart.org/plants/",
+   "sourceLink": "https://heraldicart.org/plants/",
+   "sourceCreator": "https://heraldicart.org/plants/",
+   "sourceCreatorLink": "https://heraldicart.org/plants/",
+   "sourceLicense": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "hd-fox-head",
+  "name": "Fox's head erased",
+  "blazon": "fox's head erased",
+  "plural": "foxes' heads erased",
+  "cat": "beast",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main",
+   "second"
+  ],
+  "vb": [
+   210,
+   297
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-fox-head.svg",
+   "file": "Fox head erased",
+   "author": "dixfna on Heraldicon",
+   "uploader": "dixfna",
+   "descUrl": "https://heraldicon.org/charges/QrL74l/2",
+   "license": "Public domain",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "nature": "own work"
+  }
+ },
+ {
+  "id": "hd-mountain",
+  "name": "Mountain",
+  "blazon": "mountain",
+  "plural": "mountains",
+  "cat": "geometric",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   400,
+   159.55
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-mountain.svg",
+   "file": "mountain",
+   "author": "0px0p on Heraldicon",
+   "uploader": "0px0p",
+   "descUrl": "https://heraldicon.org/charges/W6AWHA/2",
+   "license": "Public domain",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "nature": "own work"
+  }
+ },
+ {
+  "id": "hd-catfish-crowned",
+  "name": "Catfish crowned",
+  "blazon": "catfish crowned",
+  "plural": "catfish crowned",
+  "cat": "fish",
+  "modes": [
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main",
+   "second"
+  ],
+  "vb": [
+   600,
+   660
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-catfish-crowned.svg",
+   "file": "Fisher Crowned Catfish",
+   "author": "vlk2020 on Heraldicon, after https://awoiaf.westeros.org/index.php/File:House_Fisher.svg (\"https://awoiaf.westeros.org/index.php/File:House_Fisher.svg\")",
+   "uploader": "vlk2020",
+   "descUrl": "https://heraldicon.org/charges/ZFbtcW/1",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "nature": "derivative",
+   "sourceName": "https://awoiaf.westeros.org/index.php/File:House_Fisher.svg",
+   "sourceLink": "https://awoiaf.westeros.org/index.php/File:House_Fisher.svg",
+   "sourceCreator": "https://awoiaf.westeros.org/index.php/File:House_Fisher.svg",
+   "sourceCreatorLink": "https://awoiaf.westeros.org/index.php/File:House_Fisher.svg",
+   "sourceLicense": "CC BY-SA 3.0"
+  }
+ },
+ {
+  "id": "hd-boar-rampant",
+  "name": "Boar rampant",
+  "blazon": "boar rampant",
+  "plural": "boars rampant",
+  "cat": "beast",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main",
+   "second"
+  ],
+  "vb": [
+   229.5,
+   350.94
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-boar-rampant.svg",
+   "file": "Boar Rampant",
+   "author": "vlk2020 on Heraldicon, after https://heraldicart.org/boar/ (\"https://heraldicart.org/boar/\")",
+   "uploader": "vlk2020",
+   "descUrl": "https://heraldicon.org/charges/afVESC/1",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nature": "derivative",
+   "sourceName": "https://heraldicart.org/boar/",
+   "sourceLink": "https://heraldicart.org/boar/",
+   "sourceCreator": "https://heraldicart.org/boar/",
+   "sourceCreatorLink": "https://heraldicart.org/boar/",
+   "sourceLicense": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "hd-ship",
+  "name": "Ship",
+  "blazon": "ship",
+  "plural": "ships",
+  "cat": "object",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main",
+   "second"
+  ],
+  "vb": [
+   210,
+   297
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-ship.svg",
+   "file": "Ship",
+   "author": "hesiburg1516 on Heraldicon",
+   "uploader": "hesiburg1516",
+   "descUrl": "https://heraldicon.org/charges/iwGIbZ/1",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "nature": "own work"
+  }
+ },
+ {
+  "id": "hd-birch-leaf",
+  "name": "Birch leaf",
+  "blazon": "birch leaf",
+  "plural": "birch leaves",
+  "cat": "plant",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   292.5,
+   297
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-birch-leaf.svg",
+   "file": "Birch Leaf",
+   "author": "vlk2020 on Heraldicon, after https://heraldicart.org/plants/ (\"https://heraldicart.org/plants/\")",
+   "uploader": "vlk2020",
+   "descUrl": "https://heraldicon.org/charges/sLhIfH/1",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nature": "derivative",
+   "sourceName": "https://heraldicart.org/plants/",
+   "sourceLink": "https://heraldicart.org/plants/",
+   "sourceCreator": "https://heraldicart.org/plants/",
+   "sourceCreatorLink": "https://heraldicart.org/plants/",
+   "sourceLicense": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "hd-gauntlet",
+  "name": "Gauntlet",
+  "blazon": "gauntlet",
+  "plural": "gauntlets",
+  "cat": "weapon",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   210,
+   297
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-gauntlet.svg",
+   "file": "Gauntlet-clenched",
+   "author": "vlk2020 on Heraldicon, after https://heraldicart.org/gauntlet/ (\"https://heraldicart.org/gauntlet/\")",
+   "uploader": "vlk2020",
+   "descUrl": "https://heraldicon.org/charges/uXvaVl/1",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nature": "derivative",
+   "sourceName": "https://heraldicart.org/gauntlet/",
+   "sourceLink": "https://heraldicart.org/gauntlet/",
+   "sourceCreator": "https://heraldicart.org/gauntlet/",
+   "sourceCreatorLink": "https://heraldicart.org/gauntlet/",
+   "sourceLicense": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "hd-compass-rose",
+  "name": "Compass rose",
+  "blazon": "compass rose",
+  "plural": "compass roses",
+  "cat": "object",
+  "modes": [
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main",
+   "second"
+  ],
+  "vb": [
+   265.5,
+   317.25
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-compass-rose.svg",
+   "file": "Compass Rose",
+   "author": "silverfang2157 on Heraldicon, after Heraldic Art (\"Compass Rose (3)\")",
+   "uploader": "silverfang2157",
+   "descUrl": "https://heraldicon.org/charges/zKWxNQ/3",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nature": "derivative",
+   "sourceName": "Compass Rose (3)",
+   "sourceLink": "https://heraldicart.org/compass-rose/#compass-rose-3",
+   "sourceCreator": "Heraldic Art",
+   "sourceCreatorLink": "https://heraldicart.org/",
+   "sourceLicense": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "hd-lilac",
+  "name": "Lilac sprig",
+  "blazon": "sprig of lilac",
+  "plural": "sprigs of lilac",
+  "cat": "plant",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main",
+   "second"
+  ],
+  "vb": [
+   446.71,
+   627.17
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-lilac.svg",
+   "file": "Lilac Sprig",
+   "author": "matdse on Heraldicon, after Christie L. Ward (\"Wikimedia\")",
+   "uploader": "matdse",
+   "descUrl": "https://heraldicon.org/charges/1pbhzM/1",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nature": "derivative",
+   "sourceName": "Wikimedia",
+   "sourceLink": "https://commons.wikimedia.org/wiki/File:Lilac_sprig.svg",
+   "sourceCreator": "Christie L. Ward",
+   "sourceCreatorLink": "http://www.vikinganswerlady.com/Stars/Heraldry_SVG_Images/Plants.htm",
+   "sourceLicense": "CC BY-SA 3.0"
+  }
+ },
+ {
+  "id": "hd-boar-courant",
+  "name": "Boar courant",
+  "blazon": "boar courant",
+  "plural": "boars courant",
+  "cat": "beast",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main",
+   "second"
+  ],
+  "vb": [
+   297.32,
+   203.71
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-boar-courant.svg",
+   "file": "Boar Courant",
+   "author": "vlk2020 on Heraldicon, after https://heraldicart.org/boar/ (\"https://heraldicart.org/boar/\")",
+   "uploader": "vlk2020",
+   "descUrl": "https://heraldicon.org/charges/8hNzLD/1",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nature": "derivative",
+   "sourceName": "https://heraldicart.org/boar/",
+   "sourceLink": "https://heraldicart.org/boar/",
+   "sourceCreator": "https://heraldicart.org/boar/",
+   "sourceCreatorLink": "https://heraldicart.org/boar/",
+   "sourceLicense": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "hd-cat-salient",
+  "name": "Cat salient",
+  "blazon": "cat salient",
+  "plural": "cats salient",
+  "cat": "beast",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main",
+   "second"
+  ],
+  "vb": [
+   256.5,
+   297
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-cat-salient.svg",
+   "file": "Domestic Cat Salient",
+   "author": "twelvesilverpennies on Heraldicon, after Saewynn aet Cnolle (\"Domestic Cat Rampant (5)\")",
+   "uploader": "twelvesilverpennies",
+   "descUrl": "https://heraldicon.org/charges/ApAI9c/3",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nature": "derivative",
+   "sourceName": "Domestic Cat Rampant (5)",
+   "sourceLink": "http://heraldicart.org/domestic-cat/cat-domestic-rampant-5-mono.svg",
+   "sourceCreator": "Saewynn aet Cnolle",
+   "sourceCreatorLink": "http://heraldicart.org/saewynn-aet-cnolle/",
+   "sourceLicense": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "hd-book-open-2",
+  "name": "Open book (plain)",
+  "blazon": "book open",
+  "plural": "books open",
+  "cat": "object",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   100,
+   100
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-book-open-2.svg",
+   "file": "Open Book",
+   "author": "korfi2go on Heraldicon, after Eugenio Hansen, OFS (\"SVG coat of arms elements - books 00\")",
+   "uploader": "korfi2go",
+   "descUrl": "https://heraldicon.org/charges/Bw7gKj/3",
+   "license": "Public domain",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "nature": "derivative",
+   "sourceName": "SVG coat of arms elements - books 00",
+   "sourceLink": "https://commons.wikimedia.org/wiki/File:SVG_coat_of_arms_elements_-_books_00.svg",
+   "sourceCreator": "Eugenio Hansen, OFS",
+   "sourceCreatorLink": "https://commons.wikimedia.org/wiki/User:Eugenio_Hansen,_OFS",
+   "sourceLicense": "Public domain"
+  }
+ },
+ {
+  "id": "hd-hawthorn",
+  "name": "Hawthorn sprig",
+  "blazon": "sprig of hawthorn",
+  "plural": "sprigs of hawthorn",
+  "cat": "plant",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   210,
+   297
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-hawthorn.svg",
+   "file": "Hawthorne Thorns",
+   "author": "vlk2020 on Heraldicon, after https://awoiaf.westeros.org/index.php/File:House_Hawthorne.svg (\"https://awoiaf.westeros.org/index.php/File:House_Hawthorne.svg\")",
+   "uploader": "vlk2020",
+   "descUrl": "https://heraldicon.org/charges/EZYdK4/2",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "nature": "derivative",
+   "sourceName": "https://awoiaf.westeros.org/index.php/File:House_Hawthorne.svg",
+   "sourceLink": "https://awoiaf.westeros.org/index.php/File:House_Hawthorne.svg",
+   "sourceCreator": "https://awoiaf.westeros.org/index.php/File:House_Hawthorne.svg",
+   "sourceCreatorLink": "https://awoiaf.westeros.org/index.php/File:House_Hawthorne.svg",
+   "sourceLicense": "CC BY-SA 3.0"
+  }
+ },
+ {
+  "id": "hd-tiger-rampant",
+  "name": "Tiger rampant",
+  "blazon": "tiger rampant",
+  "plural": "tigers rampant",
+  "cat": "beast",
+  "modes": [
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main",
+   "second"
+  ],
+  "vb": [
+   274.5,
+   333
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-tiger-rampant.svg",
+   "file": "Natural Tiger Rampant",
+   "author": "vlk2020 on Heraldicon, after https://heraldicart.org/tiger/ (\"https://heraldicart.org/tiger/\")",
+   "uploader": "vlk2020",
+   "descUrl": "https://heraldicon.org/charges/KH6xI2/2",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nature": "derivative",
+   "sourceName": "https://heraldicart.org/tiger/",
+   "sourceLink": "https://heraldicart.org/tiger/",
+   "sourceCreator": "https://heraldicart.org/tiger/",
+   "sourceCreatorLink": "https://heraldicart.org/tiger/",
+   "sourceLicense": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "hd-mace",
+  "name": "Flanged mace",
+  "blazon": "mace",
+  "plural": "maces",
+  "cat": "weapon",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main",
+   "second"
+  ],
+  "vb": [
+   86.5,
+   488.1
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-mace.svg",
+   "file": "Flanged Mace",
+   "author": "cobbit on Heraldicon, after Christie L. Ward (\"SVG Images for Heralds\")",
+   "uploader": "cobbit",
+   "descUrl": "https://heraldicon.org/charges/PT8Sbb/2",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nature": "derivative",
+   "sourceName": "SVG Images for Heralds",
+   "sourceLink": "http://www.vikinganswerlady.com/Stars/Heraldry_SVG_Images/Wargear.htm",
+   "sourceCreator": "Christie L. Ward",
+   "sourceCreatorLink": "http://www.vikinganswerlady.com/Stars/Heraldry_SVG_Images/Wargear.htm",
+   "sourceLicense": "CC BY-SA 3.0"
+  }
+ },
+ {
+  "id": "hd-cinquefoil-pierced",
+  "name": "Cinquefoil pierced",
+  "blazon": "cinquefoil pierced",
+  "plural": "cinquefoils pierced",
+  "cat": "plant",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   398.29,
+   380.55
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-cinquefoil-pierced.svg",
+   "file": "Cinquefoil ermine pierced",
+   "author": "silverfang2157 on Heraldicon, after Kaliforniyka (\"File:Cinquefoil ermine pierced 2.svg\")",
+   "uploader": "silverfang2157",
+   "descUrl": "https://heraldicon.org/charges/SNC5zn/7",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nature": "derivative",
+   "sourceName": "File:Cinquefoil ermine pierced 2.svg",
+   "sourceLink": "https://commons.wikimedia.org/wiki/File:Cinquefoil_ermine_pierced_2.svg",
+   "sourceCreator": "Kaliforniyka",
+   "sourceCreatorLink": "https://commons.wikimedia.org/wiki/User:Kaliforniyka",
+   "sourceLicense": "CC BY-SA 3.0"
+  }
+ },
+ {
+  "id": "hd-griffin-couchant",
+  "name": "Griffin couchant with an orb",
+  "blazon": "griffin couchant holding an orb",
+  "plural": "griffins couchant",
+  "cat": "monster",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main",
+   "second"
+  ],
+  "vb": [
+   450,
+   380
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-griffin-couchant.svg",
+   "file": "Griffin Couchant With Orb",
+   "author": "karanda on Heraldicon, after Jean-Paul GIBERT (\"Meuble héraldique griffon couché tenant une boule de la dextre\")",
+   "uploader": "karanda",
+   "descUrl": "https://heraldicon.org/charges/TKSTUP/2",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nature": "derivative",
+   "sourceName": "Meuble héraldique griffon couché tenant une boule de la dextre",
+   "sourceLink": "https://commons.wikimedia.org/wiki/File:Meuble_h%C3%A9raldique_griffon_couch%C3%A9_tenant_une_boule_de_la_dextre.svg",
+   "sourceCreator": "Jean-Paul GIBERT",
+   "sourceCreatorLink": "https://commons.wikimedia.org/wiki/User:Jpgibert",
+   "sourceLicense": "CC BY-SA 3.0"
+  }
+ },
+ {
+  "id": "hd-owl-displayed",
+  "name": "Owl displayed",
+  "blazon": "owl displayed",
+  "plural": "owls displayed",
+  "cat": "bird",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main",
+   "second"
+  ],
+  "vb": [
+   697,
+   706
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-owl-displayed.svg",
+   "file": "Owl Displayed",
+   "author": "theothermeisnthere on Heraldicon",
+   "uploader": "theothermeisnthere",
+   "descUrl": "https://heraldicon.org/charges/ThcGpV/2",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nature": "own work"
+  }
+ },
+ {
+  "id": "hd-stag-winged",
+  "name": "Stag segreant winged",
+  "blazon": "stag segreant winged",
+  "plural": "stags segreant winged",
+  "cat": "monster",
+  "modes": [
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main",
+   "second"
+  ],
+  "vb": [
+   1181,
+   1453
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-stag-winged.svg",
+   "file": "Stag Segreant Winged",
+   "author": "theothermeisnthere on Heraldicon, after Tristran Deans (\"Winged Stag Segreant\")",
+   "uploader": "theothermeisnthere",
+   "descUrl": "https://heraldicon.org/charges/UQX0i3/2",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nature": "derivative",
+   "sourceName": "Winged Stag Segreant",
+   "sourceLink": "https://heraldicart.org/stag/#winged-stag-segreant",
+   "sourceCreator": "Tristran Deans",
+   "sourceCreatorLink": "https://heraldicart.org/tristran-deans/",
+   "sourceLicense": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "hd-attires-annulo",
+  "name": "Stag's attires in annulo",
+  "blazon": "stag's attire in annulo",
+  "plural": "stag's attires in annulo",
+  "cat": "beast",
+  "modes": [
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   297,
+   297
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-attires-annulo.svg",
+   "file": "Stag's Attire in Annulo and Conjoined to Itself 8",
+   "author": "vlk2020 on Heraldicon, after https://heraldicart.org/stag/ (\"https://heraldicart.org/stag/\")",
+   "uploader": "vlk2020",
+   "descUrl": "https://heraldicon.org/charges/Xxnt7b/1",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nature": "derivative",
+   "sourceName": "https://heraldicart.org/stag/",
+   "sourceLink": "https://heraldicart.org/stag/",
+   "sourceCreator": "https://heraldicart.org/stag/",
+   "sourceCreatorLink": "https://heraldicart.org/stag/",
+   "sourceLicense": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "hd-torch",
+  "name": "Torch",
+  "blazon": "torch enflamed",
+  "plural": "torches enflamed",
+  "cat": "object",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   63.23,
+   258.03
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-torch.svg",
+   "file": "Torch",
+   "author": "victoremn on Heraldicon, after Heralder (\"Coat of Arms of the Spanish Army Logistic Brigade\")",
+   "uploader": "victoremn",
+   "descUrl": "https://heraldicon.org/charges/YKZQUk/3",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nature": "derivative",
+   "sourceName": "Coat of Arms of the Spanish Army Logistic Brigade",
+   "sourceLink": "https://commons.wikimedia.org/wiki/File:Coat_of_Arms_of_the_Spanish_Army_Logistic_Brigade.svg",
+   "sourceCreator": "Heralder",
+   "sourceCreatorLink": "https://commons.wikimedia.org/wiki/User:Heralder",
+   "sourceLicense": "CC BY-SA 3.0"
+  }
+ },
+ {
+  "id": "hd-triskelion-thorny",
+  "name": "Thorny triskelion",
+  "blazon": "triskelion",
+  "plural": "triskelions",
+  "cat": "symbol",
+  "modes": [
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   512,
+   512
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-triskelion-thorny.svg",
+   "file": "light-thorny-triskelion",
+   "author": "vlk2020 on Heraldicon, after https://www.svgrepo.com/svg/321058/light-thorny-triskelion (\"https://www.svgrepo.com/svg/321058/light-thorny-triskelion\")",
+   "uploader": "vlk2020",
+   "descUrl": "https://heraldicon.org/charges/ZDqvDJ/1",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "nature": "derivative",
+   "sourceName": "https://www.svgrepo.com/svg/321058/light-thorny-triskelion",
+   "sourceLink": "https://www.svgrepo.com/svg/321058/light-thorny-triskelion",
+   "sourceCreator": "https://www.svgrepo.com/svg/321058/light-thorny-triskelion",
+   "sourceCreatorLink": "https://www.svgrepo.com/svg/321058/light-thorny-triskelion",
+   "sourceLicense": "CC BY-SA 3.0"
+  }
+ },
+ {
+  "id": "hd-key",
+  "name": "Key",
+  "blazon": "key",
+  "plural": "keys",
+  "cat": "object",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main",
+   "second"
+  ],
+  "vb": [
+   90,
+   200
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-key.svg",
+   "file": "Key",
+   "author": "korfi2go on Heraldicon",
+   "uploader": "korfi2go",
+   "descUrl": "https://heraldicon.org/charges/cwR1nb/2",
+   "license": "Public domain",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "nature": "own work"
+  }
+ },
+ {
+  "id": "hd-ouroboros",
+  "name": "Ouroboros",
+  "blazon": "ouroboros",
+  "plural": "ouroboroi",
+  "cat": "monster",
+  "modes": [
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main",
+   "second"
+  ],
+  "vb": [
+   600,
+   600
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-ouroboros.svg",
+   "file": "Ouroboros",
+   "author": "vlk2020 on Heraldicon, after https://commons.wikimedia.org/wiki/File:Ouroboros.svg (\"https://commons.wikimedia.org/wiki/File:Ouroboros.svg\")",
+   "uploader": "vlk2020",
+   "descUrl": "https://heraldicon.org/charges/imQg38/2",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nature": "derivative",
+   "sourceName": "https://commons.wikimedia.org/wiki/File:Ouroboros.svg",
+   "sourceLink": "https://commons.wikimedia.org/wiki/File:Ouroboros.svg",
+   "sourceCreator": "https://commons.wikimedia.org/wiki/File:Ouroboros.svg",
+   "sourceCreatorLink": "https://commons.wikimedia.org/wiki/File:Ouroboros.svg",
+   "sourceLicense": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "hd-fish",
+  "name": "Fish naiant",
+  "blazon": "fish naiant",
+  "plural": "fish naiant",
+  "cat": "fish",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   350,
+   520
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-fish.svg",
+   "file": "Fish",
+   "author": "askilaskin on Heraldicon, after Mrmw (\"Heraldry Fish 158\")",
+   "uploader": "askilaskin",
+   "descUrl": "https://heraldicon.org/charges/nYzANL/1",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nature": "derivative",
+   "sourceName": "Heraldry Fish 158",
+   "sourceLink": "https://commons.wikimedia.org/wiki/File:Heraldry_Fish_158.svg",
+   "sourceCreator": "Mrmw",
+   "sourceCreatorLink": "https://commons.wikimedia.org/wiki/User:Mrmw",
+   "sourceLicense": "CC BY-SA 3.0"
+  }
+ },
+ {
+  "id": "hd-biscione",
+  "name": "Biscione",
+  "blazon": "biscione",
+  "plural": "bisciones",
+  "cat": "monster",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main",
+   "second"
+  ],
+  "vb": [
+   121.58,
+   174.84
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-biscione.svg",
+   "file": "Biscione (Sodacan)",
+   "author": "123batato on Heraldicon",
+   "uploader": "123batato",
+   "descUrl": "https://heraldicon.org/charges/oeZrVP/1",
+   "license": "Public domain",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "nature": "own work"
+  }
+ },
+ {
+  "id": "hd-unicorn-head",
+  "name": "Unicorn's head",
+  "blazon": "unicorn's head",
+  "plural": "unicorns' heads",
+  "cat": "monster",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   323.28,
+   438.48
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-unicorn-head.svg",
+   "file": "Unicorn head",
+   "author": "quivirus on Heraldicon, after Poznaniak (\"File:POL powiat działdowski COA.svg\")",
+   "uploader": "quivirus",
+   "descUrl": "https://heraldicon.org/charges/sPydNG/1",
+   "license": "CC BY-SA 2.5",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/",
+   "nature": "derivative",
+   "sourceName": "File:POL powiat działdowski COA.svg",
+   "sourceLink": "https://commons.m.wikimedia.org/wiki/File:POL_powiat_dzia%C5%82dowski_COA.svg",
+   "sourceCreator": "Poznaniak",
+   "sourceCreatorLink": "https://commons.m.wikimedia.org/wiki/User:Poznaniak",
+   "sourceLicense": "CC BY-SA 2.5"
+  }
+ },
+ {
+  "id": "hd-triskelion-dragon",
+  "name": "Dragon triskelion",
+  "blazon": "triskelion of dragons' heads",
+  "plural": "triskelions of dragons' heads",
+  "cat": "monster",
+  "modes": [
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main",
+   "second"
+  ],
+  "vb": [
+   295.67,
+   275.03
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-triskelion-dragon.svg",
+   "file": "Triskelion-Dragon",
+   "author": "vlk2020 on Heraldicon, after https://commons.wikimedia.org/wiki/File:Coa_Illustration_Triskelion_Pommee.svg (\"https://commons.wikimedia.org/wiki/File:Coa_Illustration_Triskelion_Pommee.svg\")",
+   "uploader": "vlk2020",
+   "descUrl": "https://heraldicon.org/charges/u8mLpZ/1",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nature": "derivative",
+   "sourceName": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Triskelion_Pommee.svg",
+   "sourceLink": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Triskelion_Pommee.svg",
+   "sourceCreator": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Triskelion_Pommee.svg",
+   "sourceCreatorLink": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Triskelion_Pommee.svg",
+   "sourceLicense": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "hd-bear-dragon",
+  "name": "Bear-dragon rampant",
+  "blazon": "bear-dragon rampant",
+  "plural": "bear-dragons rampant",
+  "cat": "monster",
+  "modes": [
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main",
+   "second"
+  ],
+  "vb": [
+   603.34,
+   393.34
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-bear-dragon.svg",
+   "file": "Bear Dragon Rampant",
+   "author": "vlk2020 on Heraldicon, after https://heraldicart.org/bear/ (\"https://heraldicart.org/bear/\")",
+   "uploader": "vlk2020",
+   "descUrl": "https://heraldicon.org/charges/1UCmF7/2",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nature": "derivative",
+   "sourceName": "https://heraldicart.org/bear/",
+   "sourceLink": "https://heraldicart.org/bear/",
+   "sourceCreator": "https://heraldicart.org/bear/",
+   "sourceCreatorLink": "https://heraldicart.org/bear/",
+   "sourceLicense": "CC BY-SA 3.0"
+  }
+ },
+ {
+  "id": "hd-arch-gateway",
+  "name": "Gateway with open doors",
+  "blazon": "gateway, the doors open",
+  "plural": "gateways",
+  "cat": "building",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main",
+   "second"
+  ],
+  "vb": [
+   220.5,
+   279
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-arch-gateway.svg",
+   "file": "Arch Stooped with Open Doors",
+   "author": "vlk2020 on Heraldicon, after https://heraldicart.org/arch/ (\"https://heraldicart.org/arch/\")",
+   "uploader": "vlk2020",
+   "descUrl": "https://heraldicon.org/charges/2lcsTz/1",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nature": "derivative",
+   "sourceName": "https://heraldicart.org/arch/",
+   "sourceLink": "https://heraldicart.org/arch/",
+   "sourceCreator": "https://heraldicart.org/arch/",
+   "sourceCreatorLink": "https://heraldicart.org/arch/",
+   "sourceLicense": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "hd-mastiff",
+  "name": "Mastiff statant",
+  "blazon": "mastiff statant",
+  "plural": "mastiffs statant",
+  "cat": "beast",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main",
+   "second"
+  ],
+  "vb": [
+   820,
+   952
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-mastiff.svg",
+   "file": "Hound Mastiff statant",
+   "author": "vlk2020 on Heraldicon, after https://wappenwiki.org/index.php?title=File:Toggenburger.svg (\"https://wappenwiki.org/index.php?title=File:Toggenburger.svg\")",
+   "uploader": "vlk2020",
+   "descUrl": "https://heraldicon.org/charges/34CHYn/1",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nature": "derivative",
+   "sourceName": "https://wappenwiki.org/index.php?title=File:Toggenburger.svg",
+   "sourceLink": "https://wappenwiki.org/index.php?title=File:Toggenburger.svg",
+   "sourceCreator": "https://wappenwiki.org/index.php?title=File:Toggenburger.svg",
+   "sourceCreatorLink": "https://wappenwiki.org/index.php?title=File:Toggenburger.svg",
+   "sourceLicense": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "hd-battle-axe-double",
+  "name": "Double battle-axe",
+  "blazon": "double-bladed battle-axe",
+  "plural": "double-bladed battle-axes",
+  "cat": "weapon",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main",
+   "second"
+  ],
+  "vb": [
+   731,
+   1462
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-battle-axe-double.svg",
+   "file": "Double-Sided Battle Axe",
+   "author": "theothermeisnthere on Heraldicon, after Gunnvôr silfrahárr (\"Double-Sided Battle-Axe (4)\")",
+   "uploader": "theothermeisnthere",
+   "descUrl": "https://heraldicon.org/charges/3STtlH/2",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nature": "derivative",
+   "sourceName": "Double-Sided Battle-Axe (4)",
+   "sourceLink": "https://heraldicart.org/axe/#double-sided-battle-axe-4",
+   "sourceCreator": "Gunnvôr silfrahárr",
+   "sourceCreatorLink": "https://heraldicart.org/gunnvor-silfraharr/",
+   "sourceLicense": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "hd-sheaf-arrows",
+  "name": "Sheaf of arrows",
+  "blazon": "sheaf of arrows",
+  "plural": "sheaves of arrows",
+  "cat": "weapon",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main",
+   "second"
+  ],
+  "vb": [
+   754,
+   1504
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-sheaf-arrows.svg",
+   "file": "Sheaf of Arrows",
+   "author": "theothermeisnthere on Heraldicon, after Mathghamhain Ua Ruadháin (\"Sheaf of Arrows\")",
+   "uploader": "theothermeisnthere",
+   "descUrl": "https://heraldicon.org/charges/3obDMG/2",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nature": "derivative",
+   "sourceName": "Sheaf of Arrows",
+   "sourceLink": "https://heraldicart.org/arrow/#sheaf-of-arrows",
+   "sourceCreator": "Mathghamhain Ua Ruadháin",
+   "sourceCreatorLink": "https://heraldicart.org/mathghamhain-ua-ruadhain/",
+   "sourceLicense": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "hd-arm-sword",
+  "name": "Arm embowed holding a sword",
+  "blazon": "arm embowed holding a sword",
+  "plural": "arms embowed holding swords",
+  "cat": "weapon",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   2820,
+   2720
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-arm-sword.svg",
+   "file": "arm embowed maintaining a sword",
+   "author": "ckherald on Heraldicon, after RootOfAllLight (\"WikimediaCommons\")",
+   "uploader": "ckherald",
+   "descUrl": "https://heraldicon.org/charges/4nuLVy/1",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nature": "derivative",
+   "sourceName": "WikimediaCommons",
+   "sourceLink": "https://commons.wikimedia.org/wiki/File:Arm_Holding_Sword.svg",
+   "sourceCreator": "RootOfAllLight",
+   "sourceCreatorLink": "https://commons.wikimedia.org/wiki/User:RootOfAllLight",
+   "sourceLicense": "CC BY-SA 3.0"
+  }
+ },
+ {
+  "id": "hd-bow-drawn",
+  "name": "Bow drawn",
+  "blazon": "bow drawn with an arrow",
+  "plural": "bows drawn",
+  "cat": "weapon",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main",
+   "second"
+  ],
+  "vb": [
+   1000,
+   1597
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-bow-drawn.svg",
+   "file": "Bow drawn",
+   "author": "threecrownsor on Heraldicon",
+   "uploader": "threecrownsor",
+   "descUrl": "https://heraldicon.org/charges/5KiwmH/2",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "nature": "own work"
+  }
+ },
+ {
+  "id": "hd-griffin-lance",
+  "name": "Griffin passant with a lance",
+  "blazon": "griffin passant holding a lance",
+  "plural": "griffins passant",
+  "cat": "monster",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main",
+   "second"
+  ],
+  "vb": [
+   960,
+   600
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-griffin-lance.svg",
+   "file": "Griffin passant gripping lance",
+   "author": "threecrownsor on Heraldicon",
+   "uploader": "threecrownsor",
+   "descUrl": "https://heraldicon.org/charges/68ZcXx/2",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "nature": "own work"
+  }
+ },
+ {
+  "id": "hd-squid-heraldicon",
+  "name": "Calamari",
+  "blazon": "calamary",
+  "plural": "calamaries",
+  "cat": "fish",
+  "modes": [
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   469.78,
+   483.95
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-squid-heraldicon.svg",
+   "file": "Calamari",
+   "author": "vlk2020 on Heraldicon, after Christie L. Ward (\"vikinganswerlady\")",
+   "uploader": "vlk2020",
+   "descUrl": "https://heraldicon.org/charges/7FMZmj/1",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "nature": "derivative",
+   "sourceName": "vikinganswerlady",
+   "sourceLink": "http://www.vikinganswerlady.com/Stars/Heraldry_SVG_Images/Fish.htm",
+   "sourceCreator": "Christie L. Ward",
+   "sourceCreatorLink": "http://www.vikinganswerlady.com/Stars/Heraldry_SVG_Images/Fish.htm",
+   "sourceLicense": "CC BY-SA 3.0"
+  }
+ },
+ {
+  "id": "hd-sea-dog",
+  "name": "Sea-dog",
+  "blazon": "sea-dog",
+  "plural": "sea-dogs",
+  "cat": "monster",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main",
+   "second"
+  ],
+  "vb": [
+   229.5,
+   351
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-sea-dog.svg",
+   "file": "Sea-Dog",
+   "author": "vlk2020 on Heraldicon, after https://heraldicart.org/fishes/ (\"https://heraldicart.org/fishes/\")",
+   "uploader": "vlk2020",
+   "descUrl": "https://heraldicon.org/charges/7S69nB/2",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nature": "derivative",
+   "sourceName": "https://heraldicart.org/fishes/",
+   "sourceLink": "https://heraldicart.org/fishes/",
+   "sourceCreator": "https://heraldicart.org/fishes/",
+   "sourceCreatorLink": "https://heraldicart.org/fishes/",
+   "sourceLicense": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "hd-willow",
+  "name": "Willow tree",
+  "blazon": "willow tree",
+  "plural": "willow trees",
+  "cat": "plant",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main",
+   "second"
+  ],
+  "vb": [
+   246.09,
+   253.22
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-willow.svg",
+   "file": "Willow tree",
+   "author": "cobbit on Heraldicon, after Christie L. Ward (\"SVG Images for Heralds\")",
+   "uploader": "cobbit",
+   "descUrl": "https://heraldicon.org/charges/7sEc4P/2",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nature": "derivative",
+   "sourceName": "SVG Images for Heralds",
+   "sourceLink": "http://www.vikinganswerlady.com/Stars/Heraldry_SVG_Images/Plants.htm",
+   "sourceCreator": "Christie L. Ward",
+   "sourceCreatorLink": "http://www.vikinganswerlady.com/Stars/Heraldry_SVG_Images/Plants.htm",
+   "sourceLicense": "CC BY-SA 3.0"
+  }
+ },
+ {
+  "id": "hd-stag-head-winged",
+  "name": "Winged stag's head",
+  "blazon": "stag's head erased affronty winged",
+  "plural": "stags' heads winged",
+  "cat": "monster",
+  "modes": [
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main",
+   "second"
+  ],
+  "vb": [
+   283.5,
+   355.5
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-stag-head-winged.svg",
+   "file": "Winged Stag's Head Erased Affronty",
+   "author": "vlk2020 on Heraldicon, after https://heraldicart.org/beasts/ (\"https://heraldicart.org/beasts/\")",
+   "uploader": "vlk2020",
+   "descUrl": "https://heraldicon.org/charges/9mtL6z/1",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nature": "derivative",
+   "sourceName": "https://heraldicart.org/beasts/",
+   "sourceLink": "https://heraldicart.org/beasts/",
+   "sourceCreator": "https://heraldicart.org/beasts/",
+   "sourceCreatorLink": "https://heraldicart.org/beasts/",
+   "sourceLicense": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "hd-crown-serbian",
+  "name": "Closed crown",
+  "blazon": "closed crown",
+  "plural": "closed crowns",
+  "cat": "object",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main",
+   "second"
+  ],
+  "vb": [
+   390.12,
+   709.12
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-crown-serbian.svg",
+   "file": "Serbian Crown",
+   "author": "natee on Heraldicon",
+   "uploader": "natee",
+   "descUrl": "https://heraldicon.org/charges/Bta5jL/2",
+   "license": "Public domain",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "nature": "own work"
+  }
+ },
+ {
+  "id": "hd-wheat-stalks",
+  "name": "Three ears of wheat",
+  "blazon": "three ears of wheat",
+  "plural": "sets of three ears of wheat",
+  "cat": "plant",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main",
+   "second"
+  ],
+  "vb": [
+   283,
+   283
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-wheat-stalks.svg",
+   "file": "Three Wheat Stalks",
+   "author": "theothermeisnthere on Heraldicon, after User:SpinnerLaserzthe2nd (\"File:CHE Lupfig Flag.svg\")",
+   "uploader": "theothermeisnthere",
+   "descUrl": "https://heraldicon.org/charges/D3IEkX/2",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nature": "derivative",
+   "sourceName": "File:CHE Lupfig Flag.svg",
+   "sourceLink": "https://commons.wikimedia.org/wiki/File:CHE_Lupfig_Flag.svg",
+   "sourceCreator": "User:SpinnerLaserzthe2nd",
+   "sourceCreatorLink": "https://commons.wikimedia.org/wiki/User:SpinnerLaserzthe2nd",
+   "sourceLicense": "CC BY-SA 3.0"
+  }
+ },
+ {
+  "id": "hd-oak-eradicated",
+  "name": "Oak tree eradicated",
+  "blazon": "oak tree eradicated",
+  "plural": "oak trees eradicated",
+  "cat": "plant",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   265.5,
+   351
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-oak-eradicated.svg",
+   "file": "Oak Tree Eradicated",
+   "author": "vlk2020 on Heraldicon, after https://heraldicart.org/plants/ (\"https://heraldicart.org/plants/\")",
+   "uploader": "vlk2020",
+   "descUrl": "https://heraldicon.org/charges/EUYnvk/1",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nature": "derivative",
+   "sourceName": "https://heraldicart.org/plants/",
+   "sourceLink": "https://heraldicart.org/plants/",
+   "sourceCreator": "https://heraldicart.org/plants/",
+   "sourceCreatorLink": "https://heraldicart.org/plants/",
+   "sourceLicense": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "hd-crown-open",
+  "name": "Crown",
+  "blazon": "crown",
+  "plural": "crowns",
+  "cat": "object",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main",
+   "second"
+  ],
+  "vb": [
+   184.9,
+   197.7
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-crown-open.svg",
+   "file": "Crown (No Spots)",
+   "author": "okkolol on Heraldicon, after okkolol (\"Crown\")",
+   "uploader": "okkolol",
+   "descUrl": "https://heraldicon.org/charges/F9B6DP/1",
+   "license": "Public domain",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "nature": "derivative",
+   "sourceName": "Crown",
+   "sourceLink": "https://heraldicon.org/charges/Hl9BsU/1",
+   "sourceCreator": "okkolol",
+   "sourceCreatorLink": "https://heraldicon.org/users/okkolol",
+   "sourceLicense": "Public domain"
+  }
+ },
+ {
+  "id": "hd-falcon-glove",
+  "name": "Falcon on a glove",
+  "blazon": "falcon hooded, belled and jessed, perched on a glove",
+  "plural": "falcons on gloves",
+  "cat": "bird",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main",
+   "second"
+  ],
+  "vb": [
+   220.5,
+   355.5
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-falcon-glove.svg",
+   "file": "Falcon Hooded Belled and Jessed Seated Upon A Glove",
+   "author": "vlk2020 on Heraldicon, after https://heraldicart.org/beasts/ (\"https://heraldicart.org/beasts/\")",
+   "uploader": "vlk2020",
+   "descUrl": "https://heraldicon.org/charges/FLAY4P/1",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nature": "derivative",
+   "sourceName": "https://heraldicart.org/beasts/",
+   "sourceLink": "https://heraldicart.org/beasts/",
+   "sourceCreator": "https://heraldicart.org/beasts/",
+   "sourceCreatorLink": "https://heraldicart.org/beasts/",
+   "sourceLicense": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "hd-ships-wheel",
+  "name": "Ship's wheel",
+  "blazon": "ship's wheel",
+  "plural": "ships' wheels",
+  "cat": "object",
+  "modes": [
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   270,
+   270
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-ships-wheel.svg",
+   "file": "Steering Wheel",
+   "author": "korfi2go on Heraldicon",
+   "uploader": "korfi2go",
+   "descUrl": "https://heraldicon.org/charges/Fa0jEl/1",
+   "license": "Public domain",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "nature": "own work"
+  }
+ },
+ {
+  "id": "hd-bat",
+  "name": "Bat",
+  "blazon": "bat displayed",
+  "plural": "bats displayed",
+  "cat": "beast",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   1718.32,
+   727.85
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-bat.svg",
+   "file": "Bat",
+   "author": "vlk2020 on Heraldicon, after https://github.com/drawshield/Drawshield-Code/blob/stable/svg/charges/bird/bat.svg (\"https://github.com/drawshield/Drawshield-Code/blob/stable/svg/charges/bird/bat.svg\")",
+   "uploader": "vlk2020",
+   "descUrl": "https://heraldicon.org/charges/GMSS79/1",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nature": "derivative",
+   "sourceName": "https://github.com/drawshield/Drawshield-Code/blob/stable/svg/charges/bird/bat.svg",
+   "sourceLink": "https://github.com/drawshield/Drawshield-Code/blob/stable/svg/charges/bird/bat.svg",
+   "sourceCreator": "https://github.com/drawshield/Drawshield-Code/blob/stable/svg/charges/bird/bat.svg",
+   "sourceCreatorLink": "https://github.com/drawshield/Drawshield-Code/blob/stable/svg/charges/bird/bat.svg",
+   "sourceLicense": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "hd-cloud",
+  "name": "Cloud",
+  "blazon": "cloud",
+  "plural": "clouds",
+  "cat": "celestial",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   304.25,
+   99.13
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-cloud.svg",
+   "file": "Cloud",
+   "author": "agromania on Heraldicon, after Gunnvôr silfrahárr (\"VikingAnswerLady SVG images for Heralds\")",
+   "uploader": "agromania",
+   "descUrl": "https://heraldicon.org/charges/GzLg1E/2",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "nature": "derivative",
+   "sourceName": "VikingAnswerLady SVG images for Heralds",
+   "sourceLink": "http://www.vikinganswerlady.com/Stars/Heraldry_SVG_Images/index.htm",
+   "sourceCreator": "Gunnvôr silfrahárr",
+   "sourceCreatorLink": "http://heraldicart.org/gunnvor-silfraharr/",
+   "sourceLicense": "CC BY-SA 3.0"
+  }
+ },
+ {
+  "id": "hd-lavender",
+  "name": "Lavender",
+  "blazon": "sprig of lavender",
+  "plural": "sprigs of lavender",
+  "cat": "plant",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main",
+   "second"
+  ],
+  "vb": [
+   260.73,
+   767.67
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-lavender.svg",
+   "file": "Lavender",
+   "author": "sycration on Heraldicon, after Sycration (\"Stem of lavender simple vector.svg\")",
+   "uploader": "sycration",
+   "descUrl": "https://heraldicon.org/charges/H3M6EB/2",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nature": "derivative",
+   "sourceName": "Stem of lavender simple vector.svg",
+   "sourceLink": "https://commons.wikimedia.org/wiki/File:Stem_of_lavender_simple_vector.svg",
+   "sourceCreator": "Sycration",
+   "sourceCreatorLink": "https://commons.wikimedia.org/wiki/User:Sycration",
+   "sourceLicense": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "hd-sea-horse",
+  "name": "Sea-horse",
+  "blazon": "sea-horse",
+  "plural": "sea-horses",
+  "cat": "monster",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main",
+   "second"
+  ],
+  "vb": [
+   211.5,
+   346.5
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-sea-horse.svg",
+   "file": "Sea-Horse 3",
+   "author": "vlk2020 on Heraldicon, after https://heraldicart.org/fishes/ (\"https://heraldicart.org/fishes/\")",
+   "uploader": "vlk2020",
+   "descUrl": "https://heraldicon.org/charges/HKxHow/1",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nature": "derivative",
+   "sourceName": "https://heraldicart.org/fishes/",
+   "sourceLink": "https://heraldicart.org/fishes/",
+   "sourceCreator": "https://heraldicart.org/fishes/",
+   "sourceCreatorLink": "https://heraldicart.org/fishes/",
+   "sourceLicense": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "hd-lotus",
+  "name": "Lotus flower",
+  "blazon": "lotus flower",
+  "plural": "lotus flowers",
+  "cat": "plant",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   25.21,
+   55.15
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-lotus.svg",
+   "file": "Lotus flower",
+   "author": "joesbhs on Heraldicon, after Sodacan (\"Coat of Arms of Malang (1921 - shield)\")",
+   "uploader": "joesbhs",
+   "descUrl": "https://heraldicon.org/charges/JSd4Nx/1",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nature": "derivative",
+   "sourceName": "Coat of Arms of Malang (1921 - shield)",
+   "sourceLink": "https://commons.wikimedia.org/wiki/File:Coat_of_Arms_of_Malang_(1921_-_shield).svg",
+   "sourceCreator": "Sodacan",
+   "sourceCreatorLink": "https://commons.wikimedia.org/wiki/User:Sodacan",
+   "sourceLicense": "CC BY-SA 3.0"
+  }
+ },
+ {
+  "id": "hd-anvil",
+  "name": "Anvil",
+  "blazon": "anvil",
+  "plural": "anvils",
+  "cat": "object",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   170,
+   85
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-anvil.svg",
+   "file": "Anvil",
+   "author": "korfi2go on Heraldicon",
+   "uploader": "korfi2go",
+   "descUrl": "https://heraldicon.org/charges/KuxlhB/8",
+   "license": "Public domain",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "nature": "own work"
+  }
+ },
+ {
+  "id": "hd-falcon-rising",
+  "name": "Falcon rising",
+  "blazon": "falcon rising",
+  "plural": "falcons rising",
+  "cat": "bird",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main",
+   "second"
+  ],
+  "vb": [
+   519.3,
+   559.84
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-falcon-rising.svg",
+   "file": "Falcon_rising",
+   "author": "vlk2020 on Heraldicon",
+   "uploader": "vlk2020",
+   "descUrl": "https://heraldicon.org/charges/Lni9AM/2",
+   "license": "Public domain",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "nature": "own work"
+  }
+ },
+ {
+  "id": "hd-tit",
+  "name": "Tit",
+  "blazon": "tit",
+  "plural": "tits",
+  "cat": "bird",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   512,
+   512
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-tit.svg",
+   "file": "Tit",
+   "author": "doncarlos on Heraldicon",
+   "uploader": "doncarlos",
+   "descUrl": "https://heraldicon.org/charges/NBOFqv/2",
+   "license": "Public domain",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "nature": "own work"
+  }
+ },
+ {
+  "id": "hd-chain",
+  "name": "Chain",
+  "blazon": "chain",
+  "plural": "chains",
+  "cat": "object",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   210,
+   297
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-chain.svg",
+   "file": "Chain",
+   "author": "thatoneherald on Heraldicon",
+   "uploader": "thatoneherald",
+   "descUrl": "https://heraldicon.org/charges/OOmSnv/4",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "nature": "own work"
+  }
+ },
+ {
+  "id": "hd-dragon-head",
+  "name": "Dragon's head",
+  "blazon": "dragon's head",
+  "plural": "dragons' heads",
+  "cat": "monster",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   297,
+   351
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-dragon-head.svg",
+   "file": "Dragons Face",
+   "author": "korfi2go on Heraldicon, after Roana d’Evreux (\"Dragon's Head Cabossed\")",
+   "uploader": "korfi2go",
+   "descUrl": "https://heraldicon.org/charges/QNg3AS/2",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nature": "derivative",
+   "sourceName": "Dragon's Head Cabossed",
+   "sourceLink": "https://heraldicart.org/dragon/#dragons-head-cabossed",
+   "sourceCreator": "Roana d’Evreux",
+   "sourceCreatorLink": "https://heraldicart.org/roana-devreux/",
+   "sourceLicense": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "hd-lymphad",
+  "name": "Lymphad",
+  "blazon": "lymphad",
+  "plural": "lymphads",
+  "cat": "object",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main",
+   "second"
+  ],
+  "vb": [
+   1143,
+   1462
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-lymphad.svg",
+   "file": "Lymphad",
+   "author": "theothermeisnthere on Heraldicon, after Joakim Spuller (\"Lymphad (2)\")",
+   "uploader": "theothermeisnthere",
+   "descUrl": "https://heraldicon.org/charges/RLZfrb/2",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nature": "derivative",
+   "sourceName": "Lymphad (2)",
+   "sourceLink": "https://heraldicart.org/lymphad/#lymphad-2",
+   "sourceCreator": "Joakim Spuller",
+   "sourceCreatorLink": "https://heraldicart.org/joakim-spuller/",
+   "sourceLicense": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "hd-lion-st-mark",
+  "name": "Lion of Saint Mark",
+  "blazon": "lion of Saint Mark",
+  "plural": "lions of Saint Mark",
+  "cat": "monster",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   550.77,
+   454.85
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-lion-st-mark.svg",
+   "file": "Lion of Saint Mark",
+   "author": "famiranguy on Heraldicon, after Facquis (\"Wikimedia Commons\")",
+   "uploader": "famiranguy",
+   "descUrl": "https://heraldicon.org/charges/TGwxcl/1",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nature": "derivative",
+   "sourceName": "Wikimedia Commons",
+   "sourceLink": "https://es.m.wikipedia.org/wiki/Archivo:Lion_of_Saint_Mark_statant_guardant.svg",
+   "sourceCreator": "Facquis",
+   "sourceCreatorLink": "https://commons.wikimedia.org/wiki/User:Facquis",
+   "sourceLicense": "CC BY-SA 3.0"
+  }
+ },
+ {
+  "id": "hd-rat-rampant",
+  "name": "Rat rampant",
+  "blazon": "rat rampant",
+  "plural": "rats rampant",
+  "cat": "beast",
+  "modes": [
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main",
+   "second"
+  ],
+  "vb": [
+   280,
+   420
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-rat-rampant.svg",
+   "file": "Rat Rampant",
+   "author": "vlk2020 on Heraldicon, after https://commons.wikimedia.org/wiki/File:Meuble_h%C3%A9raldique_rat_rampant.svg (\"https://commons.wikimedia.org/wiki/File:Meuble_h%C3%A9raldique_rat_rampant.svg\")",
+   "uploader": "vlk2020",
+   "descUrl": "https://heraldicon.org/charges/UlRAZF/3",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nature": "derivative",
+   "sourceName": "https://commons.wikimedia.org/wiki/File:Meuble_h%C3%A9raldique_rat_rampant.svg",
+   "sourceLink": "https://commons.wikimedia.org/wiki/File:Meuble_h%C3%A9raldique_rat_rampant.svg",
+   "sourceCreator": "https://commons.wikimedia.org/wiki/File:Meuble_h%C3%A9raldique_rat_rampant.svg",
+   "sourceCreatorLink": "https://commons.wikimedia.org/wiki/File:Meuble_h%C3%A9raldique_rat_rampant.svg",
+   "sourceLicense": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "hd-lion-winged",
+  "name": "Winged lion",
+  "blazon": "lion winged",
+  "plural": "lions winged",
+  "cat": "monster",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main",
+   "second"
+  ],
+  "vb": [
+   145.44,
+   94.32
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-lion-winged.svg",
+   "file": "Winged Lion",
+   "author": "quivirus on Heraldicon, after Heralder (\"File:Coat of Arms of San Martín de la Vega.svg\")",
+   "uploader": "quivirus",
+   "descUrl": "https://heraldicon.org/charges/WJGKKC/1",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nature": "derivative",
+   "sourceName": "File:Coat of Arms of San Martín de la Vega.svg",
+   "sourceLink": "https://commons.wikimedia.org/wiki/File:Coat_of_Arms_of_San_Mart%C3%ADn_de_la_Vega.svg",
+   "sourceCreator": "Heralder",
+   "sourceCreatorLink": "https://commons.wikimedia.org/wiki/User:Heralder",
+   "sourceLicense": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "hd-estoile",
+  "name": "Estoile",
+  "blazon": "estoile",
+  "plural": "estoiles",
+  "cat": "celestial",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   259,
+   298
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-estoile.svg",
+   "file": "Estoile",
+   "author": "vlk2020 on Heraldicon, after https://heraldicart.org/estoile/ (\"https://heraldicart.org/estoile/\")",
+   "uploader": "vlk2020",
+   "descUrl": "https://heraldicon.org/charges/Z8svs1/1",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nature": "derivative",
+   "sourceName": "https://heraldicart.org/estoile/",
+   "sourceLink": "https://heraldicart.org/estoile/",
+   "sourceCreator": "https://heraldicart.org/estoile/",
+   "sourceCreatorLink": "https://heraldicart.org/estoile/",
+   "sourceLicense": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "hd-wyvern-displayed",
+  "name": "Wyvern displayed",
+  "blazon": "wyvern displayed",
+  "plural": "wyverns displayed",
+  "cat": "monster",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main",
+   "second"
+  ],
+  "vb": [
+   1597,
+   1000
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-wyvern-displayed.svg",
+   "file": "Wyvern displayed",
+   "author": "threecrownsor on Heraldicon",
+   "uploader": "threecrownsor",
+   "descUrl": "https://heraldicon.org/charges/ZLt8Pm/1",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "nature": "own work"
+  }
+ },
+ {
+  "id": "hd-butterfly",
+  "name": "Butterfly",
+  "blazon": "butterfly",
+  "plural": "butterflies",
+  "cat": "beast",
+  "modes": [
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   354.79,
+   227.37
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-butterfly.svg",
+   "file": "Butterfy",
+   "author": "dzvf on Heraldicon, after Christie L. Ward (\"Butterfly Tergiant\")",
+   "uploader": "dzvf",
+   "descUrl": "https://heraldicon.org/charges/aK3F2i/2",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "nature": "derivative",
+   "sourceName": "Butterfly Tergiant",
+   "sourceLink": "https://commons.wikimedia.org/wiki/File:Butterfly_Tergiant.svg",
+   "sourceCreator": "Christie L. Ward",
+   "sourceCreatorLink": "https://commons.wikimedia.org/wiki/User:Ilzolende",
+   "sourceLicense": "CC BY-SA 3.0"
+  }
+ },
+ {
+  "id": "hd-beacon",
+  "name": "Beacon",
+  "blazon": "beacon",
+  "plural": "beacons",
+  "cat": "object",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   229.5,
+   351
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-beacon.svg",
+   "file": "Brazier",
+   "author": "vlk2020 on Heraldicon, after https://heraldicart.org/brazier/ (\"https://heraldicart.org/brazier/\")",
+   "uploader": "vlk2020",
+   "descUrl": "https://heraldicon.org/charges/b6fIQg/1",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nature": "derivative",
+   "sourceName": "https://heraldicart.org/brazier/",
+   "sourceLink": "https://heraldicart.org/brazier/",
+   "sourceCreator": "https://heraldicart.org/brazier/",
+   "sourceCreatorLink": "https://heraldicart.org/brazier/",
+   "sourceLicense": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "hd-caduceus",
+  "name": "Caduceus",
+  "blazon": "caduceus",
+  "plural": "caducei",
+  "cat": "symbol",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   228.48,
+   278.62
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-caduceus.svg",
+   "file": "Caduceus2",
+   "author": "benjaminmeyo3 on Heraldicon, after Lokal_Profil (\"Caduceus2.svg\")",
+   "uploader": "benjaminmeyo3",
+   "descUrl": "https://heraldicon.org/charges/blf6n5/2",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nature": "derivative",
+   "sourceName": "Caduceus2.svg",
+   "sourceLink": "https://commons.wikimedia.org/wiki/File:Caduceus2.svg",
+   "sourceCreator": "Lokal_Profil",
+   "sourceCreatorLink": "https://commons.wikimedia.org/wiki/User:Lokal_Profil",
+   "sourceLicense": "CC BY-SA 2.5"
+  }
+ },
+ {
+  "id": "hd-snowflake",
+  "name": "Snowflake",
+  "blazon": "snowflake",
+  "plural": "snowflakes",
+  "cat": "celestial",
+  "modes": [
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   400,
+   400
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-snowflake.svg",
+   "file": "Nordic Snowflake",
+   "author": "vlk2020 on Heraldicon, after https://commons.wikimedia.org/wiki/File:Nordic_Snowflake.svg (\"https://commons.wikimedia.org/wiki/File:Nordic_Snowflake.svg\")",
+   "uploader": "vlk2020",
+   "descUrl": "https://heraldicon.org/charges/eNDYwF/1",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nature": "derivative",
+   "sourceName": "https://commons.wikimedia.org/wiki/File:Nordic_Snowflake.svg",
+   "sourceLink": "https://commons.wikimedia.org/wiki/File:Nordic_Snowflake.svg",
+   "sourceCreator": "https://commons.wikimedia.org/wiki/File:Nordic_Snowflake.svg",
+   "sourceCreatorLink": "https://commons.wikimedia.org/wiki/File:Nordic_Snowflake.svg",
+   "sourceLicense": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "hd-sabre",
+  "name": "Hussar sabre",
+  "blazon": "sabre",
+  "plural": "sabres",
+  "cat": "weapon",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main",
+   "second"
+  ],
+  "vb": [
+   960,
+   600
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-sabre.svg",
+   "file": "Hussar sabre",
+   "author": "threecrownsor on Heraldicon",
+   "uploader": "threecrownsor",
+   "descUrl": "https://heraldicon.org/charges/eXyzDU/2",
+   "license": "Public domain",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "nature": "own work"
+  }
+ },
+ {
+  "id": "hd-cogwheel",
+  "name": "Cogwheel",
+  "blazon": "cogwheel",
+  "plural": "cogwheels",
+  "cat": "object",
+  "modes": [
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   292.5,
+   292.5
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-cogwheel.svg",
+   "file": "Cog-wheel-2",
+   "author": "vlk2020 on Heraldicon, after https://heraldicart.org/cog-wheel/ (\"https://heraldicart.org/cog-wheel/\")",
+   "uploader": "vlk2020",
+   "descUrl": "https://heraldicon.org/charges/h1ihBy/1",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nature": "derivative",
+   "sourceName": "https://heraldicart.org/cog-wheel/",
+   "sourceLink": "https://heraldicart.org/cog-wheel/",
+   "sourceCreator": "https://heraldicart.org/cog-wheel/",
+   "sourceCreatorLink": "https://heraldicart.org/cog-wheel/",
+   "sourceLicense": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "hd-laurel-branch",
+  "name": "Laurel branch",
+  "blazon": "laurel branch",
+  "plural": "laurel branches",
+  "cat": "plant",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main",
+   "second"
+  ],
+  "vb": [
+   877.03,
+   361.01
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-laurel-branch.svg",
+   "file": "Laurel branch",
+   "author": "azurecinquefoil on Heraldicon, after OpenClipart (\"Laurel branch vector image\")",
+   "uploader": "azurecinquefoil",
+   "descUrl": "https://heraldicon.org/charges/k27JGI/1",
+   "license": "Public domain",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "nature": "derivative",
+   "sourceName": "Laurel branch vector image",
+   "sourceLink": "https://freesvg.org/laurel-branch-vector-image",
+   "sourceCreator": "OpenClipart",
+   "sourceCreatorLink": "https://freesvg.org/by/OpenClipart",
+   "sourceLicense": "Public domain"
+  }
+ },
+ {
+  "id": "hd-axe",
+  "name": "Axe",
+  "blazon": "axe",
+  "plural": "axes",
+  "cat": "weapon",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main",
+   "second"
+  ],
+  "vb": [
+   1920,
+   1200
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-axe.svg",
+   "file": "Axe",
+   "author": "threecrownsor on Heraldicon, after HEinz ritt (\"Coat of Arms of Antrifttal\")",
+   "uploader": "threecrownsor",
+   "descUrl": "https://heraldicon.org/charges/luRuag/3",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nature": "derivative",
+   "sourceName": "Coat of Arms of Antrifttal",
+   "sourceLink": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Wappen_Antrifttal.png",
+   "sourceCreator": "HEinz ritt",
+   "sourceCreatorLink": "https://www.wikidata.org/wiki/Q1600820",
+   "sourceLicense": "CC BY-SA 3.0"
+  }
+ },
+ {
+  "id": "hd-lamb-regardant",
+  "name": "Paschal lamb regardant",
+  "blazon": "paschal lamb regardant",
+  "plural": "paschal lambs regardant",
+  "cat": "beast",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main",
+   "second"
+  ],
+  "vb": [
+   274.5,
+   297
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-lamb-regardant.svg",
+   "file": "Paschal Lamb Regardant",
+   "author": "vlk2020 on Heraldicon, after https://heraldicart.org/beasts/ (\"https://heraldicart.org/beasts/\")",
+   "uploader": "vlk2020",
+   "descUrl": "https://heraldicon.org/charges/mYkNXk/1",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nature": "derivative",
+   "sourceName": "https://heraldicart.org/beasts/",
+   "sourceLink": "https://heraldicart.org/beasts/",
+   "sourceCreator": "https://heraldicart.org/beasts/",
+   "sourceCreatorLink": "https://heraldicart.org/beasts/",
+   "sourceLicense": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "hd-greyhound-rampant",
+  "name": "Greyhound rampant",
+  "blazon": "greyhound rampant",
+  "plural": "greyhounds rampant",
+  "cat": "beast",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main",
+   "second"
+  ],
+  "vb": [
+   820,
+   952
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-greyhound-rampant.svg",
+   "file": "Hound Greyhound rampant",
+   "author": "vlk2020 on Heraldicon, after https://wappenwiki.org/index.php?title=File:Murbach_Zurich.svg (\"https://wappenwiki.org/index.php?title=File:Murbach_Zurich.svg\")",
+   "uploader": "vlk2020",
+   "descUrl": "https://heraldicon.org/charges/nouODM/1",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nature": "derivative",
+   "sourceName": "https://wappenwiki.org/index.php?title=File:Murbach_Zurich.svg",
+   "sourceLink": "https://wappenwiki.org/index.php?title=File:Murbach_Zurich.svg",
+   "sourceCreator": "https://wappenwiki.org/index.php?title=File:Murbach_Zurich.svg",
+   "sourceCreatorLink": "https://wappenwiki.org/index.php?title=File:Murbach_Zurich.svg",
+   "sourceLicense": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "hd-ship-prow",
+  "name": "Ship's prow",
+  "blazon": "ship's prow",
+  "plural": "ships' prows",
+  "cat": "object",
+  "modes": [
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   210,
+   297
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-ship-prow.svg",
+   "file": "Ship Front",
+   "author": "thatoneherald on Heraldicon",
+   "uploader": "thatoneherald",
+   "descUrl": "https://heraldicon.org/charges/qaCsyZ/1",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nature": "own work"
+  }
+ },
+ {
+  "id": "hd-catfish",
+  "name": "Catfish",
+  "blazon": "catfish",
+  "plural": "catfish",
+  "cat": "fish",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main",
+   "second"
+  ],
+  "vb": [
+   210,
+   297
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-catfish.svg",
+   "file": "Catfish",
+   "author": "vlk2020 on Heraldicon, after https://awoiaf.westeros.org/index.php/File:House_Fisher.svg (\"https://awoiaf.westeros.org/index.php/File:House_Fisher.svg\")",
+   "uploader": "vlk2020",
+   "descUrl": "https://heraldicon.org/charges/tpN5gC/1",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "nature": "derivative",
+   "sourceName": "https://awoiaf.westeros.org/index.php/File:House_Fisher.svg",
+   "sourceLink": "https://awoiaf.westeros.org/index.php/File:House_Fisher.svg",
+   "sourceCreator": "https://awoiaf.westeros.org/index.php/File:House_Fisher.svg",
+   "sourceCreatorLink": "https://awoiaf.westeros.org/index.php/File:House_Fisher.svg",
+   "sourceLicense": "CC BY-SA 3.0"
+  }
+ },
+ {
+  "id": "hd-harp",
+  "name": "Harp",
+  "blazon": "harp",
+  "plural": "harps",
+  "cat": "object",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   600,
+   660
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-harp.svg",
+   "file": "Orme Harp",
+   "author": "vlk2020 on Heraldicon, after https://awoiaf.westeros.org/index.php/File:House_Orme.svg (\"https://awoiaf.westeros.org/index.php/File:House_Orme.svg\")",
+   "uploader": "vlk2020",
+   "descUrl": "https://heraldicon.org/charges/uPRibJ/1",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "nature": "derivative",
+   "sourceName": "https://awoiaf.westeros.org/index.php/File:House_Orme.svg",
+   "sourceLink": "https://awoiaf.westeros.org/index.php/File:House_Orme.svg",
+   "sourceCreator": "https://awoiaf.westeros.org/index.php/File:House_Orme.svg",
+   "sourceCreatorLink": "https://awoiaf.westeros.org/index.php/File:House_Orme.svg",
+   "sourceLicense": "CC BY-SA 3.0"
+  }
+ },
+ {
+  "id": "hd-basilisk",
+  "name": "Basilisk sejant",
+  "blazon": "basilisk sejant",
+  "plural": "basilisks sejant",
+  "cat": "monster",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main",
+   "second"
+  ],
+  "vb": [
+   283.5,
+   293.87
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-basilisk.svg",
+   "file": "Basilisk Sejant",
+   "author": "vlk2020 on Heraldicon, after https://heraldicart.org/basilisk/#basilisk-sejant-dexter-forepaw-raised (\"https://heraldicart.org/basilisk/#basilisk-sejant-dexter-forepaw-raised\")",
+   "uploader": "vlk2020",
+   "descUrl": "https://heraldicon.org/charges/vl566y/1",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nature": "derivative",
+   "sourceName": "https://heraldicart.org/basilisk/#basilisk-sejant-dexter-forepaw-raised",
+   "sourceLink": "https://heraldicart.org/basilisk/#basilisk-sejant-dexter-forepaw-raised",
+   "sourceCreator": "https://heraldicart.org/basilisk/#basilisk-sejant-dexter-forepaw-raised",
+   "sourceCreatorLink": "https://heraldicart.org/basilisk/#basilisk-sejant-dexter-forepaw-raised",
+   "sourceLicense": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "hd-bec-de-corbin",
+  "name": "Bec de corbin",
+  "blazon": "bec de corbin",
+  "plural": "becs de corbin",
+  "cat": "weapon",
+  "modes": [
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   400,
+   1278
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-bec-de-corbin.svg",
+   "file": "Bec De Corbin",
+   "author": "vlk2020 on Heraldicon, after https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Arms_Bec_De_Corbin.svg (\"https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Arms_Bec_De_Corbin.svg\")",
+   "uploader": "vlk2020",
+   "descUrl": "https://heraldicon.org/charges/3oRjIk/1",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nature": "derivative",
+   "sourceName": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Arms_Bec_De_Corbin.svg",
+   "sourceLink": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Arms_Bec_De_Corbin.svg",
+   "sourceCreator": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Arms_Bec_De_Corbin.svg",
+   "sourceCreatorLink": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Arms_Bec_De_Corbin.svg",
+   "sourceLicense": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "hd-carnation",
+  "name": "Carnation",
+  "blazon": "carnation",
+  "plural": "carnations",
+  "cat": "plant",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main",
+   "second"
+  ],
+  "vb": [
+   116.25,
+   323.47
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-carnation.svg",
+   "file": "Carnation",
+   "author": "silverfang2157 on Heraldicon, after Henrysalome (\"File:Héraldique meuble Œillet.svg\")",
+   "uploader": "silverfang2157",
+   "descUrl": "https://heraldicon.org/charges/4HHfQN/4",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nature": "derivative",
+   "sourceName": "File:Héraldique meuble Œillet.svg",
+   "sourceLink": "https://commons.wikimedia.org/wiki/File:H%C3%A9raldique_meuble_%C5%92illet.svg",
+   "sourceCreator": "Henrysalome",
+   "sourceCreatorLink": "https://commons.wikimedia.org/wiki/User:Henrysalome",
+   "sourceLicense": "CC BY-SA 3.0"
+  }
+ },
+ {
+  "id": "hd-maple-leaf",
+  "name": "Maple leaf",
+  "blazon": "maple leaf",
+  "plural": "maple leaves",
+  "cat": "plant",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   297,
+   322.22
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-maple-leaf.svg",
+   "file": "Maple Leaf",
+   "author": "vlk2020 on Heraldicon, after https://heraldicart.org/plants/ (\"https://heraldicart.org/plants/\")",
+   "uploader": "vlk2020",
+   "descUrl": "https://heraldicon.org/charges/4TiupL/1",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nature": "derivative",
+   "sourceName": "https://heraldicart.org/plants/",
+   "sourceLink": "https://heraldicart.org/plants/",
+   "sourceCreator": "https://heraldicart.org/plants/",
+   "sourceCreatorLink": "https://heraldicart.org/plants/",
+   "sourceLicense": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "hd-cornucopia",
+  "name": "Cornucopia",
+  "blazon": "cornucopia",
+  "plural": "cornucopias",
+  "cat": "object",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main",
+   "second"
+  ],
+  "vb": [
+   211.5,
+   343.07
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-cornucopia.svg",
+   "file": "Cornucopia",
+   "author": "korfi2go on Heraldicon, after RootOfAllLight (\"Coa Illustration Elements Cornucopia.svg\")",
+   "uploader": "korfi2go",
+   "descUrl": "https://heraldicon.org/charges/4TyVaA/2",
+   "license": "Public domain",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "nature": "derivative",
+   "sourceName": "Coa Illustration Elements Cornucopia.svg",
+   "sourceLink": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Cornucopia.svg",
+   "sourceCreator": "RootOfAllLight",
+   "sourceCreatorLink": "https://commons.wikimedia.org/w/index.php?title=User:RootOfAllLight",
+   "sourceLicense": "Public domain"
+  }
+ },
+ {
+  "id": "hd-barbel",
+  "name": "Barbel embowed",
+  "blazon": "barbel embowed",
+  "plural": "barbels embowed",
+  "cat": "fish",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main",
+   "second"
+  ],
+  "vb": [
+   306,
+   229.5
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-barbel.svg",
+   "file": "Barbel Embowed",
+   "author": "vlk2020 on Heraldicon, after https://heraldicart.org/fishes/ (\"https://heraldicart.org/fishes/\")",
+   "uploader": "vlk2020",
+   "descUrl": "https://heraldicon.org/charges/6BhxEr/1",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nature": "derivative",
+   "sourceName": "https://heraldicart.org/fishes/",
+   "sourceLink": "https://heraldicart.org/fishes/",
+   "sourceCreator": "https://heraldicart.org/fishes/",
+   "sourceCreatorLink": "https://heraldicart.org/fishes/",
+   "sourceLicense": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "hd-eagle-prussian",
+  "name": "Eagle crowned",
+  "blazon": "eagle displayed crowned",
+  "plural": "eagles displayed crowned",
+  "cat": "bird",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main",
+   "second"
+  ],
+  "vb": [
+   1907.73,
+   1905.19
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-eagle-prussian.svg",
+   "file": "Prussian Eagle 2",
+   "author": "nathanielthelood on Heraldicon",
+   "uploader": "nathanielthelood",
+   "descUrl": "https://heraldicon.org/charges/6cdRp6/1",
+   "license": "Public domain",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "nature": "own work"
+  }
+ },
+ {
+  "id": "hd-crow-volant",
+  "name": "Crow volant",
+  "blazon": "crow volant",
+  "plural": "crows volant",
+  "cat": "bird",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   640,
+   704
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-crow-volant.svg",
+   "file": "Crow volant Morrigen",
+   "author": "vlk2020 on Heraldicon, after https://awoiaf.westeros.org/index.php/File:House_Morrigen.svg (\"https://awoiaf.westeros.org/index.php/File:House_Morrigen.svg\")",
+   "uploader": "vlk2020",
+   "descUrl": "https://heraldicon.org/charges/7lMp3D/1",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "nature": "derivative",
+   "sourceName": "https://awoiaf.westeros.org/index.php/File:House_Morrigen.svg",
+   "sourceLink": "https://awoiaf.westeros.org/index.php/File:House_Morrigen.svg",
+   "sourceCreator": "https://awoiaf.westeros.org/index.php/File:House_Morrigen.svg",
+   "sourceCreatorLink": "https://awoiaf.westeros.org/index.php/File:House_Morrigen.svg",
+   "sourceLicense": "CC BY-SA 3.0"
+  }
+ },
+ {
+  "id": "hd-triple-spiral",
+  "name": "Triple spiral",
+  "blazon": "triple spiral",
+  "plural": "triple spirals",
+  "cat": "symbol",
+  "modes": [
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   600,
+   660
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-triple-spiral.svg",
+   "file": "Massey Triple-spiral",
+   "author": "vlk2020 on Heraldicon, after https://awoiaf.westeros.org/index.php/File:House_Massey.svg (\"https://awoiaf.westeros.org/index.php/File:House_Massey.svg\")",
+   "uploader": "vlk2020",
+   "descUrl": "https://heraldicon.org/charges/7wZYPu/1",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "nature": "derivative",
+   "sourceName": "https://awoiaf.westeros.org/index.php/File:House_Massey.svg",
+   "sourceLink": "https://awoiaf.westeros.org/index.php/File:House_Massey.svg",
+   "sourceCreator": "https://awoiaf.westeros.org/index.php/File:House_Massey.svg",
+   "sourceCreatorLink": "https://awoiaf.westeros.org/index.php/File:House_Massey.svg",
+   "sourceLicense": "CC BY-SA 3.0"
+  }
+ },
+ {
+  "id": "hd-angel",
+  "name": "Angel",
+  "blazon": "angel",
+  "plural": "angels",
+  "cat": "object",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   56.16,
+   84.96
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-angel.svg",
+   "file": "Angel",
+   "author": "quivirus on Heraldicon, after Heralder (\"File:Coat of Arms of Lugo (2012).svg\")",
+   "uploader": "quivirus",
+   "descUrl": "https://heraldicon.org/charges/9ONXqJ/2",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "nature": "derivative",
+   "sourceName": "File:Coat of Arms of Lugo (2012).svg",
+   "sourceLink": "https://commons.wikimedia.org/wiki/File:Coat_of_Arms_of_Lugo_(2012).svg",
+   "sourceCreator": "Heralder",
+   "sourceCreatorLink": "https://commons.wikimedia.org/wiki/User:Heralder",
+   "sourceLicense": "CC BY-SA 3.0"
+  }
+ },
+ {
+  "id": "hd-salmon",
+  "name": "Salmon",
+  "blazon": "salmon naiant",
+  "plural": "salmon naiant",
+  "cat": "fish",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main",
+   "second"
+  ],
+  "vb": [
+   600,
+   660
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-salmon.svg",
+   "file": "Mooton Salmon",
+   "author": "vlk2020 on Heraldicon, after https://awoiaf.westeros.org/index.php/File:House_Mooton.svg (\"https://awoiaf.westeros.org/index.php/File:House_Mooton.svg\")",
+   "uploader": "vlk2020",
+   "descUrl": "https://heraldicon.org/charges/9nTLQ5/1",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "nature": "derivative",
+   "sourceName": "https://awoiaf.westeros.org/index.php/File:House_Mooton.svg",
+   "sourceLink": "https://awoiaf.westeros.org/index.php/File:House_Mooton.svg",
+   "sourceCreator": "https://awoiaf.westeros.org/index.php/File:House_Mooton.svg",
+   "sourceCreatorLink": "https://awoiaf.westeros.org/index.php/File:House_Mooton.svg",
+   "sourceLicense": "CC BY-SA 3.0"
+  }
+ },
+ {
+  "id": "hd-wyvern-2",
+  "name": "Wyvern sejant",
+  "blazon": "wyvern",
+  "plural": "wyverns",
+  "cat": "monster",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main",
+   "second"
+  ],
+  "vb": [
+   600,
+   660
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-wyvern-2.svg",
+   "file": "Vyrwel Wyvern",
+   "author": "vlk2020 on Heraldicon, after https://awoiaf.westeros.org/index.php/File:House_Vyrwel_2.svg (\"https://awoiaf.westeros.org/index.php/File:House_Vyrwel_2.svg\")",
+   "uploader": "vlk2020",
+   "descUrl": "https://heraldicon.org/charges/AmLYNg/2",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "nature": "derivative",
+   "sourceName": "https://awoiaf.westeros.org/index.php/File:House_Vyrwel_2.svg",
+   "sourceLink": "https://awoiaf.westeros.org/index.php/File:House_Vyrwel_2.svg",
+   "sourceCreator": "https://awoiaf.westeros.org/index.php/File:House_Vyrwel_2.svg",
+   "sourceCreatorLink": "https://awoiaf.westeros.org/index.php/File:House_Vyrwel_2.svg",
+   "sourceLicense": "CC BY-SA 3.0"
+  }
+ },
+ {
+  "id": "hd-skull",
+  "name": "Skull",
+  "blazon": "skull",
+  "plural": "skulls",
+  "cat": "object",
+  "modes": [
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   210,
+   297
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-skull.svg",
+   "file": "Skull Side",
+   "author": "vlk2020 on Heraldicon",
+   "uploader": "vlk2020",
+   "descUrl": "https://heraldicon.org/charges/BWxFiw/1",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nature": "own work"
+  }
+ },
+ {
+  "id": "hd-belladonna",
+  "name": "Belladonna sprig",
+  "blazon": "sprig of belladonna",
+  "plural": "sprigs of belladonna",
+  "cat": "plant",
+  "modes": [
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main",
+   "second"
+  ],
+  "vb": [
+   136.24,
+   342
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-belladonna.svg",
+   "file": "Belladona Flower Slipped and Leaved",
+   "author": "vlk2020 on Heraldicon, after https://heraldicart.org/plants/ (\"https://heraldicart.org/plants/\")",
+   "uploader": "vlk2020",
+   "descUrl": "https://heraldicon.org/charges/DogWB0/1",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nature": "derivative",
+   "sourceName": "https://heraldicart.org/plants/",
+   "sourceLink": "https://heraldicart.org/plants/",
+   "sourceCreator": "https://heraldicart.org/plants/",
+   "sourceCreatorLink": "https://heraldicart.org/plants/",
+   "sourceLicense": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "hd-owl-2",
+  "name": "Owl affronty",
+  "blazon": "owl",
+  "plural": "owls",
+  "cat": "bird",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main",
+   "second"
+  ],
+  "vb": [
+   238.5,
+   297
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-owl-2.svg",
+   "file": "Owl 2",
+   "author": "vlk2020 on Heraldicon, after https://heraldicart.org/beasts/ (\"https://heraldicart.org/beasts/\")",
+   "uploader": "vlk2020",
+   "descUrl": "https://heraldicon.org/charges/Eop4ra/1",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nature": "derivative",
+   "sourceName": "https://heraldicart.org/beasts/",
+   "sourceLink": "https://heraldicart.org/beasts/",
+   "sourceCreator": "https://heraldicart.org/beasts/",
+   "sourceCreatorLink": "https://heraldicart.org/beasts/",
+   "sourceLicense": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "hd-lobster",
+  "name": "Lobster",
+  "blazon": "lobster",
+  "plural": "lobsters",
+  "cat": "fish",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main",
+   "second"
+  ],
+  "vb": [
+   640,
+   704
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-lobster.svg",
+   "file": "Lobster Magnar",
+   "author": "vlk2020 on Heraldicon, after https://awoiaf.westeros.org/index.php/File:House_Magnar.svg (\"https://awoiaf.westeros.org/index.php/File:House_Magnar.svg\")",
+   "uploader": "vlk2020",
+   "descUrl": "https://heraldicon.org/charges/HoIDBI/1",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "nature": "derivative",
+   "sourceName": "https://awoiaf.westeros.org/index.php/File:House_Magnar.svg",
+   "sourceLink": "https://awoiaf.westeros.org/index.php/File:House_Magnar.svg",
+   "sourceCreator": "https://awoiaf.westeros.org/index.php/File:House_Magnar.svg",
+   "sourceCreatorLink": "https://awoiaf.westeros.org/index.php/File:House_Magnar.svg",
+   "sourceLicense": "CC BY-SA 3.0"
+  }
+ },
+ {
+  "id": "hd-siren",
+  "name": "Siren with a mirror",
+  "blazon": "mermaid holding a mirror",
+  "plural": "mermaids holding mirrors",
+  "cat": "monster",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   204.5,
+   289.2
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-siren.svg",
+   "file": "Siren with a mirror",
+   "author": "leonsp on Heraldicon, after Jean-Mahmoud (\"Wikimedia\")",
+   "uploader": "leonsp",
+   "descUrl": "https://heraldicon.org/charges/KAmEwN/3",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nature": "derivative",
+   "sourceName": "Wikimedia",
+   "sourceLink": "https://commons.wikimedia.org/wiki/Category:Mermaid_in_her_vanity_in_heraldry#/media/File:H%C3%A9raldique_meuble_Sir%C3%A8ne_miroir_1.svg",
+   "sourceCreator": "Jean-Mahmoud",
+   "sourceCreatorLink": "https://commons.wikimedia.org/wiki/User:Jean-Mahmoud",
+   "sourceLicense": "CC BY-SA 3.0"
+  }
+ },
+ {
+  "id": "hd-salamander",
+  "name": "Salamander in flames",
+  "blazon": "salamander in flames",
+  "plural": "salamanders in flames",
+  "cat": "monster",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main",
+   "second"
+  ],
+  "vb": [
+   275.33,
+   338.71
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-salamander.svg",
+   "file": "Salamander Tergiant Counter-embowed",
+   "author": "vlk2020 on Heraldicon, after https://heraldicart.org/salamander/#salamander-tergiant-counter-embowed (\"https://heraldicart.org/salamander/#salamander-tergiant-counter-embowed\")",
+   "uploader": "vlk2020",
+   "descUrl": "https://heraldicon.org/charges/MJr73C/1",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nature": "derivative",
+   "sourceName": "https://heraldicart.org/salamander/#salamander-tergiant-counter-embowed",
+   "sourceLink": "https://heraldicart.org/salamander/#salamander-tergiant-counter-embowed",
+   "sourceCreator": "https://heraldicart.org/salamander/#salamander-tergiant-counter-embowed",
+   "sourceCreatorLink": "https://heraldicart.org/salamander/#salamander-tergiant-counter-embowed",
+   "sourceLicense": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "hd-mushroom",
+  "name": "Mushroom",
+  "blazon": "mushroom",
+  "plural": "mushrooms",
+  "cat": "plant",
+  "modes": [
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   292.5,
+   249.44
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-mushroom.svg",
+   "file": "Mushroom 2",
+   "author": "vlk2020 on Heraldicon, after https://heraldicart.org/plants/ (\"https://heraldicart.org/plants/\")",
+   "uploader": "vlk2020",
+   "descUrl": "https://heraldicon.org/charges/MnfKpJ/1",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nature": "derivative",
+   "sourceName": "https://heraldicart.org/plants/",
+   "sourceLink": "https://heraldicart.org/plants/",
+   "sourceCreator": "https://heraldicart.org/plants/",
+   "sourceCreatorLink": "https://heraldicart.org/plants/",
+   "sourceLicense": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "hd-flame",
+  "name": "Flame",
+  "blazon": "flame",
+  "plural": "flames",
+  "cat": "celestial",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   343.98,
+   601.61
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-flame.svg",
+   "file": "Heraldic Flame",
+   "author": "vlk2020 on Heraldicon, after https://commons.wikimedia.org/wiki/File:Heraldic_Flame.svg (\"https://commons.wikimedia.org/wiki/File:Heraldic_Flame.svg\")",
+   "uploader": "vlk2020",
+   "descUrl": "https://heraldicon.org/charges/SMFBiO/1",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nature": "derivative",
+   "sourceName": "https://commons.wikimedia.org/wiki/File:Heraldic_Flame.svg",
+   "sourceLink": "https://commons.wikimedia.org/wiki/File:Heraldic_Flame.svg",
+   "sourceCreator": "https://commons.wikimedia.org/wiki/File:Heraldic_Flame.svg",
+   "sourceCreatorLink": "https://commons.wikimedia.org/wiki/File:Heraldic_Flame.svg",
+   "sourceLicense": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "hd-pheasant",
+  "name": "Pheasant volant",
+  "blazon": "pheasant volant",
+  "plural": "pheasants volant",
+  "cat": "bird",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main",
+   "second"
+  ],
+  "vb": [
+   297,
+   252
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-pheasant.svg",
+   "file": "Pheasant Volant",
+   "author": "vlk2020 on Heraldicon, after https://heraldicart.org/volant/#pheasant-volant (\"https://heraldicart.org/volant/#pheasant-volant\")",
+   "uploader": "vlk2020",
+   "descUrl": "https://heraldicon.org/charges/SockBD/1",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nature": "derivative",
+   "sourceName": "https://heraldicart.org/volant/#pheasant-volant",
+   "sourceLink": "https://heraldicart.org/volant/#pheasant-volant",
+   "sourceCreator": "https://heraldicart.org/volant/#pheasant-volant",
+   "sourceCreatorLink": "https://heraldicart.org/volant/#pheasant-volant",
+   "sourceLicense": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "hd-gorgon-head",
+  "name": "Gorgon's head",
+  "blazon": "Gorgon's head couped",
+  "plural": "Gorgons' heads couped",
+  "cat": "monster",
+  "modes": [
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main",
+   "second"
+  ],
+  "vb": [
+   292.5,
+   333
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-gorgon-head.svg",
+   "file": "Gorgons-head-couped",
+   "author": "vlk2020 on Heraldicon, after https://heraldicart.org/gorgon/ (\"https://heraldicart.org/gorgon/\")",
+   "uploader": "vlk2020",
+   "descUrl": "https://heraldicon.org/charges/T4RNnN/1",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nature": "derivative",
+   "sourceName": "https://heraldicart.org/gorgon/",
+   "sourceLink": "https://heraldicart.org/gorgon/",
+   "sourceCreator": "https://heraldicart.org/gorgon/",
+   "sourceCreatorLink": "https://heraldicart.org/gorgon/",
+   "sourceLicense": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "hd-swordfish",
+  "name": "Swordfish",
+  "blazon": "swordfish",
+  "plural": "swordfish",
+  "cat": "fish",
+  "modes": [
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main",
+   "second"
+  ],
+  "vb": [
+   600,
+   660
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-swordfish.svg",
+   "file": "Bar Emmon Swordfish",
+   "author": "vlk2020 on Heraldicon, after https://awoiaf.westeros.org/index.php/File:House_Bar_Emmon.svg (\"https://awoiaf.westeros.org/index.php/File:House_Bar_Emmon.svg\")",
+   "uploader": "vlk2020",
+   "descUrl": "https://heraldicon.org/charges/T7Wa6M/1",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "nature": "derivative",
+   "sourceName": "https://awoiaf.westeros.org/index.php/File:House_Bar_Emmon.svg",
+   "sourceLink": "https://awoiaf.westeros.org/index.php/File:House_Bar_Emmon.svg",
+   "sourceCreator": "https://awoiaf.westeros.org/index.php/File:House_Bar_Emmon.svg",
+   "sourceCreatorLink": "https://awoiaf.westeros.org/index.php/File:House_Bar_Emmon.svg",
+   "sourceLicense": "CC BY-SA 3.0"
+  }
+ },
+ {
+  "id": "hd-bison",
+  "name": "Bison",
+  "blazon": "bison",
+  "plural": "bison",
+  "cat": "beast",
+  "modes": [
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   106.89,
+   80.84
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-bison.svg",
+   "file": "Bison",
+   "author": "renaville on Heraldicon",
+   "uploader": "renaville",
+   "descUrl": "https://heraldicon.org/charges/VOAz0e/1",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nature": "own work"
+  }
+ },
+ {
+  "id": "hd-fox-passant",
+  "name": "Fox passant",
+  "blazon": "fox passant",
+  "plural": "foxes passant",
+  "cat": "beast",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main",
+   "second"
+  ],
+  "vb": [
+   292.5,
+   220.5
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-fox-passant.svg",
+   "file": "Fox passant",
+   "author": "vlk2020 on Heraldicon, after https://heraldicart.org/fox/ (\"https://heraldicart.org/fox/\")",
+   "uploader": "vlk2020",
+   "descUrl": "https://heraldicon.org/charges/ctLJgV/1",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nature": "derivative",
+   "sourceName": "https://heraldicart.org/fox/",
+   "sourceLink": "https://heraldicart.org/fox/",
+   "sourceCreator": "https://heraldicart.org/fox/",
+   "sourceCreatorLink": "https://heraldicart.org/fox/",
+   "sourceLicense": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "hd-dove",
+  "name": "Dove of the Holy Spirit",
+  "blazon": "dove volant",
+  "plural": "doves volant",
+  "cat": "bird",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main",
+   "second"
+  ],
+  "vb": [
+   1800,
+   1200
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-dove.svg",
+   "file": "Dove of the Holy Spirit",
+   "author": "serindo on Heraldicon, after Facquis (\"Flag of Republic of Venice (1659-1675)\")",
+   "uploader": "serindo",
+   "descUrl": "https://heraldicon.org/charges/dowFtH/1",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "nature": "derivative",
+   "sourceName": "Flag of Republic of Venice (1659-1675)",
+   "sourceLink": "https://commons.wikimedia.org/wiki/File:Flag_of_Republic_of_Venice_(1659-1675).svg",
+   "sourceCreator": "Facquis",
+   "sourceCreatorLink": "https://commons.wikimedia.org/wiki/User:Facquis",
+   "sourceLicense": "CC BY-SA 3.0"
+  }
+ },
+ {
+  "id": "hd-fox-rampant",
+  "name": "Fox rampant",
+  "blazon": "fox rampant",
+  "plural": "foxes rampant",
+  "cat": "beast",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main",
+   "second"
+  ],
+  "vb": [
+   274.5,
+   351
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-fox-rampant.svg",
+   "file": "Fox Rampant",
+   "author": "karanda on Heraldicon, after Roana d’Evreux (\"fox-rampant-1-mono\")",
+   "uploader": "karanda",
+   "descUrl": "https://heraldicon.org/charges/i4DtiT/1",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nature": "derivative",
+   "sourceName": "fox-rampant-1-mono",
+   "sourceLink": "http://heraldicart.org/fox/fox-rampant-1-mono.png",
+   "sourceCreator": "Roana d’Evreux",
+   "sourceCreatorLink": "http://heraldicart.org/roana-devreux/",
+   "sourceLicense": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "hd-bull-rampant",
+  "name": "Bull rampant",
+  "blazon": "bull rampant",
+  "plural": "bulls rampant",
+  "cat": "beast",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main",
+   "second"
+  ],
+  "vb": [
+   1600,
+   2555
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-bull-rampant.svg",
+   "file": "Bull rampant",
+   "author": "threecrownsor on Heraldicon",
+   "uploader": "threecrownsor",
+   "descUrl": "https://heraldicon.org/charges/imgAPC/2",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "nature": "own work"
+  }
+ },
+ {
+  "id": "hd-bear-passant",
+  "name": "Bear passant",
+  "blazon": "bear passant",
+  "plural": "bears passant",
+  "cat": "beast",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main",
+   "second"
+  ],
+  "vb": [
+   820,
+   952
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-bear-passant.svg",
+   "file": "Bear Passant",
+   "author": "vlk2020 on Heraldicon, after https://wappenwiki.org/index.php?title=File:Smolensk_Ancient.svg (\"https://wappenwiki.org/index.php?title=File:Smolensk_Ancient.svg\")",
+   "uploader": "vlk2020",
+   "descUrl": "https://heraldicon.org/charges/mVje69/2",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nature": "derivative",
+   "sourceName": "https://wappenwiki.org/index.php?title=File:Smolensk_Ancient.svg",
+   "sourceLink": "https://wappenwiki.org/index.php?title=File:Smolensk_Ancient.svg",
+   "sourceCreator": "https://wappenwiki.org/index.php?title=File:Smolensk_Ancient.svg",
+   "sourceCreatorLink": "https://wappenwiki.org/index.php?title=File:Smolensk_Ancient.svg",
+   "sourceLicense": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "hd-mouse",
+  "name": "Mouse sejant erect",
+  "blazon": "mouse sejant erect",
+  "plural": "mice sejant erect",
+  "cat": "beast",
+  "modes": [
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main",
+   "second"
+  ],
+  "vb": [
+   220.5,
+   306
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-mouse.svg",
+   "file": "Mouse Sejant Erect",
+   "author": "vlk2020 on Heraldicon, after https://heraldicart.org/mouse/#mouse-sejant-erect-2 (\"https://heraldicart.org/mouse/#mouse-sejant-erect-2\")",
+   "uploader": "vlk2020",
+   "descUrl": "https://heraldicon.org/charges/pLrX6Z/1",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "nature": "derivative",
+   "sourceName": "https://heraldicart.org/mouse/#mouse-sejant-erect-2",
+   "sourceLink": "https://heraldicart.org/mouse/#mouse-sejant-erect-2",
+   "sourceCreator": "https://heraldicart.org/mouse/#mouse-sejant-erect-2",
+   "sourceCreatorLink": "https://heraldicart.org/mouse/#mouse-sejant-erect-2",
+   "sourceLicense": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "id": "hd-church",
+  "name": "Church",
+  "blazon": "church",
+  "plural": "churches",
+  "cat": "building",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main",
+   "second"
+  ],
+  "vb": [
+   240,
+   210
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-church.svg",
+   "file": "Church",
+   "author": "korfi2go on Heraldicon",
+   "uploader": "korfi2go",
+   "descUrl": "https://heraldicon.org/charges/qoXunE/10",
+   "license": "Public domain",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "nature": "own work"
+  }
+ },
+ {
+  "id": "hd-otter-mace",
+  "name": "Otter rampant with a mace",
+  "blazon": "otter rampant holding a mace",
+  "plural": "otters rampant",
+  "cat": "beast",
+  "modes": [
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main",
+   "second"
+  ],
+  "vb": [
+   1000,
+   1597
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-otter-mace.svg",
+   "file": "Otter rampant maintaining a mace",
+   "author": "threecrownsor on Heraldicon",
+   "uploader": "threecrownsor",
+   "descUrl": "https://heraldicon.org/charges/rDTtYb/1",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "nature": "own work"
+  }
+ },
+ {
+  "id": "hd-eagle-swords",
+  "name": "Eagle holding two swords",
+  "blazon": "eagle displayed holding two swords",
+  "plural": "eagles holding swords",
+  "cat": "bird",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main",
+   "second"
+  ],
+  "vb": [
+   1597,
+   1000
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-eagle-swords.svg",
+   "file": "Eagle displayed gripping two swords",
+   "author": "threecrownsor on Heraldicon",
+   "uploader": "threecrownsor",
+   "descUrl": "https://heraldicon.org/charges/uTjsRm/1",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "nature": "own work"
+  }
+ },
+ {
+  "id": "hd-raven-striking",
+  "name": "Raven striking",
+  "blazon": "raven striking",
+  "plural": "ravens striking",
+  "cat": "bird",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "*"
+  ],
+  "slots": [
+   "main",
+   "second"
+  ],
+  "vb": [
+   238.5,
+   297
+  ],
+  "source": {
+   "kind": "heraldicon",
+   "path": "charges/heraldicon/hd-raven-striking.svg",
+   "file": "Raven Striking V2",
+   "author": "vlk2020 on Heraldicon, after https://heraldicart.org/raven/ (\"https://heraldicart.org/raven/\")",
+   "uploader": "vlk2020",
+   "descUrl": "https://heraldicon.org/charges/wOornx/2",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "nature": "derivative",
+   "sourceName": "https://heraldicart.org/raven/",
+   "sourceLink": "https://heraldicart.org/raven/",
+   "sourceCreator": "https://heraldicart.org/raven/",
+   "sourceCreatorLink": "https://heraldicart.org/raven/",
+   "sourceLicense": "CC BY-SA 4.0"
+  }
+ }
+]
