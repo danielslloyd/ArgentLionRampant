@@ -1427,5 +1427,3363 @@
    "license": "Public domain",
    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
   }
+ },
+ {
+  "id": "dolphin-haurient",
+  "name": "Dolphin haurient",
+  "blazon": "dolphin haurient",
+  "plural": "dolphins haurient",
+  "cat": "fish",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "france"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   1946,
+   2048
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Elements Animal Dolphin Haurient.svg",
+   "author": "Arthur Charles Fox-Davies",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Animal_Dolphin_Haurient.svg",
+   "license": "Public domain",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  }
+ },
+ {
+  "id": "fish",
+  "name": "Fish naiant",
+  "blazon": "fish naiant",
+  "plural": "fishes naiant",
+  "cat": "fish",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "scandinavia",
+   "germany",
+   "nordic",
+   "oceania"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   306,
+   99
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Elements Animal Trout.svg",
+   "author": "Written and illustrated by Jérôme de Bara in Lyon",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Animal_Trout.svg",
+   "license": "Public domain",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  }
+ },
+ {
+  "id": "escallop",
+  "name": "Escallop",
+  "blazon": "escallop",
+  "plural": "escallops",
+  "cat": "object",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "england",
+   "iberia",
+   "france"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   297,
+   312.16
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Elements Animal Escallop.svg",
+   "author": "Arthur Charles Fox-Davies",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Animal_Escallop.svg",
+   "license": "Public domain",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  }
+ },
+ {
+  "id": "serpent-nowed",
+  "name": "Serpent nowed",
+  "blazon": "serpent nowed",
+  "plural": "serpents nowed",
+  "cat": "beast",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "italy",
+   "w-africa",
+   "mesoamerica"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   2560,
+   1651
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Elements Animal Serpent Nowed.svg",
+   "author": "Arthur Charles Fox-Davies",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Animal_Serpent_Nowed.svg",
+   "license": "Public domain",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  }
+ },
+ {
+  "id": "hedgehog",
+  "name": "Hedgehog",
+  "blazon": "hedgehog statant",
+  "plural": "hedgehogs statant",
+  "cat": "beast",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "england",
+   "germany"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   2560,
+   1382
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Elements Animal Hedgehog Statant.svg",
+   "author": "Arthur Charles Fox-Davies and Illustrated by Graham Johnston",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Animal_Hedgehog_Statant.svg",
+   "license": "Public domain",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  }
+ },
+ {
+  "id": "squirrel",
+  "name": "Squirrel sejant",
+  "blazon": "squirrel sejant erect",
+  "plural": "squirrels sejant erect",
+  "cat": "beast",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "england",
+   "scandinavia",
+   "nordic"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   400,
+   477.11
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Elements Animal Squirrel Sejant Erect.svg",
+   "author": "Arthur Charles Fox-Davies",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Animal_Squirrel_Sejant_Erect.svg",
+   "license": "Public domain",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  }
+ },
+ {
+  "id": "lamb-paschal",
+  "name": "Paschal lamb",
+  "blazon": "paschal lamb",
+  "plural": "paschal lambs",
+  "cat": "beast",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "england",
+   "germany",
+   "central"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   297,
+   325.28
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Elements Animal Lamb Paschal.svg",
+   "author": "RootOfAllLight",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Animal_Lamb_Paschal.svg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "mermaid",
+  "name": "Mermaid",
+  "blazon": "mermaid",
+  "plural": "mermaids",
+  "cat": "monster",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "poland",
+   "england",
+   "w-europe"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   184.5,
+   352.96
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Elements Mermaid.svg",
+   "author": "Written and illustrated by John Vinycomb",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Mermaid.svg",
+   "license": "Public domain",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  }
+ },
+ {
+  "id": "fleur-de-lis",
+  "name": "Fleur-de-lis",
+  "blazon": "fleur-de-lis",
+  "plural": "fleurs-de-lis",
+  "cat": "plant",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "france",
+   "italy",
+   "england",
+   "w-europe"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   238,
+   300
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Elements Plant Lily.svg",
+   "author": "Madboy74",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Plant_Lily.svg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "rose",
+  "name": "Rose",
+  "blazon": "rose",
+  "plural": "roses",
+  "cat": "plant",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "england",
+   "germany",
+   "persia"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   293,
+   289
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Elements Plant Rose.svg",
+   "author": "Arthur Charles Fox-Davies and Illustrated by Graham Johnston",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Plant_Rose.svg",
+   "license": "Public domain",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  }
+ },
+ {
+  "id": "thistle",
+  "name": "Thistle",
+  "blazon": "thistle",
+  "plural": "thistles",
+  "cat": "plant",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "scotland"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   272,
+   315
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Elements Plant Thistle.svg",
+   "author": "Arthur Charles Fox-Davies http://heraldicart.org/fleur-de-lys/",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Plant_Thistle.svg",
+   "license": "Public domain",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  }
+ },
+ {
+  "id": "shamrock",
+  "name": "Shamrock",
+  "blazon": "shamrock",
+  "plural": "shamrocks",
+  "cat": "plant",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "england",
+   "w-europe"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   400,
+   451
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Elements Plant Shamrock.svg",
+   "author": "RootOfAllLight",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Plant_Shamrock.svg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "garb",
+  "name": "Garb of wheat",
+  "blazon": "garb",
+  "plural": "garbs",
+  "cat": "plant",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "england",
+   "scotland",
+   "poland",
+   "scandinavia",
+   "e-europe"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   239,
+   305
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Elements Plant Garb of Wheat.svg",
+   "author": "Arthur Charles Fox-Davies https://heraldicart.org/fleur-de-lys/",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Plant_Garb_of_Wheat.svg",
+   "license": "Public domain",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  }
+ },
+ {
+  "id": "oak-tree",
+  "name": "Oak tree",
+  "blazon": "oak tree eradicated",
+  "plural": "oak trees eradicated",
+  "cat": "plant",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "germany",
+   "iberia",
+   "w-europe"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   238,
+   316
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Elements Plant Oak Tree Fructed and Eradicated.svg",
+   "author": "Arthur Charles Fox-Davies http://heraldicart.org/a-complete-guide-to-heraldry/",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Plant_Oak_Tree_Fructed_and_Eradicated.svg",
+   "license": "Public domain",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  }
+ },
+ {
+  "id": "acorn",
+  "name": "Acorn slipped",
+  "blazon": "acorn slipped and leaved",
+  "plural": "acorns slipped and leaved",
+  "cat": "plant",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "germany",
+   "england"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   283,
+   297
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Elements Plant Acorn Slipped and Leaved.svg",
+   "author": "Arthur Charles Fox-Davies",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Plant_Acorn_Slipped_and_Leaved.svg",
+   "license": "Public domain",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  }
+ },
+ {
+  "id": "pomegranate",
+  "name": "Pomegranate",
+  "blazon": "pomegranate slipped and leaved",
+  "plural": "pomegranates slipped and leaved",
+  "cat": "plant",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "iberia",
+   "persia",
+   "mena"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   262,
+   261
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Elements Plant Pomegranate Slipped and Leaved.svg",
+   "author": "Arthur Charles Fox-Davies and Illustrated by Graham Johnston",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Plant_Pomegranate_Slipped_and_Leaved.svg",
+   "license": "Public domain",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  }
+ },
+ {
+  "id": "lotus",
+  "name": "Lotus",
+  "blazon": "lotus flower affronty",
+  "plural": "lotus flowers affronty",
+  "cat": "plant",
+  "modes": [
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "s-asia",
+   "e-asia",
+   "se-asia",
+   "mena"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   294,
+   286.44
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Lotus Flower Affronty.svg",
+   "author": "Gunnvôr silfrahárr",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Lotus_Flower_Affronty.svg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "chrysanthemum",
+  "name": "Chrysanthemum",
+  "blazon": "chrysanthemum",
+  "plural": "chrysanthemums",
+  "cat": "plant",
+  "modes": [
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "e-asia"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   300,
+   300
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Elements Plant Chrysanthemum.svg",
+   "author": "Kyūan",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Plant_Chrysanthemum.svg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "castle",
+  "name": "Castle",
+  "blazon": "castle",
+  "plural": "castles",
+  "cat": "building",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "iberia",
+   "scotland",
+   "poland",
+   "w-europe",
+   "e-europe"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   370,
+   300
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Elements Building Castle.svg",
+   "author": "Madboy74",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Building_Castle.svg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "tower",
+  "name": "Tower",
+  "blazon": "tower",
+  "plural": "towers",
+  "cat": "building",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "iberia",
+   "france",
+   "italy",
+   "w-europe"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   175,
+   300
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Elements Building Tower.svg",
+   "author": "Madboy74",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Building_Tower.svg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "church",
+  "name": "Church",
+  "blazon": "church",
+  "plural": "churches",
+  "cat": "building",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "germany",
+   "scandinavia",
+   "e-europe"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   256.5,
+   283.5
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Elements Building Church.svg",
+   "author": "Written and illustrated by Jérôme de Bara in Lyon",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Building_Church.svg",
+   "license": "Public domain",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  }
+ },
+ {
+  "id": "chess-rook",
+  "name": "Chess rook",
+  "blazon": "chess rook",
+  "plural": "chess rooks",
+  "cat": "object",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "england",
+   "lowcountries",
+   "persia"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   252,
+   271.7
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Elements Chess Rook.svg",
+   "author": "Arthur Charles Fox-Davies",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Chess_Rook.svg",
+   "license": "Public domain",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  }
+ },
+ {
+  "id": "lymphad",
+  "name": "Lymphad",
+  "blazon": "lymphad, oars in action",
+  "plural": "lymphads, oars in action",
+  "cat": "object",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "scotland"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   274,
+   310.5
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Elements Lymphad with Oars Shipped.svg",
+   "author": "Arthur Charles Fox-Davies",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Lymphad_with_Oars_Shipped.svg",
+   "license": "Public domain",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  }
+ },
+ {
+  "id": "drakkar",
+  "name": "Longship",
+  "blazon": "longship",
+  "plural": "longships",
+  "cat": "object",
+  "modes": [
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "nordic",
+   "scandinavia"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   297,
+   238.5
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Elements Vehicle Drakkar.svg",
+   "author": "RootOfAllLight",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Vehicle_Drakkar.svg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "key",
+  "name": "Key",
+  "blazon": "key",
+  "plural": "keys",
+  "cat": "object",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "italy",
+   "germany",
+   "lowcountries",
+   "w-europe"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   320,
+   300
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Elements Tool Key.svg",
+   "author": "Madboy74",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Tool_Key.svg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "sword",
+  "name": "Sword",
+  "blazon": "sword",
+  "plural": "swords",
+  "cat": "weapon",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "england",
+   "germany",
+   "poland",
+   "scandinavia",
+   "w-europe",
+   "nordic"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   275,
+   300
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Elements Arms Sword.svg",
+   "author": "Madboy74",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Arms_Sword.svg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "pheon",
+  "name": "Pheon",
+  "blazon": "pheon",
+  "plural": "pheons",
+  "cat": "weapon",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "england"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   294.75,
+   353.29
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Elements Arms Pheon Arrowhead.svg",
+   "author": "Arthur Charles Fox-Davies",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Arms_Pheon_Arrowhead.svg",
+   "license": "Public domain",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  }
+ },
+ {
+  "id": "arrow",
+  "name": "Arrow",
+  "blazon": "arrow",
+  "plural": "arrows",
+  "cat": "weapon",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "poland",
+   "central",
+   "steppe",
+   "americas-n"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   300,
+   300
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Elements Arms Arrow.svg",
+   "author": "Madboy74",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Arms_Arrow.svg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "battle-axe",
+  "name": "Battle-axe",
+  "blazon": "battle-axe",
+  "plural": "battle-axes",
+  "cat": "weapon",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "scandinavia",
+   "nordic",
+   "e-europe"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   212,
+   351
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Elements Battle-Axe.svg",
+   "author": "Arthur Charles Fox-Davies",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Battle-Axe.svg",
+   "license": "Public domain",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  }
+ },
+ {
+  "id": "anchor",
+  "name": "Anchor",
+  "blazon": "anchor",
+  "plural": "anchors",
+  "cat": "object",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy",
+   "modern"
+  ],
+  "regions": [
+   "lowcountries",
+   "england",
+   "mediterranean"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   230,
+   300
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Elements Tool Anchor.svg",
+   "author": "Madboy74",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Tool_Anchor.svg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "bell",
+  "name": "Bell",
+  "blazon": "bell",
+  "plural": "bells",
+  "cat": "object",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "england",
+   "germany"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   194,
+   283.5
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Elements Tool Bell.svg",
+   "author": "Arthur Charles Fox-Davies",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Tool_Bell.svg",
+   "license": "Public domain",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  }
+ },
+ {
+  "id": "hunting-horn",
+  "name": "Hunting horn",
+  "blazon": "hunting horn stringed",
+  "plural": "hunting horns stringed",
+  "cat": "object",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "lowcountries",
+   "germany",
+   "england"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   1969,
+   2048
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Elements Hunting Horn Stringed.svg",
+   "author": "Arthur Charles Fox-Davies",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Hunting_Horn_Stringed.svg",
+   "license": "Public domain",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  }
+ },
+ {
+  "id": "horseshoe",
+  "name": "Horseshoe",
+  "blazon": "horseshoe",
+  "plural": "horseshoes",
+  "cat": "object",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "poland",
+   "central",
+   "england",
+   "steppe"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   265.5,
+   284.12
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Elements Horseshoe.svg",
+   "author": "John Guillim",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Horseshoe.svg",
+   "license": "Public domain",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  }
+ },
+ {
+  "id": "escarbuncle",
+  "name": "Escarbuncle",
+  "blazon": "escarbuncle",
+  "plural": "escarbuncles",
+  "cat": "object",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "germany",
+   "lowcountries",
+   "iberia"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   283.5,
+   315
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Elements Escarbuncle.svg",
+   "author": "Jérôme de Bara; vectorization by unknown author",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Escarbuncle.svg",
+   "license": "Public domain",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  }
+ },
+ {
+  "id": "heart",
+  "name": "Heart",
+  "blazon": "heart",
+  "plural": "hearts",
+  "cat": "object",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "scotland",
+   "scandinavia",
+   "lowcountries"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   370,
+   300
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Elements Bodypart Heart.svg",
+   "author": "Madboy74",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Bodypart_Heart.svg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "hand",
+  "name": "Hand couped",
+  "blazon": "hand couped",
+  "plural": "hands couped",
+  "cat": "object",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "england",
+   "w-europe",
+   "mena"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   162,
+   342
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Elements Bodypart Hand Couped.svg",
+   "author": "Arthur Charles Fox-Davies",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Bodypart_Hand_Couped.svg",
+   "license": "Public domain",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  }
+ },
+ {
+  "id": "sun-splendour",
+  "name": "Sun in splendour",
+  "blazon": "sun in his splendour",
+  "plural": "suns in their splendour",
+  "cat": "celestial",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "england",
+   "iberia",
+   "andes",
+   "persia"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   1183,
+   1229
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Elements Planet Sun in his Splendor.svg",
+   "author": "Arthur Charles Fox-Davies",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Planet_Sun_in_his_Splendor.svg",
+   "license": "Public domain",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  }
+ },
+ {
+  "id": "moon-decrescent",
+  "name": "Moon (decrescent)",
+  "blazon": "decrescent",
+  "plural": "decrescents",
+  "cat": "celestial",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "poland",
+   "mena",
+   "e-europe"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   256,
+   300
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Elements Planet Moon.svg",
+   "author": "Madboy74",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Planet_Moon.svg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "book",
+  "name": "Open book",
+  "blazon": "book open",
+  "plural": "books open",
+  "cat": "object",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "england",
+   "w-europe"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   295,
+   171
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Elements Literacy Book Open.svg",
+   "author": "Printed by John Guillim in England in 1611. Illustrator unknown.",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Literacy_Book_Open.svg",
+   "license": "Public domain",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  }
+ },
+ {
+  "id": "chalice",
+  "name": "Chalice",
+  "blazon": "chalice",
+  "plural": "chalices",
+  "cat": "object",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "iberia",
+   "central"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   180,
+   300
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Elements Pot Calyx.svg",
+   "author": "Madboy74",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Pot_Calyx.svg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "cross-crosslet",
+  "name": "Cross crosslet",
+  "blazon": "cross crosslet",
+  "plural": "crosses crosslet",
+  "cat": "cross",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "england",
+   "scotland",
+   "w-europe"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   300,
+   300
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Cross Crosslet.svg",
+   "author": "Madboy74",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Cross_Crosslet.svg",
+   "license": "Public domain",
+   "licenseUrl": ""
+  }
+ },
+ {
+  "id": "cross-moline",
+  "name": "Cross moline",
+  "blazon": "cross moline",
+  "plural": "crosses moline",
+  "cat": "cross",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "england",
+   "lowcountries"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   300,
+   300
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Cross Moline.svg",
+   "author": "Madboy74",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Cross_Moline.svg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "cross-flory",
+  "name": "Cross flory",
+  "blazon": "cross flory",
+  "plural": "crosses flory",
+  "cat": "cross",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "england",
+   "france",
+   "iberia"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   300,
+   300
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Cross Flory.svg",
+   "author": "Madboy74     iThe source code of this  SVG is valid.",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Cross_Flory.svg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "cross-botonny",
+  "name": "Cross botonny",
+  "blazon": "cross botonny",
+  "plural": "crosses botonny",
+  "cat": "cross",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "england",
+   "w-europe"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   300,
+   300
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Cross Bottony.svg",
+   "author": "Madboy74",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Cross_Bottony.svg",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  }
+ },
+ {
+  "id": "cross-toulouse",
+  "name": "Cross of Toulouse",
+  "blazon": "cross of Toulouse",
+  "plural": "crosses of Toulouse",
+  "cat": "cross",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "france"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   294.75,
+   297
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Cross of Toulouse.svg",
+   "author": "Jérôme de Bara",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Cross_of_Toulouse.svg",
+   "license": "Public domain",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  }
+ },
+ {
+  "id": "cross-calatrava",
+  "name": "Cross of Calatrava",
+  "blazon": "cross of Calatrava",
+  "plural": "crosses of Calatrava",
+  "cat": "cross",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "iberia"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   297,
+   295.21
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Cross of Calatrava.svg",
+   "author": "Adapted from a Spanish banner of the Order of Calatrava",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Cross_of_Calatrava.svg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "cross-celtic",
+  "name": "Celtic cross",
+  "blazon": "Celtic cross",
+  "plural": "Celtic crosses",
+  "cat": "cross",
+  "modes": [
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "w-europe",
+   "scotland"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   205,
+   300
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Cross Celtic.svg",
+   "author": "Madboy74",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Cross_Celtic.svg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "cross-armenian",
+  "name": "Armenian cross",
+  "blazon": "Armenian cross",
+  "plural": "Armenian crosses",
+  "cat": "cross",
+  "modes": [
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "persia",
+   "mediterranean"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   217,
+   300
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Cross Armenien.svg",
+   "author": "Madboy74",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Cross_Armenien.svg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "cross-coptic",
+  "name": "Coptic cross",
+  "blazon": "Coptic cross",
+  "plural": "Coptic crosses",
+  "cat": "cross",
+  "modes": [
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "mena",
+   "e-africa"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   514.7,
+   514.71
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Cross Coptic.svg",
+   "author": "Madboy74",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Cross_Coptic.svg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "cross-orthodox",
+  "name": "Orthodox cross",
+  "blazon": "Orthodox cross",
+  "plural": "Orthodox crosses",
+  "cat": "cross",
+  "modes": [
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "e-europe"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   240,
+   300
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Cross Orthodox.svg",
+   "author": "Madboy74",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Cross_Orthodox.svg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "chakana",
+  "name": "Chakana",
+  "blazon": "chakana",
+  "plural": "chakanas",
+  "cat": "symbol",
+  "modes": [
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "andes"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   300,
+   300
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Cross Chakana.svg",
+   "author": "Madboy74",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Cross_Chakana.svg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "ankh",
+  "name": "Ankh",
+  "blazon": "ankh",
+  "plural": "ankhs",
+  "cat": "symbol",
+  "modes": [
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "mena",
+   "e-africa"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   291.67,
+   514.71
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Cross Ankh.svg",
+   "author": "Madboy74",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Cross_Ankh.svg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "lauburu",
+  "name": "Lauburu",
+  "blazon": "lauburu",
+  "plural": "lauburus",
+  "cat": "symbol",
+  "modes": [
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "iberia",
+   "w-europe"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   300,
+   300
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Cross Lauburu.svg",
+   "author": "Madboy74",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Cross_Lauburu.svg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "mitsudomoe",
+  "name": "Mitsudomoe",
+  "blazon": "mitsudomoe",
+  "plural": "mitsudomoe",
+  "cat": "symbol",
+  "modes": [
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "e-asia"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   292.5,
+   292.5
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Elements Mitsutomoe.svg",
+   "author": "Kyūan",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Mitsutomoe.svg",
+   "license": "Public domain",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  }
+ },
+ {
+  "id": "taijitu",
+  "name": "Taijitu",
+  "blazon": "taijitu",
+  "plural": "taijitus",
+  "cat": "symbol",
+  "modes": [
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "e-asia"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   288,
+   288
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Elements Taijitu.svg",
+   "author": "RootOfAllLight",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Taijitu.svg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "katana",
+  "name": "Katana",
+  "blazon": "katana",
+  "plural": "katanas",
+  "cat": "weapon",
+  "modes": [
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "e-asia"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   400,
+   1959
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Elements Arms Sword Katana.svg",
+   "author": "RootOfAllLight",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Arms_Sword_Katana.svg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "naginata",
+  "name": "Naginata",
+  "blazon": "naginata",
+  "plural": "naginatas",
+  "cat": "weapon",
+  "modes": [
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "e-asia"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   400,
+   3357
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Elements Arms Naginata.svg",
+   "author": "RootOfAllLight",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Arms_Naginata.svg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "kris",
+  "name": "Kris",
+  "blazon": "kris",
+  "plural": "krises",
+  "cat": "weapon",
+  "modes": [
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "se-asia"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   673,
+   2046
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Elements Arms Kris.svg",
+   "author": "RootOfAllLight",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Arms_Kris.svg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "kukri",
+  "name": "Kukri",
+  "blazon": "kukri",
+  "plural": "kukris",
+  "cat": "weapon",
+  "modes": [
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "s-asia"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   400,
+   2154
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Elements Arms Kukri.svg",
+   "author": "RootOfAllLight",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Arms_Kukri.svg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "jambiya",
+  "name": "Jambiya",
+  "blazon": "jambiya",
+  "plural": "jambiyas",
+  "cat": "weapon",
+  "modes": [
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "mena"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   543,
+   2048
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Elements Arms Jambiya.svg",
+   "author": "RootOfAllLight",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Arms_Jambiya.svg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "scimitar",
+  "name": "Scimitar",
+  "blazon": "scimitar",
+  "plural": "scimitars",
+  "cat": "weapon",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "mena",
+   "persia",
+   "steppe",
+   "e-europe"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   1537,
+   2048
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Elements Arms Scymitar.svg",
+   "author": "Arthur Charles Fox-Davies",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Arms_Scymitar.svg",
+   "license": "Public domain",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  }
+ },
+ {
+  "id": "shotel",
+  "name": "Shotel",
+  "blazon": "shotel",
+  "plural": "shotels",
+  "cat": "weapon",
+  "modes": [
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "e-africa"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   99,
+   351
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Elements Arms Shotel.svg",
+   "author": "Unknown authorUnknown author",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Arms_Shotel.svg",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  }
+ },
+ {
+  "id": "boomerang",
+  "name": "Boomerang",
+  "blazon": "boomerang",
+  "plural": "boomerangs",
+  "cat": "weapon",
+  "modes": [
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "oceania"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   400,
+   177.2
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Elements Arms Boomerang.svg",
+   "author": "RootOfAllLight",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Arms_Boomerang.svg",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  }
+ },
+ {
+  "id": "war-club",
+  "name": "Gunstock war club",
+  "blazon": "gunstock war club",
+  "plural": "gunstock war clubs",
+  "cat": "weapon",
+  "modes": [
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "americas-n"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   637,
+   2048
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Gunstock War Club.svg",
+   "author": "RootOfAllLight",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Gunstock_War_Club.svg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "mjolnir",
+  "name": "Mjölnir",
+  "blazon": "Thor's hammer",
+  "plural": "Thor's hammers",
+  "cat": "symbol",
+  "modes": [
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "nordic"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   238.5,
+   342
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Elements Mjölnir.svg",
+   "author": "Unknown authorUnknown author",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Mj%C3%B6lnir.svg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "valknut",
+  "name": "Valknut",
+  "blazon": "valknut",
+  "plural": "valknuts",
+  "cat": "symbol",
+  "modes": [
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "nordic"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   294.63,
+   276.56
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Valknut.svg",
+   "author": "Gunnvôr silfrahárr",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Valknut.svg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "triskelion-spirals",
+  "name": "Triskele",
+  "blazon": "triskele",
+  "plural": "triskeles",
+  "cat": "symbol",
+  "modes": [
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "w-europe",
+   "scotland"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   297,
+   276.75
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Triskelion of Spirals.svg",
+   "author": "Gunnvôr silfrahárr",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Triskelion_of_Spirals.svg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "triskelion-legs",
+  "name": "Triskelion of legs",
+  "blazon": "triskelion of legs armoured",
+  "plural": "triskelions of legs armoured",
+  "cat": "symbol",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "england",
+   "mediterranean"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   292.5,
+   342
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Elements Triskelion Armored Legs.svg",
+   "author": "Joseph Foster",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Triskelion_Armored_Legs.svg",
+   "license": "Public domain",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  }
+ },
+ {
+  "id": "taranis-wheel",
+  "name": "Taranis wheel",
+  "blazon": "Taranis wheel",
+  "plural": "Taranis wheels",
+  "cat": "symbol",
+  "modes": [
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "w-europe"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   300,
+   300
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Taranis Wheel.svg",
+   "author": "Madboy74",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Taranis_Wheel.svg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "seal-solomon",
+  "name": "Seal of Solomon",
+  "blazon": "Seal of Solomon",
+  "plural": "Seals of Solomon",
+  "cat": "symbol",
+  "modes": [
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "mena",
+   "persia",
+   "mediterranean"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   274.5,
+   312.75
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Elements Seal of Solomon.svg",
+   "author": "Christie L. Ward.",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Seal_of_Solomon.svg",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  }
+ },
+ {
+  "id": "phrygian-cap",
+  "name": "Phrygian cap",
+  "blazon": "Phrygian cap",
+  "plural": "Phrygian caps",
+  "cat": "object",
+  "modes": [
+   "fantasy",
+   "whimsy",
+   "modern"
+  ],
+  "regions": [
+   "mediterranean",
+   "americas-s",
+   "americas"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   274.5,
+   265.5
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Elements Headgear Phrygian Cap.svg",
+   "author": "Unknown authorUnknown author",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Headgear_Phrygian_Cap.svg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "elephant-castle",
+  "name": "Elephant and castle",
+  "blazon": "elephant with a tower on its back",
+  "plural": "elephants with towers on their backs",
+  "cat": "beast",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "england",
+   "s-asia",
+   "se-asia",
+   "e-africa",
+   "w-africa"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   1979,
+   2048
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Elements Animal Elephant Maintaining a Tower on its Back.svg",
+   "author": "Arthur Charles Fox-Davies",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Animal_Elephant_Maintaining_a_Tower_on_its_Back.svg",
+   "license": "Public domain",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  }
+ },
+ {
+  "id": "tiger-natural",
+  "name": "Tiger (natural)",
+  "blazon": "Bengal tiger passant",
+  "plural": "Bengal tigers passant",
+  "cat": "beast",
+  "modes": [
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "s-asia",
+   "se-asia",
+   "e-asia"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   292.5,
+   238.5
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Elements Animal Tiger Passant.svg",
+   "author": "Arthur Charles Fox-Davies",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Animal_Tiger_Passant.svg",
+   "license": "Public domain",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  }
+ },
+ {
+  "id": "giraffe",
+  "name": "Cameleopard",
+  "blazon": "cameleopard statant",
+  "plural": "cameleopards statant",
+  "cat": "beast",
+  "modes": [
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "e-africa",
+   "w-africa"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   202.5,
+   324
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Elements Animal Cameleopard Statant.svg",
+   "author": "Arthur Charles Fox-Davies",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Animal_Cameleopard_Statant.svg",
+   "license": "Public domain",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  }
+ },
+ {
+  "id": "crocodile",
+  "name": "Crocodile",
+  "blazon": "crocodile statant",
+  "plural": "crocodiles statant",
+  "cat": "beast",
+  "modes": [
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "w-africa",
+   "e-africa",
+   "mena",
+   "se-asia",
+   "s-asia"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   400,
+   285.94
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Elements Animal Crocodile Statant.svg",
+   "author": "Written and illustrated by Jérôme de Bara in Lyon",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Animal_Crocodile_Statant.svg",
+   "license": "Public domain",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  }
+ },
+ {
+  "id": "ostrich",
+  "name": "Ostrich",
+  "blazon": "ostrich",
+  "plural": "ostriches",
+  "cat": "bird",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "e-africa",
+   "mena",
+   "w-africa"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   211.5,
+   351
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Elements Animal Ostrich.svg",
+   "author": "Arthur Charles Fox-Davies",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Animal_Ostrich.svg",
+   "license": "Public domain",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  }
+ },
+ {
+  "id": "monkey",
+  "name": "Monkey",
+  "blazon": "monkey statant",
+  "plural": "monkeys statant",
+  "cat": "beast",
+  "modes": [
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "s-asia",
+   "se-asia",
+   "w-africa",
+   "e-asia"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   2048,
+   2048
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Elements Animal Monkey Statant.svg",
+   "author": "Arthur Charles Fox-Davies",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Animal_Monkey_Statant.svg",
+   "license": "Public domain",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  }
+ },
+ {
+  "id": "camel",
+  "name": "Dromedary",
+  "blazon": "dromedary",
+  "plural": "dromedaries",
+  "cat": "beast",
+  "modes": [
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "mena",
+   "persia",
+   "steppe",
+   "e-africa"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   100,
+   100
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Meuble héraldique dromadaire.svg",
+   "author": "Jacques63",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Meuble_h%C3%A9raldique_dromadaire.svg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "sphinx",
+  "name": "Sphinx",
+  "blazon": "sphinx",
+  "plural": "sphinxes",
+  "cat": "monster",
+  "modes": [
+   "strict",
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "mena",
+   "mediterranean"
+  ],
+  "slots": [
+   "main",
+   "second"
+  ],
+  "vb": [
+   100,
+   100
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Meuble héraldique sphinx grec.svg",
+   "author": "Jacques63",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Meuble_h%C3%A9raldique_sphinx_grec.svg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "lamassu",
+  "name": "Lamassu",
+  "blazon": "lamassu",
+  "plural": "lamassus",
+  "cat": "monster",
+  "modes": [
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "persia",
+   "mena"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   368.99,
+   366.5
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Lamassu.svg",
+   "author": "User:Di (they-them)",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Lamassu.svg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "rhinoceros",
+  "name": "Rhinoceros",
+  "blazon": "rhinoceros",
+  "plural": "rhinoceroses",
+  "cat": "beast",
+  "modes": [
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "s-asia",
+   "e-africa"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   194.6,
+   91.31
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Meuble héraldique rhinocéros indien.svg",
+   "author": "Jean-Paul GIBERT (Jpgibert)",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Meuble_h%C3%A9raldique_rhinoc%C3%A9ros_indien.svg",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+  }
+ },
+ {
+  "id": "bison",
+  "name": "Bison",
+  "blazon": "bison",
+  "plural": "bison",
+  "cat": "beast",
+  "modes": [
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "americas-n",
+   "e-europe"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   600,
+   660
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Meuble héraldique Bison.svg",
+   "author": "Etxeko, extracted from a file by Ssire",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Meuble_h%C3%A9raldique_Bison.svg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "condor",
+  "name": "Condor",
+  "blazon": "condor",
+  "plural": "condors",
+  "cat": "bird",
+  "modes": [
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "andes"
+  ],
+  "slots": [
+   "main",
+   "second"
+  ],
+  "vb": [
+   1354.43,
+   411.41
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Heraldic condor.svg",
+   "author": "Milenioscuro",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Heraldic_condor.svg",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  }
+ },
+ {
+  "id": "tomahawk",
+  "name": "Tomahawk",
+  "blazon": "tomahawk",
+  "plural": "tomahawks",
+  "cat": "weapon",
+  "modes": [
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "americas-n"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   49.56,
+   159.44
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Meuble héraldique Tomahawk.svg",
+   "author": "Jean-Paul GIBERT (Jpgibert)",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Meuble_h%C3%A9raldique_Tomahawk.svg",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+  }
+ },
+ {
+  "id": "maize",
+  "name": "Maize",
+  "blazon": "ear of maize",
+  "plural": "ears of maize",
+  "cat": "plant",
+  "modes": [
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "mesoamerica",
+   "andes",
+   "americas-n"
+  ],
+  "slots": [
+   "main",
+   "second"
+  ],
+  "vb": [
+   482.8,
+   564.4
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Maize head.svg",
+   "author": "Pitke",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Maize_head.svg",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  }
+ },
+ {
+  "id": "kiwi",
+  "name": "Kiwi",
+  "blazon": "kiwi",
+  "plural": "kiwis",
+  "cat": "bird",
+  "modes": [
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "oceania"
+  ],
+  "slots": [
+   "main",
+   "second"
+  ],
+  "vb": [
+   83.15,
+   67.3
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Kiwi proper.svg",
+   "author": "Jakob (TheLoyalOrder)",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Kiwi_proper.svg",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+  }
+ },
+ {
+  "id": "walrus",
+  "name": "Walrus",
+  "blazon": "walrus naiant",
+  "plural": "walruses naiant",
+  "cat": "beast",
+  "modes": [
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "nordic",
+   "americas-n"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   342,
+   132.96
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Elements Animal Walrus Naiant.svg",
+   "author": "Conrad Gessner",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Animal_Walrus_Naiant.svg",
+   "license": "Public domain",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  }
+ },
+ {
+  "id": "harpoon",
+  "name": "Harpoon",
+  "blazon": "harpoon",
+  "plural": "harpoons",
+  "cat": "weapon",
+  "modes": [
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "nordic",
+   "americas-n",
+   "oceania"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   81,
+   351
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Elements Harpoon with Rope.svg",
+   "author": "Thomas Moule",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Harpoon_with_Rope.svg",
+   "license": "Public domain",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  }
+ },
+ {
+  "id": "drinking-horn",
+  "name": "Drinking horn",
+  "blazon": "drinking horn",
+  "plural": "drinking horns",
+  "cat": "object",
+  "modes": [
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "nordic",
+   "steppe",
+   "e-europe"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   1218,
+   974
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Elements Drinking Horn.svg",
+   "author": "Unknown authorUnknown author",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Drinking_Horn.svg",
+   "license": "Public domain",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  }
+ },
+ {
+  "id": "locomotive",
+  "name": "Locomotive",
+  "blazon": "locomotive",
+  "plural": "locomotives",
+  "cat": "modern",
+  "modes": [
+   "whimsy"
+  ],
+  "regions": [
+   "industry"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   2560,
+   1754
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Elements Vehicle Locomotive.svg",
+   "author": "RootOfAllLight",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Vehicle_Locomotive.svg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "airplane",
+  "name": "Airplane",
+  "blazon": "aeroplane",
+  "plural": "aeroplanes",
+  "cat": "modern",
+  "modes": [
+   "whimsy"
+  ],
+  "regions": [
+   "industry",
+   "space"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   167.95,
+   67.14
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Heraldic element - Airplane.svg",
+   "author": "Glide08",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Heraldic_element_-_Airplane.svg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "bicycle-wheel",
+  "name": "Bicycle wheel",
+  "blazon": "bicycle wheel",
+  "plural": "bicycle wheels",
+  "cat": "modern",
+  "modes": [
+   "whimsy"
+  ],
+  "regions": [
+   "sport"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   100,
+   100
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Meuble héraldique roue-bicyclette.svg",
+   "author": "Jacques63",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Meuble_h%C3%A9raldique_roue-bicyclette.svg",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  }
+ },
+ {
+  "id": "guitar",
+  "name": "Guitar",
+  "blazon": "guitar",
+  "plural": "guitars",
+  "cat": "modern",
+  "modes": [
+   "whimsy"
+  ],
+  "regions": [
+   "arts"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   201.29,
+   525.46
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Meuble héraldique Guitare sèche.svg",
+   "author": "Jean-Paul GIBERT (Jpgibert), with elements from Escudo de Casasimarro.svg",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Meuble_h%C3%A9raldique_Guitare_s%C3%A8che.svg",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+  }
+ },
+ {
+  "id": "basketball",
+  "name": "Basketball",
+  "blazon": "basketball",
+  "plural": "basketballs",
+  "cat": "modern",
+  "modes": [
+   "whimsy"
+  ],
+  "regions": [
+   "sport"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   100,
+   100
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Meuble héraldique ballon-basket.svg",
+   "author": "Jacques63",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Meuble_h%C3%A9raldique_ballon-basket.svg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "football",
+  "name": "Football",
+  "blazon": "football",
+  "plural": "footballs",
+  "cat": "modern",
+  "modes": [
+   "whimsy"
+  ],
+  "regions": [
+   "sport"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   300,
+   300
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Meuble héraldique ballon.svg",
+   "author": "Jacques63",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Meuble_h%C3%A9raldique_ballon.svg",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  }
+ },
+ {
+  "id": "golf-club",
+  "name": "Golf club",
+  "blazon": "golf club",
+  "plural": "golf clubs",
+  "cat": "modern",
+  "modes": [
+   "whimsy"
+  ],
+  "regions": [
+   "sport"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   63,
+   351
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Elements Golf Club.svg",
+   "author": "Simon Bening",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Golf_Club.svg",
+   "license": "Public domain",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  }
+ },
+ {
+  "id": "nuclear",
+  "name": "Atom",
+  "blazon": "atom",
+  "plural": "atoms",
+  "cat": "modern",
+  "modes": [
+   "whimsy"
+  ],
+  "regions": [
+   "science",
+   "space"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   280,
+   300
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Elements Symbol Nuclear.svg",
+   "author": "Madboy74",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Symbol_Nuclear.svg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "alchemy-glass",
+  "name": "Alembic",
+  "blazon": "alembic",
+  "plural": "alembics",
+  "cat": "modern",
+  "modes": [
+   "whimsy"
+  ],
+  "regions": [
+   "science"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   315,
+   300
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Elements Symbol Alchemy Glass.svg",
+   "author": "Madboy74",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Symbol_Alchemy_Glass.svg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "cog",
+  "name": "Cogwheel",
+  "blazon": "cogwheel",
+  "plural": "cogwheels",
+  "cat": "modern",
+  "modes": [
+   "whimsy",
+   "modern"
+  ],
+  "regions": [
+   "industry"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   292.5,
+   292.5
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Elements Cog Wheel.svg",
+   "author": "Unknown authorUnknown author",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Cog_Wheel.svg",
+   "license": "Public domain",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  }
+ },
+ {
+  "id": "pistol",
+  "name": "Pistol",
+  "blazon": "pistol",
+  "plural": "pistols",
+  "cat": "modern",
+  "modes": [
+   "whimsy"
+  ],
+  "regions": [
+   "industry"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   2560,
+   1158
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Elements Pistol.svg",
+   "author": "RootOfAllLight",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Pistol.svg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "die",
+  "name": "Die",
+  "blazon": "die",
+  "plural": "dice",
+  "cat": "modern",
+  "modes": [
+   "whimsy"
+  ],
+  "regions": [
+   "arts"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   265.5,
+   240.75
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Elements Die.svg",
+   "author": "By James Parker, with contributions by Henry Gough. Based on the book published by his father, J. H. Parker, in 1847. Some illustrations by his daughter, Irene Parker (later Irene Hore).",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Die.svg",
+   "license": "Public domain",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  }
+ },
+ {
+  "id": "spade-card",
+  "name": "Spade (cards)",
+  "blazon": "spade",
+  "plural": "spades",
+  "cat": "modern",
+  "modes": [
+   "whimsy"
+  ],
+  "regions": [
+   "arts"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   272.25,
+   321.75
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Elements Card-Pique.svg",
+   "author": "Christie L. Ward.",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Card-Pique.svg",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  }
+ },
+ {
+  "id": "rainbow",
+  "name": "Rainbow",
+  "blazon": "rainbow",
+  "plural": "rainbows",
+  "cat": "modern",
+  "modes": [
+   "whimsy"
+  ],
+  "regions": [
+   "nature"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   310.5,
+   121.5
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Elements Rainbow.svg",
+   "author": "Arthur Charles Fox-Davies",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Rainbow.svg",
+   "license": "Public domain",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  }
+ },
+ {
+  "id": "troll",
+  "name": "Troll",
+  "blazon": "troll",
+  "plural": "trolls",
+  "cat": "monster",
+  "modes": [
+   "whimsy"
+  ],
+  "regions": [
+   "nordic",
+   "arts"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   400,
+   400
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Elements Troll.svg",
+   "author": "Unknown authorUnknown author",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Troll.svg",
+   "license": "Public domain",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  }
+ },
+ {
+  "id": "gargoyle",
+  "name": "Gargoyle",
+  "blazon": "gargoyle",
+  "plural": "gargoyles",
+  "cat": "monster",
+  "modes": [
+   "whimsy"
+  ],
+  "regions": [
+   "arts"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   2048,
+   2048
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Elements Gargoyle.svg",
+   "author": "Arthur Charles Fox-Davies",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Gargoyle.svg",
+   "license": "Public domain",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  }
+ },
+ {
+  "id": "ballpoint-pen",
+  "name": "Ballpoint pen",
+  "blazon": "ballpoint pen",
+  "plural": "ballpoint pens",
+  "cat": "modern",
+  "modes": [
+   "whimsy"
+  ],
+  "regions": [
+   "arts"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   31.51,
+   314.62
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Heraldic ballpoint pen with cap.svg",
+   "author": "Jack Ryan Morris",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Heraldic_ballpoint_pen_with_cap.svg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "miners-lamp",
+  "name": "Miner's lamp",
+  "blazon": "miner's lamp",
+  "plural": "miner's lamps",
+  "cat": "modern",
+  "modes": [
+   "whimsy"
+  ],
+  "regions": [
+   "industry"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   105,
+   275
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Meuble héraldique lampe de mineur.svg",
+   "author": "Bvs-aca, extracted from a file by Spax89",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Meuble_h%C3%A9raldique_lampe_de_mineur.svg",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  }
+ },
+ {
+  "id": "coffee-branch",
+  "name": "Coffee branch",
+  "blazon": "coffee branch",
+  "plural": "coffee branches",
+  "cat": "plant",
+  "modes": [
+   "whimsy"
+  ],
+  "regions": [
+   "food",
+   "americas-s"
+  ],
+  "slots": [
+   "main",
+   "second"
+  ],
+  "vb": [
+   285.59,
+   374.15
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Heraldic coffee branch.svg",
+   "author": "Wilfredor",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Heraldic_coffee_branch.svg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "maple-leaf",
+  "name": "Maple leaf",
+  "blazon": "maple leaf",
+  "plural": "maple leaves",
+  "cat": "plant",
+  "modes": [
+   "fantasy",
+   "whimsy"
+  ],
+  "regions": [
+   "americas-n"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   317,
+   300
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Coa Illustration Elements Plants Maple leave.svg",
+   "author": "Madboy74",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Plants_Maple_leave.svg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "ashoka-chakra",
+  "name": "Ashoka Chakra",
+  "blazon": "Ashoka Chakra",
+  "plural": "Ashoka Chakras",
+  "cat": "national",
+  "modes": [
+   "modern"
+  ],
+  "regions": [
+   "s-asia"
+  ],
+  "slots": [
+   "main"
+  ],
+  "vb": [
+   602,
+   602
+  ],
+  "source": {
+   "kind": "commons",
+   "file": "Ashoka Chakra.svg",
+   "author": "Original: Government of India Vector:  MapGrid",
+   "descUrl": "https://commons.wikimedia.org/wiki/File:Ashoka_Chakra.svg",
+   "license": "Public domain",
+   "licenseUrl": ""
+  }
  }
 ]
