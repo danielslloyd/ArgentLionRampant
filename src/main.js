@@ -614,6 +614,7 @@ function renderInspector() {
     if (ring || flips) sec.append(el("label", { class: "hint", style: { display: "flex", gap: "6px" }, title: ring ? "Turn the ring half a step: an odd number starts at the bottom instead of the top, an even number moves into the gaps. Two layers, one reversed, alternate." : "Turn the pattern over: rows of 2 and 1 become 1 and 2, charges about an ordinary swap sides, a chevron is inverted." }, el("input", { type: "checkbox", checked: !!l.reverse, onchange: (e) => set((t) => { t.reverse = e.target.checked; }) }), ring ? "Reverse (into the gaps)" : "Reverse (turn the pattern over)"));
     sec.append(el("label", { class: "hint", style: { display: "flex", gap: "6px" } }, el("input", { type: "checkbox", checked: !!l.flip, onchange: (e) => set((t) => { t.flip = e.target.checked; }) }), "Face sinister (contourné)"));
     if (c?.source?.kind === "art") sec.append(el("p", { class: "hint", text: `Artwork: ${c.source.file}, ${c.source.author}.` }));
+    else if (c?.source?.kind === "heraldicon") sec.append(el("p", { class: "hint" }, "Artwork: ", el("a", { href: c.source.descUrl, target: "_blank", rel: "noopener" }, c.source.file), ` by ${c.source.author}, ${c.source.license}.`));
     else if (c?.source?.kind === "commons") sec.append(el("p", { class: "hint", html: `Artwork: <a href="${c.source.descUrl}" target="_blank" rel="noopener">${c.source.file}</a> by ${c.source.author}, ${c.source.license}` }));
     else sec.append(el("p", { class: "hint", text: "Original drawing for this project (MIT)." }));
   }

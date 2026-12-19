@@ -61,6 +61,21 @@ builds don't depend on Wikimedia. Until then the picker shows how many Commons c
 The curation was done from file names and categories without seeing the images, so give the results a
 visual pass (see `docs/ASSESSMENT.md`, section A.6).
 
+## Heraldicon artwork
+
+165 more charges come from [Heraldicon](https://heraldicon.org/charges/), picked from its most-favourited
+public charges with a free licence (CC BY, CC BY-SA or public domain). The list is in
+`tools/heraldicon-sources.json`. Heraldicon tags every colour in a charge (primary, outline, armed and
+so on), so the script maps colours from those tags instead of guessing:
+
+```bash
+npm run assets:heraldicon && npm run assets:credits
+```
+
+It writes `public/charges/heraldicon/*.svg`, `src/data/heraldicon-manifest.json` and each charge's
+licence, uploader and original source in `tools/heraldicon-meta.json`, and skips any charge whose
+licence is no longer free.
+
 Licences: 85 public domain or CC0, 4 CC BY, 65 CC BY-SA (several dual-licensed with GFDL). Credits
 travel with exports: SVG metadata, the flag-sheet ZIP, and the Credits dialog. See `CREDITS.md`.
 
@@ -84,6 +99,6 @@ docs/         assessment of authenticity and workflow options
 
 ## Licence
 
-Code and original artwork: MIT (`LICENSE`). Wikimedia Commons charges keep their own licences
+Code and original artwork: MIT (`LICENSE`). Wikimedia Commons and Heraldicon charges keep their own licences
 (`CREDITS.md`). The interface is inspired by [Iron Kings Flags](https://ironkings.co/flags/); no code
 or artwork is shared with it.
