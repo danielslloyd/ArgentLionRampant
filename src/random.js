@@ -173,7 +173,7 @@ function heraldic(R, mode, region, opts) {
     }
   }
 
-  // additions: chief, bordure, canton, label
+  // additions: chief, bordure, canton, gyron, label
   const plain = doc.field.type === "plain";
   if (plain && R.chance(0.16) && !doc.layers.some((l) => l.type === "chief")) {
     const ct = pig(opposite(R, fieldT, regionTins));
@@ -187,6 +187,8 @@ function heraldic(R, mode, region, opts) {
     doc.layers.push(ordinaryLayer("bordure", R.chance(0.3) ? "ermine" : pig(opposite(R, fieldT, regionTins)), { line: R.weighted([["straight", 6], ["engrailed", 4], ["indented", 1], ["embattled", 0.5]]) }));
   } else if (plain && R.chance(0.04)) {
     doc.layers.push(ordinaryLayer("canton", R.chance(0.4) ? "ermine" : pig(opposite(R, fieldT, regionTins))));
+  } else if (plain && mode === "strict" && R.chance(0.02)) {
+    doc.layers.push(ordinaryLayer("gyron", pig(opposite(R, fieldT, regionTins))));
   }
   if (mode === "strict" && R.chance(0.04)) doc.layers.push(ordinaryLayer("label", pig(opposite(R, fieldT, regionTins)), { count: 3 }));
   doc.rendition = R.chance(0.25) ? "medieval" : "vivid";

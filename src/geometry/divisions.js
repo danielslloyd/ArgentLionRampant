@@ -137,9 +137,12 @@ export function divisionParts(div, ctx) {
       const n = count % 2 ? count + 1 : count;
       const parts = [];
       const far = 3 * Math.max(W, H);
-      for (let i = 0; i < n; i += 2) {
-        const a0 = -Math.PI / 2 + (i * 2 * Math.PI) / n - Math.PI / n;
-        const a1 = a0 + (2 * Math.PI) / n;
+      // Lines run from the fess point through the pale line upward and round towards dexter;
+      // the first tincture takes the gyron beside the top of the pale on the dexter side.
+      const s = (2 * Math.PI) / n;
+      for (let i = 1; i < n; i += 2) {
+        const a1 = -Math.PI / 2 - i * s;
+        const a0 = a1 - s;
         const p = [fx, fy];
         parts.push({ reg: region([p, [fx + Math.cos(a0) * far, fy + Math.sin(a0) * far], [fx + Math.cos(a1) * far, fy + Math.sin(a1) * far]], false), slot: 1, line: "straight" });
       }

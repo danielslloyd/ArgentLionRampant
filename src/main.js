@@ -464,7 +464,7 @@ function addOrdinary(type) {
   change((d) => {
     // frame ordinaries sit above the principal ordinary; others go below charges
     const firstCharge = d.layers.findIndex((x) => x.kind === "charge");
-    if (["chief", "bordure", "canton", "label", "quarter"].includes(type) || firstCharge < 0) d.layers.push(l);
+    if (["chief", "bordure", "canton", "label", "quarter", "gyron"].includes(type) || firstCharge < 0) d.layers.push(l);
     else d.layers.splice(firstCharge, 0, l);
   });
   selectLayer(l.id);
@@ -473,7 +473,7 @@ function addOrdinary(type) {
 function addChargeLayer(id) {
   const c = getCharge(id);
   const sel = doc().layers.find((l) => l.id === state.selected);
-  const placement = sel?.kind === "ordinary" && ["chief", "fess", "pale", "bend", "chevron", "cross", "saltire", "canton", "bordure", "hoist-triangle", "pile", "base", "quarter"].includes(sel.type) ? "on:" + sel.id : "field";
+  const placement = sel?.kind === "ordinary" && ["chief", "fess", "pale", "bend", "chevron", "cross", "saltire", "canton", "bordure", "hoist-triangle", "pile", "base", "quarter", "gyron"].includes(sel.type) ? "on:" + sel.id : "field";
   let t = contrasting();
   if (placement !== "field") t = ["or", "argent"].includes(sel.tincture) ? "gules" : sel.tincture?.startsWith?.("#") ? "#ffffff" : "argent";
   const l = chargeLayer(id, t, { placement, count: placement !== "field" && ["chief", "fess", "bend", "chevron"].includes(sel?.type) ? 3 : 1 });
@@ -500,7 +500,7 @@ function renderInspector() {
     if (d.outline) sec.append(outlineRow(l, d, set, row, "o"));
     if (ORDINARIES[l.type]?.count) sec.append(row(l.type === "label" ? "Points" : "Number", el("input", { id: "o-count", type: "number", min: 1, max: 7, value: l.count || ORDINARIES[l.type].count, onchange: (e) => set((t) => { t.count = Math.max(1, Math.min(7, +e.target.value)); }) }), "o-count"));
     if (l.type === "nordic-cross" || (l.type === "cross" && !geometryContext(d).shield)) sec.append(row("Crossing", el("input", { id: "o-off", type: "range", min: 0.2, max: 0.6, step: 0.005, value: l.offsetX ?? (l.type === "nordic-cross" ? 0.375 : 0.5), oninput: (e) => set((t) => { t.offsetX = +e.target.value; }, { kind: "canvas", mergeKey: "ooff" + l.id }) }), "o-off"));
-    if (["canton", "quarter", "stripe"].includes(l.type)) sec.append(el("label", { class: "hint", style: { display: "flex", gap: "6px" } }, el("input", { type: "checkbox", checked: !!l.sinister, onchange: (e) => set((t) => { t.sinister = e.target.checked; }) }), l.type === "stripe" ? "Run the other way (sinister)" : "Sinister side (fly)"));
+    if (["canton", "quarter", "gyron", "stripe"].includes(l.type)) sec.append(el("label", { class: "hint", style: { display: "flex", gap: "6px" } }, el("input", { type: "checkbox", checked: !!l.sinister, onchange: (e) => set((t) => { t.sinister = e.target.checked; }) }), l.type === "stripe" ? "Run the other way (sinister)" : "Sinister side (fly)"));
     const fim = !!l.fimbriation?.tincture;
     sec.append(el("label", { class: "hint", style: { display: "flex", gap: "6px" } }, el("input", { type: "checkbox", checked: fim, onchange: (e) => set((t) => { t.fimbriation = e.target.checked ? { tincture: d.mode === "modern" || d.mode === "whimsy" ? "#ffffff" : "argent", width: 0.035 } : null; }) }), "Fimbriated (narrow edging)"));
     if (fim) sec.append(row("Edging", tincturePicker({ value: l.fimbriation.tincture, mode: d.mode, rendition: d.rendition, compact: true, onPick: (v, cont) => set((t) => { t.fimbriation.tincture = v; }, { kind: cont === "live" ? "canvas" : "all", mergeKey: cont ? "ft" + l.id : null }) })));
