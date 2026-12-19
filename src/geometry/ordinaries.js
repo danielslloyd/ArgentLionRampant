@@ -23,6 +23,7 @@ export const ORDINARIES = {
   orle: { label: "Orle", blazon: "orle", size: 0.05 },
   canton: { label: "Canton", blazon: "canton", size: 1 },
   quarter: { label: "Quarter", blazon: "quarter", size: 1 },
+  gyron: { label: "Gyron", blazon: "gyron", size: 1 },
   flaunches: { label: "Flaunches", blazon: "flaunches", size: 0.22, plural: true },
   label: { label: "Label", blazon: "label", size: 0.07, count: 3 },
   bars: { label: "Bars", blazon: "bar", plural: "bars", size: 0.1, count: 2 },
@@ -314,9 +315,21 @@ export function ordinaryGeometry(o, ctx) {
       const w = ctx.shield ? W * (quarter ? 0.5 : 0.36) * k : W * (quarter ? 0.5 : 0.4) * k;
       const h = ctx.shield ? (quarter ? fy : W * 0.36 * k) : H * (quarter ? 0.5 : 0.5) * k;
       const x = sinister ? W - w : -P;
-      out.parts.push(rect(x, -P, w + P, h + P, sinister ? [false, false, false, true] : [false, true, true, false]));
+      out.parts.push(rect(x, -P, w + P, h + P, sinister ? [false, false, true, true] : [false, true, true, false]));
       out.on = { box: { x: sinister ? W - w : 0, y: 0, w, h }, flow: "pyramid" };
       out.avoid = { x: sinister ? W - w : 0, y: 0, w, h };
+      break;
+    }
+    case "gyron": {
+      // The lower half of the dexter chief quarter, cut by a line from the fess point to the corner.
+      const sinister = !!o.sinister;
+      const ex = sinister ? W + P : -P;
+      const dx = sinister ? W + P - fx : fx + P;
+      const corner = [ex, fy - dx];
+      out.parts.push(region(sinister ? [[fx, fy], corner, [ex, fy]] : [[fx, fy], [ex, fy], corner], [true, false, true]));
+      const cx = (fx + 2 * ex) / 3, cy = fy - dx / 3, s = dx * 0.34;
+      out.on = { box: { x: cx - s / 2, y: cy - s / 2, w: s, h: s }, flow: "pyramid" };
+      out.avoid = { x: sinister ? fx : 0, y: Math.max(0, fy - dx), w: Math.abs(fx - ex), h: Math.min(fy, dx) };
       break;
     }
     case "flaunches": {

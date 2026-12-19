@@ -148,7 +148,7 @@ function ordinaryBlazon(o, mode) {
   if (["bars", "pallets", "bendlets", "chevronels"].includes(o.type)) noun = n === 1 ? def.blazon : `${NUM[n]} ${def.plural}`;
   if (o.type === "label") noun = `label of ${NUM[n] === "a" ? "one" : NUM[n]} points`;
   if (o.type === "flaunches") noun = "flaunches";
-  if (o.type === "canton" && o.sinister) noun = "canton sinister";
+  if (["canton", "gyron"].includes(o.type) && o.sinister) noun = o.type + " sinister";
   const lw = lineWord(o.line);
   const art = ["bars", "pallets", "bendlets", "chevronels"].includes(o.type) && n > 1 ? "" : o.type === "flaunches" ? "" : article(noun);
   let s = [art, noun, lw, T(o.tincture, mode, o.id + ":tincture")].filter(Boolean).join(" ");
@@ -182,7 +182,7 @@ function blazonTagged(doc) {
   const layers = doc.layers.filter((l) => !l.hidden);
   const semy = layers.find((l) => l.kind === "charge" && l.arrangement === "semy" && (!l.placement || l.placement === "field"));
   const ords = layers.filter((l) => l.kind === "ordinary");
-  const principal = ords.find((o) => !FRAME_ORDINARIES.has(o.type) && !["canton", "quarter", "label"].includes(o.type));
+  const principal = ords.find((o) => !FRAME_ORDINARIES.has(o.type) && !["canton", "quarter", "gyron", "label"].includes(o.type));
   const secondary = ords.filter((o) => o !== principal);
   const chargesOn = (o) => layers.filter((l) => l.kind === "charge" && l.placement === "on:" + o.id);
   const fieldCharges = layers.filter((l) => l.kind === "charge" && l !== semy && (!l.placement || l.placement === "field" || !ords.some((o) => l.placement === "on:" + o.id)));

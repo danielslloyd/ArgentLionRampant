@@ -4,7 +4,7 @@ import { STRICT_CORE, STRICT_RARE, STRICT_FURS, PIGMENTS, FLAG_COLOURS, WHIMSY_C
 import { FLAG_SHAPES, SHIELD_SHAPES } from "./geometry/shapes.js";
 
 const HERALDIC_DIVISIONS = ["plain", "per-pale", "per-fess", "per-bend", "per-bend-sinister", "per-chevron", "per-saltire", "quarterly", "per-pall", "tierced-pale", "tierced-fess", "paly", "barry", "bendy", "bendy-sinister", "chevronny", "gyronny", "chequy", "lozengy"];
-const HERALDIC_ORDINARIES = ["chief", "base", "pale", "fess", "bend", "bend-sinister", "chevron", "cross", "saltire", "pall", "pile", "bordure", "orle", "canton", "quarter", "flaunches", "label", "bars", "pallets", "bendlets", "chevronels"];
+const HERALDIC_ORDINARIES = ["chief", "base", "pale", "fess", "bend", "bend-sinister", "chevron", "cross", "saltire", "pall", "pile", "bordure", "orle", "canton", "quarter", "gyron", "flaunches", "label", "bars", "pallets", "bendlets", "chevronels"];
 const HERALDIC_LINES = ["straight", "wavy", "indented", "dancetty", "embattled", "engrailed", "invected", "nebuly", "raguly", "dovetailed"];
 
 export const MODES = {
