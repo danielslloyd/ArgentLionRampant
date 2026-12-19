@@ -273,6 +273,7 @@ function renderStageTools() {
   ].filter(Boolean));
 }
 
+let drag = null; // the charge being dragged on the canvas, if any
 let renderToken = 0;
 const warnedFallback = new Set();
 function renderCanvas() {
@@ -281,7 +282,7 @@ function renderCanvas() {
   svgHost.innerHTML = svg;
   const token = ++renderToken;
   const ids = d.layers.map((l) => l.charge).filter(Boolean);
-  ensureLoaded(ids).then(() => { if (token === renderToken && ids.some((id) => isTemplated(getCharge(id)))) svgHost.innerHTML = renderDoc(doc(), { interactive: true, selected: state.selected, idPrefix: "ed" }); });
+  ensureLoaded(ids).then(() => { if (token === renderToken && ids.some((id) => isTemplated(getCharge(id)))) { svgHost.innerHTML = renderDoc(doc(), { interactive: true, selected: state.selected, idPrefix: "ed" }); if (drag) drawGuides(); } });
   const view = viewFor(d);
   const isCloth = view.startsWith("cloth:");
   svgHost.style.display = isCloth ? "none" : "contents";
@@ -292,6 +293,7 @@ function renderCanvas() {
     cloth.show(view.slice(6), renderDoc(d, { idPrefix: "cl", width: 1400 }), 1400, h, hangFor(d))
       .then(() => { if (cloth.fallback && !warnedFallback.has(state.view)) warnedFallback.add(state.view), toast(`This browser can't draw that view, so it is shown with ${cloth.fallback === "2d" ? "the 2D renderer" : "WebGL"}.`); });
   } else cloth.hide();
+  if (drag) drawGuides();
   renderBlazon();
 }
 
@@ -357,8 +359,10 @@ function closeColourPops() {
 document.addEventListener("click", closeColourPops);
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeColourPops(); });
 
-// selection and dragging on the canvas
-let drag = null;
+// selection and dragging on the canvas, PowerPoint style: plain drag moves one charge and snaps
+// it to the centre lines, the fess point and the other charges; Shift keeps it on a horizontal or
+// vertical line; Ctrl (Cmd on a Mac) drags off a copy; Alt moves it without snapping.
+const SNAP_PX = 7;
 canvasWrap.addEventListener("pointerdown", (e) => {
   const g = e.target.closest("[data-layer]");
   if (!g) { if (e.target === canvasWrap || e.target.closest("svg")) selectLayer(null); return; }
@@ -367,34 +371,113 @@ canvasWrap.addEventListener("pointerdown", (e) => {
   if (state.selected !== id) selectLayer(id);
   const layer = doc().layers.find((l) => l.id === id);
   if (!layer || layer.kind !== "charge" || !idxEl) return;
+  if (e.altKey) e.preventDefault(); // keep Alt from opening the browser's menu bar
   const svg = svgHost.querySelector("svg");
-  const pt = toSvg(svg, e);
-  drag = { id, index: +idxEl.getAttribute("data-index"), start: pt, moved: false, pointer: e.pointerId };
+  const index = +idxEl.getAttribute("data-index");
+  const slot = (layout(doc()).charges[id] || [])[index];
+  if (!slot) return;
+  drag = { id, index, start: toSvg(svg, e), origin: { x: slot.x, y: slot.y }, moved: false, copied: false, last: e, guides: [] };
   canvasWrap.setPointerCapture(e.pointerId);
 });
-canvasWrap.addEventListener("pointermove", (e) => {
-  if (!drag) return;
+
+// the lines a dragged charge snaps to: x and y values in the design's coordinates
+function snapTargets(d, skipId, skipIndex) {
+  const L = layout(d), { W, H, fx } = geometryContext(d);
+  const xs = [{ v: W / 2 }], ys = [{ v: L.ctx?.fy ?? H / 2 }, { v: H / 2 }];
+  if (fx != null && Math.abs(fx - W / 2) > 0.5) xs.push({ v: fx });
+  for (const [cid, slots] of Object.entries(L.charges || {})) {
+    slots.forEach((p, i) => {
+      if (cid === skipId && i === skipIndex) return;
+      xs.push({ v: p.x }, { v: W - p.x }); // in line with it, or its mirror across the pale line
+      ys.push({ v: p.y });
+    });
+  }
+  return { xs, ys, W, H };
+}
+
+function nearest(v, list, tol) {
+  let best = null;
+  for (const t of list) { const dd = Math.abs(t.v - v); if (dd <= tol && (!best || dd < best.d)) best = { v: t.v, d: dd }; }
+  return best;
+}
+
+function dragTo(e) {
   const svg = svgHost.querySelector("svg");
+  if (!svg) return;
   const pt = toSvg(svg, e);
-  const dx = pt.x - drag.start.x, dy = pt.y - drag.start.y;
+  let dx = pt.x - drag.start.x, dy = pt.y - drag.start.y;
   if (!drag.moved && Math.hypot(dx, dy) < 4) return;
+  if (e.shiftKey) { if (Math.abs(dx) >= Math.abs(dy)) dy = 0; else dx = 0; }
+  let x = drag.origin.x + dx, y = drag.origin.y + dy;
+  const guides = [];
+  if (!e.altKey) {
+    const tol = SNAP_PX / (svg.getScreenCTM()?.a || 1);
+    const t = snapTargets(doc(), drag.id, drag.index);
+    // with Shift held only the free axis snaps, so the charge stays on its line
+    const sx = e.shiftKey && dx === 0 ? null : nearest(x, t.xs, tol);
+    const sy = e.shiftKey && dy === 0 ? null : nearest(y, t.ys, tol);
+    if (sx) { x = sx.v; guides.push({ x1: x, y1: 0, x2: x, y2: t.H }); }
+    if (sy) { y = sy.v; guides.push({ x1: 0, y1: y, x2: t.W, y2: y }); }
+  }
   canvasWrap.classList.add("dragging");
+  canvasWrap.classList.toggle("copying", drag.copied || ((e.ctrlKey || e.metaKey) && !drag.moved));
   const ctx = geometryContext(doc());
   change((d) => {
-    const l = d.layers.find((x) => x.id === drag.id);
+    const l = d.layers.find((o) => o.id === drag.id);
     if (!l) return;
     if (l.arrangement !== "free") {
       const slots = layout(d).charges[l.id] || [];
       l.positions = slots.map((p) => ({ x: p.x / ctx.W, y: p.y / ctx.H, s: p.s / ctx.ref / (l.size || 1), r: facingRotation(l.facing, p), ...(p.f ? { f: true } : {}) }));
       l.arrangement = "free";
     }
+    // Ctrl on the first move: leave this charge where it was and drag a copy of it
+    if (!drag.moved && (e.ctrlKey || e.metaKey) && (l.count || 1) < 24) {
+      l.positions = l.positions.slice(0, l.count || 1);
+      const src = l.positions[drag.index];
+      if (src) { l.positions.push({ ...src }); l.count = l.positions.length; drag.index = l.positions.length - 1; drag.copied = true; }
+    }
     const p = l.positions[drag.index];
-    if (p) { p.x += dx / ctx.W; p.y += dy / ctx.H; }
+    if (p) { p.x = x / ctx.W; p.y = y / ctx.H; }
   }, { kind: "canvas", mergeKey: "drag" + drag.id });
-  drag.start = pt;
   drag.moved = true;
-});
-const endDrag = () => { if (drag?.moved) renderPanels(); drag = null; canvasWrap.classList.remove("dragging"); };
+  drag.guides = guides;
+  drawGuides();
+}
+
+function drawGuides() {
+  const svg = svgHost.querySelector("svg");
+  svg?.querySelector(".snap-guides")?.remove();
+  if (!svg || !drag?.guides?.length) return;
+  const NS = "http://www.w3.org/2000/svg";
+  const g = document.createElementNS(NS, "g");
+  g.setAttribute("class", "snap-guides");
+  g.setAttribute("pointer-events", "none");
+  for (const s of drag.guides) {
+    const line = document.createElementNS(NS, "line");
+    for (const k of ["x1", "y1", "x2", "y2"]) line.setAttribute(k, s[k]);
+    line.setAttribute("vector-effect", "non-scaling-stroke");
+    g.append(line);
+  }
+  svg.append(g);
+}
+
+canvasWrap.addEventListener("pointermove", (e) => { if (drag) { drag.last = e; dragTo(e); } });
+// pressing or letting go of Shift or Alt mid-drag takes effect without moving the mouse
+const modKey = (e) => {
+  if (!drag?.moved || !["Shift", "Alt"].includes(e.key)) return;
+  e.preventDefault();
+  const l = drag.last;
+  dragTo({ clientX: l.clientX, clientY: l.clientY, shiftKey: e.shiftKey, altKey: e.altKey, ctrlKey: false, metaKey: false });
+};
+document.addEventListener("keydown", modKey);
+document.addEventListener("keyup", modKey);
+const endDrag = () => {
+  const moved = drag?.moved;
+  drag = null;
+  canvasWrap.classList.remove("dragging", "copying");
+  svgHost.querySelector(".snap-guides")?.remove();
+  if (moved) renderPanels();
+};
 canvasWrap.addEventListener("pointerup", endDrag);
 canvasWrap.addEventListener("pointercancel", endDrag);
 function toSvg(svg, e) {
@@ -486,7 +569,7 @@ function addChargeLayer(id) {
 function renderInspector() {
   const d = doc();
   const l = d.layers.find((x) => x.id === state.selected);
-  if (!l) { inspectorBox.replaceChildren(el("section", { class: "section" }, el("h2", {}, "Inspector"), el("p", { class: "hint", text: "Select a layer here or on the design to edit it. Drag a charge on the design to place it freely." }))); return; }
+  if (!l) { inspectorBox.replaceChildren(el("section", { class: "section" }, el("h2", {}, "Inspector"), el("p", { class: "hint", text: "Select a layer here or on the design to edit it. Drag a charge on the design to place it freely: it snaps to the centre lines and the other charges. Shift keeps it level or upright, Ctrl drags off a copy, Alt turns snapping off." }))); return; }
   const m = modeDef();
   const set = (fn, opts) => change((x) => { const t = x.layers.find((y) => y.id === l.id); if (t) fn(t, x); }, opts);
   const sec = el("section", { class: "section" }, el("h2", {}, layerTitle(l), el("button", { class: "btn small danger", onclick: () => { change((x) => { x.layers = x.layers.filter((y) => y.id !== l.id && y.placement !== "on:" + l.id); }); selectLayer(null); } }, "Delete")));
