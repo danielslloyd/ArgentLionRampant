@@ -182,8 +182,136 @@ function orlePoints(n, ctx, inset, reverse = false) {
  * ctx: { W, H, fx, fy, ref, shape (for shields), field, ordinaryGeo (map id -> geometry), principal }
  */
 export function arrangeGroup(group, ctx) {
-  const slots = baseArrange(group, ctx);
-  return formationApplies(group) ? formation(slots, group, ctx) : slots;
+  let slots = baseArrange(group, ctx);
+  if (formationApplies(group)) slots = formation(slots, group, ctx);
+  return keepInside(slots, group, ctx);
+}
+
+// ---- keeping charges inside the shape ----
+// Each charge is treated as the disc its box fits in, a little trimmed (art rarely reaches the
+// corners), and must sit inside the outline, clear of any bordure and inside the field box (so
+// below a chief). When a charge sticks out, a set laid along a line (on a cross, a chevron, a bend,
+// or in one of the "in ..." arrangements) is drawn in towards its anchor; when drawing in would make
+// the charges touch, or the set has no anchor, the whole group shrinks instead (charges of one group
+// keep one size).
+const DISC = 0.92 / 2;
+const COMPRESS = new Set(["in-pale", "in-fess", "in-bend", "in-bend-sinister", "in-chevron", "in-saltire", "in-cross", "in-annulo"]);
+
+function pointInPolygon(poly, x, y) {
+  let c = false;
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+    const [ax, ay] = poly[i], [bx, by] = poly[j];
+    if ((ay > y) !== (by > y) && x < ((bx - ax) * (y - ay)) / (by - ay) + ax) c = !c;
+  }
+  return c;
+}
+
+// The room (radius) a charge centred at (x, y) has: its distance to the nearest edge, negative
+// outside.
+function roomFn(ctx, region) {
+  const { poly, box } = region;
+  return (x, y) => {
+    let m = box ? Math.min(x - box.x, box.x + box.w - x, y - box.y, box.y + box.h - y) : Infinity;
+    if (!poly) return m;
+    let d = Infinity;
+    for (let i = 0, n = poly.length; i < n; i++) {
+      const [ax, ay] = poly[i], [bx, by] = poly[(i + 1) % n];
+      const vx = bx - ax, vy = by - ay, l2 = vx * vx + vy * vy || 1;
+      const t = Math.max(0, Math.min(1, ((x - ax) * vx + (y - ay) * vy) / l2));
+      d = Math.min(d, Math.hypot(ax + vx * t - x, ay + vy * t - y));
+    }
+    return Math.min(m, pointInPolygon(poly, x, y) ? d : -d);
+  };
+}
+
+// Every few points of a dense outline: plenty for measuring room, and quick enough to run while a
+// layer is dragged.
+const coarseCache = new WeakMap();
+function coarse(poly) {
+  if (!poly || poly.length <= 160) return poly;
+  if (!coarseCache.has(poly)) {
+    // keep a point once it is a step from the last one kept, and both ends of any long edge (the
+    // corners between straight sides)
+    let L = 0;
+    for (let i = 0; i < poly.length; i++) { const a = poly[i], b = poly[(i + 1) % poly.length]; L += Math.hypot(b[0] - a[0], b[1] - a[1]); }
+    const step = L / 160;
+    const out = [poly[0]];
+    for (let i = 1; i < poly.length; i++) {
+      const a = out[out.length - 1], p = poly[i], q = poly[(i + 1) % poly.length];
+      if (Math.hypot(p[0] - a[0], p[1] - a[1]) >= step || Math.hypot(q[0] - p[0], q[1] - p[1]) >= step) out.push(p);
+    }
+    coarseCache.set(poly, out);
+  }
+  return coarseCache.get(poly);
+}
+
+function keepInside(slots, group, ctx) {
+  const arr = group.arrangement || "auto";
+  if (!slots.length || arr === "semy" || (arr === "free" && group.positions?.length)) return slots;
+  const onId = group.placement?.startsWith("on:") ? group.placement.slice(3) : null;
+  const g = onId ? ctx.ordinaryGeo?.[onId] : null;
+  // charges round a bordure or an orle are already fitted to it
+  if (g?.on?.flow === "orle") return slots;
+  const { W, H } = ctx;
+  const outline = ctx.shape ? outlinePolygon(ctx.shape, W, H, ctx.shapeOpt) : [[0, 0], [W, 0], [W, H], [0, H]];
+  // charges on a chief or base sit outside the field box; everything else keeps to it
+  const onFrame = !!g?.frame;
+  const inset = onFrame ? 0 : ctx.frameInset || 0;
+  const poly = inset > 0 ? insetPolygons(outline, inset, W)[0] : outline;
+  const field = ctx.field;
+  const box = !onFrame && field ? field : null;
+  const room = roomFn(ctx, { poly: coarse(poly), box });
+  const fits = (pts, s) => pts.every((p) => room(p.x, p.y) >= s * DISC - 0.5);
+
+  let s = Math.max(...slots.map((p) => p.s));
+  const sameSize = slots.every((p) => Math.abs(p.s - s) < 1e-6);
+  if (fits(slots, s) || !(s > 0)) return slots;
+
+  // where a set is drawn in towards
+  let anchor = null;
+  if (onId && g?.on) {
+    const on = g.on;
+    if (on.cross) anchor = on.cross.c;
+    else if (on.chevron) anchor = on.chevron.apex;
+    else if (on.line) anchor = on.line.p;
+    else if (on.box) anchor = [on.box.x + on.box.w / 2, on.box.y + on.box.h / 2];
+  } else if (COMPRESS.has(arr)) {
+    anchor = [slots.reduce((t, p) => t + p.x, 0) / slots.length, slots.reduce((t, p) => t + p.y, 0) / slots.length];
+  }
+  let minPair = Infinity;
+  for (let i = 0; i < slots.length; i++) for (let j = i + 1; j < slots.length; j++) minPair = Math.min(minPair, Math.hypot(slots[i].x - slots[j].x, slots[i].y - slots[j].y));
+  const at = (f) => slots.map((p) => ({ ...p, x: anchor[0] + (p.x - anchor[0]) * f, y: anchor[1] + (p.y - anchor[1]) * f }));
+  const sized = (pts, k) => pts.map((p) => ({ ...p, s: sameSize ? k : Math.min(p.s, k) }));
+
+  // never below a third of the size asked for: a charge with no room at all (its zone squeezed
+  // out by a wide ordinary) is left as it was rather than shrinking the whole group to nothing
+  const floor = s / 3;
+  if (!anchor) {
+    const need = slots.map((p) => (room(p.x, p.y) + 0.5) / DISC).filter((k) => k >= floor);
+    const k = need.length ? Math.min(s, ...need) : s;
+    // a charge left without room (in a flag's notch, say) is nudged towards the middle until it fits
+    const c = [ctx.fx ?? W / 2, ctx.fy ?? H / 2];
+    return sized(slots.map((p) => {
+      if (room(p.x, p.y) >= k * DISC - 0.5) return p;
+      for (let t = 0.04; t <= 1; t += 0.04) {
+        const x = p.x + (c[0] - p.x) * t, y = p.y + (c[1] - p.y) * t;
+        if (room(x, y) >= k * DISC - 0.5) return { ...p, x, y };
+      }
+      return p;
+    }), k);
+  }
+  for (let k = s; k > floor; k *= 0.95) {
+    // the least drawing-in that fits, without the charges coming closer than they are wide
+    const fMin = Math.min(1, (k * 1.02) / minPair);
+    if (!fits(at(fMin), k)) continue;
+    let lo = fMin, hi = 1;
+    for (let b = 0; b < 18; b++) {
+      const mid = (lo + hi) / 2;
+      if (fits(at(mid), k)) lo = mid; else hi = mid;
+    }
+    return sized(at(lo), k);
+  }
+  return sized(at(Math.min(1, (floor * 1.02) / minPair)), floor);
 }
 
 // Charges on the field in a set arrangement can be spread out or drawn in, turned about their

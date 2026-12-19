@@ -13,14 +13,22 @@ const slotsOf = (extra) => {
 describe("charge formations", () => {
   it("spacing scales distances from the centre and turning keeps them", () => {
     const base = slotsOf({}).slots;
-    const wide = slotsOf({ spread: 2 }).slots;
+    const wide = slotsOf({ spread: 1.25 }).slots;
     const turned = slotsOf({ turn: 90 }).slots;
     const gap = (s) => Math.hypot(s[0].x - s[1].x, s[0].y - s[1].y);
-    expect(gap(wide)).toBeCloseTo(gap(base) * 2, 3);
+    expect(gap(wide)).toBeCloseTo(gap(base) * 1.25, 3);
     expect(gap(turned)).toBeCloseTo(gap(base), 3);
     // a pair top and bottom, turned a quarter, sits side by side
     expect(Math.abs(base[0].y - base[1].y)).toBeGreaterThan(1);
     expect(turned[0].y).toBeCloseTo(turned[1].y, 3);
+  });
+
+  it("spreading a set past the edge draws it back inside", () => {
+    const base = slotsOf({}).slots;
+    const wide = slotsOf({ spread: 3 }).slots;
+    const gap = (s) => Math.hypot(s[0].x - s[1].x, s[0].y - s[1].y);
+    expect(gap(wide)).toBeGreaterThan(gap(base));
+    expect(gap(wide)).toBeLessThan(gap(base) * 3);
   });
 
   it("pairs face each other or turn their backs", () => {
