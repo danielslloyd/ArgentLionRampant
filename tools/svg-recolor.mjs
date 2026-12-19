@@ -4,6 +4,8 @@
 //   __SHADE__  darker neutrals used for shading (rendered as main mixed with ink)
 //   __SECOND__ the detail tincture (armed and langued, crowned, etc.) when the charge has one
 //   __INK__    outlines and black detail lines
+// opts.roles (hex -> placeholder, "none" or "keep") replaces the colour guessing for sources that
+// say what each colour is, such as Heraldicon. Colours it does not list are kept as they are.
 // IDs are prefixed with __P__ so several copies can live in one document.
 import { optimize } from "svgo";
 
@@ -33,7 +35,7 @@ export function processSvg(raw, opts = {}) {
     multipass: true,
     floatPrecision: 2,
     plugins: [
-      { name: "preset-default", params: { overrides: { removeViewBox: false, cleanupIds: false, inlineStyles: { onlyMatchedOnce: false } } } },
+      { name: "preset-default", params: { overrides: { removeViewBox: false, cleanupIds: false, inlineStyles: { onlyMatchedOnce: false }, ...(opts.roles ? { convertColors: { shortname: false } } : {}) } } },
       "convertStyleToAttrs",
       "removeDimensions",
       "removeScriptElement",
@@ -69,7 +71,12 @@ export function processSvg(raw, opts = {}) {
   const mainNeutral = main ? sat(main) < 0.12 : true;
   const map = new Map();
   let hasSecond = false;
-  for (const [h, w] of ranked) {
+  if (opts.roles) {
+    for (const [c, role] of Object.entries(opts.roles)) { const h = hex(c); if (h) map.set(h, role); }
+    for (const [h] of ranked) if (!map.has(h)) map.set(h, "keep");
+    hasSecond = [...usage.keys()].some((h) => map.get(h) === "__SECOND__");
+  }
+  for (const [h, w] of opts.roles ? [] : ranked) {
     if (isInk(h)) map.set(h, "__INK__");
     else if (h === main) map.set(h, "__MAIN__");
     else if (sat(h) < 0.12 && mainNeutral && lum(h) < lum(main)) map.set(h, "__SHADE__");
@@ -81,7 +88,8 @@ export function processSvg(raw, opts = {}) {
   svg = svg.replace(/\s(fill|stroke|stop-color)="([^"]+)"/g, (all, attr, val) => {
     const h = hex(val);
     if (!h || h === "none") return all;
-    return ` ${attr}="${map.get(h) || "__MAIN__"}"`;
+    const to = map.get(h) || (opts.roles ? "keep" : "__MAIN__");
+    return to === "keep" ? ` ${attr}="${h}"` : ` ${attr}="${to}"`;
   });
   // gradients become flat main colour
   svg = svg.replace(/="url\(#[^)]*\)"/g, '="__MAIN__"');

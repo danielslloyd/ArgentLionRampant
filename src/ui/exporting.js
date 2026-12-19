@@ -20,9 +20,10 @@ export function creditsFor(doc) {
 export function creditText(doc) {
   const cr = creditsFor(doc);
   if (!cr.length) return "";
-  const wc = cr.filter((c) => c.kind === "commons"), art = cr.filter((c) => c.kind !== "commons");
+  const wc = cr.filter((c) => c.kind === "commons"), hd = cr.filter((c) => c.kind === "heraldicon"), art = cr.filter((c) => c.kind === "art");
   return [
     wc.length ? "Charges from Wikimedia Commons: " + wc.map((c) => `${c.name} — "${c.file}" by ${c.author}, ${c.license}${c.licenseUrl ? ` (${c.licenseUrl})` : ""}`).join("; ") : "",
+    hd.length ? "Charges from Heraldicon (heraldicon.org): " + hd.map((c) => `${c.name} — "${c.file}" by ${c.author}, ${c.license}${c.licenseUrl ? ` (${c.licenseUrl})` : ""}, ${c.descUrl}`).join("; ") : "",
     art.length ? "Other charge artwork: " + art.map((c) => `${c.name} — ${c.author}`).join("; ") : "",
   ].filter(Boolean).join("\n");
 }

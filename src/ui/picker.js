@@ -29,11 +29,12 @@ export function openChargePicker({ mode, region, tincture = "argent", rendition,
     for (const c of list) {
       if (reg === "any" && c.cat !== lastCat) { grid.append(el("h4", { class: "charge-group-h", text: CATEGORIES[c.cat] || c.cat })); lastCat = c.cat; }
       const tagged = reg !== "any" && (c.regions || []).includes(reg);
-      const credit = c.source?.kind === "commons" ? `${c.source.author || "Wikimedia Commons"} · ${c.source.license}` : c.source?.kind === "art" ? `Artwork ${c.source.author}` : "Original drawing (MIT)";
+      const k = c.source?.kind;
+      const credit = k === "commons" ? `${c.source.author || "Wikimedia Commons"} · ${c.source.license}` : k === "heraldicon" ? `${c.source.author} · ${c.source.license}` : k === "art" ? `Artwork ${c.source.author}` : "Original drawing (MIT)";
       grid.append(el("button", {
         class: "charge-card", type: "button", title: `${c.name}\n${credit}`,
         onclick: () => { onPick(c.id); d.close(); },
-      }, el("span", { class: "src", text: c.source?.kind === "commons" ? "WC" : c.source?.kind === "art" ? "Art" : "" }), el("span", { html: chargePreview(c.id, tincture, null, rendition) }), el("span", { text: c.name + (tagged ? " ●" : "") })));
+      }, el("span", { class: "src", text: k === "commons" ? "WC" : k === "heraldicon" ? "HD" : k === "art" ? "Art" : "" }), el("span", { html: chargePreview(c.id, tincture, null, rendition) }), el("span", { text: c.name + (tagged ? " ●" : "") })));
     }
     if (!list.length) grid.append(el("p", { class: "empty", text: "No charges match. Try another word or category." }));
   }

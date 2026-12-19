@@ -11,6 +11,7 @@
     "preview": "vite preview",
     "test": "vitest run",
     "assets:commons": "node tools/commons-fetch.mjs",
+    "assets:heraldicon": "node tools/heraldicon-fetch.mjs",
     "assets:credits": "node tools/write-credits.mjs"
   },
   "dependencies": {
