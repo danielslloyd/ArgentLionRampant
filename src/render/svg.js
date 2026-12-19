@@ -115,7 +115,7 @@ export function layout(doc) {
   const ctx = geometryContext(doc);
   const ords = doc.layers.filter((l) => l.kind === "ordinary" && !l.hidden);
   const frame = fieldFrame(ords, ctx);
-  const g = { ...ctx, field: frame.field, fy: frame.fy, fyOriginal: ctx.fy };
+  const g = { ...ctx, field: frame.field, fy: frame.fy, fyOriginal: ctx.fy, frameInset: frame.field.x };
   // Charges on the field of a notched or tailed flag keep to its body, clear of the notch, the
   // tails and the bordure that follows them.
   let chargeField = null;

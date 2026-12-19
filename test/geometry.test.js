@@ -51,6 +51,41 @@ describe("geometry", () => {
       }
     }
   });
+  it("charges on a large cross, chevron or saltire stay inside the shield", () => {
+    const inside = (poly, x, y) => {
+      let c = false;
+      for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+        const [ax, ay] = poly[i], [bx, by] = poly[j];
+        if ((ay > y) !== (by > y) && x < ((bx - ax) * (y - ay)) / (by - ay) + ax) c = !c;
+      }
+      return c;
+    };
+    const room = (poly, x, y) => {
+      let m = Infinity;
+      for (let i = 0; i < poly.length; i++) {
+        const [ax, ay] = poly[i], [bx, by] = poly[(i + 1) % poly.length];
+        const vx = bx - ax, vy = by - ay, l2 = vx * vx + vy * vy || 1;
+        const t = Math.max(0, Math.min(1, ((x - ax) * vx + (y - ay) * vy) / l2));
+        m = Math.min(m, Math.hypot(ax + vx * t - x, ay + vy * t - y));
+      }
+      return inside(poly, x, y) ? m : -m;
+    };
+    for (const shape of ["heater", "french", "iberian", "oval"]) {
+      for (const type of ["cross", "saltire", "chevron", "pale", "bend"]) {
+        for (const count of [3, 5]) {
+          const d = createDoc("strict");
+          d.shape = shape;
+          const o = ordinaryLayer(type, "or", { size: 2 });
+          d.layers.push(o, chargeLayer("mullet", "gules", { count, size: 1.6, placement: "on:" + o.id }));
+          const L = layout(d);
+          const poly = outlinePolygon(shape, L.ctx.W, L.ctx.H);
+          for (const p of L.charges[d.layers[1].id]) {
+            expect(room(poly, p.x, p.y), `${shape} ${type} x${count}`).toBeGreaterThanOrEqual(p.s * 0.44);
+          }
+        }
+      }
+    }
+  });
   it("the French shield narrows to its point", () => {
     expect(widthAt("french", 600, 700, 700 * 0.5)).toEqual([0, 600]);
     const [a, b] = widthAt("french", 600, 700, 700 * 0.96);
