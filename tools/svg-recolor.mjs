@@ -31,11 +31,12 @@ function sat(h) { const [r, g, b] = rgb(h); const mx = Math.max(r, g, b), mn = M
 
 export function processSvg(raw, opts = {}) {
   // 1. normalise with SVGO
-  const res = optimize(raw, {
+  // (convertPathData crashes on a few files, such as Commons' Kiwi proper.svg: retry without it)
+  const run = (pathData) => optimize(raw, {
     multipass: true,
     floatPrecision: 2,
     plugins: [
-      { name: "preset-default", params: { overrides: { removeViewBox: false, cleanupIds: false, inlineStyles: { onlyMatchedOnce: false }, ...(opts.roles ? { convertColors: { shortname: false } } : {}) } } },
+      { name: "preset-default", params: { overrides: { removeViewBox: false, cleanupIds: false, inlineStyles: { onlyMatchedOnce: false }, ...(opts.roles ? { convertColors: { shortname: false } } : {}), ...(pathData ? {} : { convertPathData: false }) } } },
       "convertStyleToAttrs",
       "removeDimensions",
       "removeScriptElement",
@@ -43,6 +44,8 @@ export function processSvg(raw, opts = {}) {
       { name: "removeAttrs", params: { attrs: ["data-name", "class", "style:display"] } },
     ],
   });
+  let res;
+  try { res = run(true); } catch { res = run(false); }
   let svg = res.data;
   // drop event handlers and external references outright
   svg = svg.replace(/\son[a-z]+="[^"]*"/gi, "").replace(/<(foreignObject|script|image)\b[\s\S]*?(<\/\1>|\/>)/gi, "");
