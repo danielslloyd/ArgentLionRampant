@@ -67,7 +67,7 @@ export function transitDecode(text) {
   return dec(JSON.parse(text));
 }
 
-async function request(url, init = {}) {
+export async function request(url, init = {}) {
   for (let attempt = 0; attempt < 5; attempt++) {
     const res = await fetch(url, { ...init, headers: { "user-agent": UA, ...(init.headers || {}) } });
     if (res.ok) return res.text();
@@ -83,7 +83,7 @@ async function request(url, init = {}) {
   throw new Error(`Gave up on ${url}`);
 }
 
-async function fetchCharge(id) {
+export async function fetchCharge(id) {
   const body = JSON.stringify(["^ ", "~:call", "~:fetch-charge", "~:data", ["^ ", "~:id", id, "~:version", null]]);
   const text = await request(API, { method: "POST", headers: { "content-type": "application/transit+json", accept: "application/transit+json" }, body });
   const res = text && transitDecode(text);
@@ -101,7 +101,7 @@ function licence(kind, version) {
   const slug = kind === "cc-attribution" ? "by" : "by-sa";
   return { license: `${FREE[kind]} ${v}`, licenseUrl: `https://creativecommons.org/licenses/${slug}/${v}/` };
 }
-function isFree(a) {
+export function isFree(a) {
   if (!FREE[a.license]) return false;
   return a.nature !== "derivative" || !a["source-license"] || !!FREE[a["source-license"]];
 }
