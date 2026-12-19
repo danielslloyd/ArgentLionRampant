@@ -228,44 +228,6 @@
   }
  },
  {
-  "id": "hd-lizard-lion",
-  "name": "Lizard-lion",
-  "blazon": "lizard-lion",
-  "plural": "lizard-lions",
-  "cat": "monster",
-  "modes": [
-   "fantasy",
-   "whimsy"
-  ],
-  "regions": [
-   "*"
-  ],
-  "slots": [
-   "main",
-   "second"
-  ],
-  "vb": [
-   210,
-   297
-  ],
-  "source": {
-   "kind": "heraldicon",
-   "path": "charges/heraldicon/hd-lizard-lion.svg",
-   "file": "Lizard-lion",
-   "author": "vlk2020 on Heraldicon, after Abjiklam (\"Wikipedia\")",
-   "uploader": "vlk2020",
-   "descUrl": "https://heraldicon.org/charges/5j7nN7/1",
-   "license": "CC BY-SA 4.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-   "nature": "derivative",
-   "sourceName": "Wikipedia",
-   "sourceLink": "https://awoiaf.westeros.org/index.php/File:House_Reed.svg",
-   "sourceCreator": "Abjiklam",
-   "sourceCreatorLink": "https://awoiaf.westeros.org/index.php/User:Abjiklam",
-   "sourceLicense": "CC BY-SA 3.0"
-  }
- },
- {
   "id": "hd-sphinx-statant",
   "name": "Sphinx statant guardant",
   "blazon": "sphinx statant guardant, wings addorsed",
@@ -1085,44 +1047,6 @@
   }
  },
  {
-  "id": "hd-rose",
-  "name": "Rose",
-  "blazon": "rose",
-  "plural": "roses",
-  "cat": "plant",
-  "modes": [
-   "strict",
-   "fantasy",
-   "whimsy"
-  ],
-  "regions": [
-   "*"
-  ],
-  "slots": [
-   "main"
-  ],
-  "vb": [
-   184.5,
-   352.23
-  ],
-  "source": {
-   "kind": "heraldicon",
-   "path": "charges/heraldicon/hd-rose.svg",
-   "file": "Rose",
-   "author": "jamestrubb on Heraldicon, after Book of Traceable Heraldic Art (\"Book of Traceable Heraldic Art\")",
-   "uploader": "jamestrubb",
-   "descUrl": "https://heraldicon.org/charges/nFe1hs/1",
-   "license": "CC BY-SA 4.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-   "nature": "derivative",
-   "sourceName": "Book of Traceable Heraldic Art",
-   "sourceLink": "http://heraldicart.org/rose/",
-   "sourceCreator": "Book of Traceable Heraldic Art",
-   "sourceCreatorLink": "http://heraldicart.org",
-   "sourceLicense": "CC BY-SA 4.0"
-  }
- },
- {
   "id": "hd-tree-of-life",
   "name": "Tree of life",
   "blazon": "tree of life",
@@ -1268,44 +1192,6 @@
    "license": "Public domain",
    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
    "nature": "own work"
-  }
- },
- {
-  "id": "hd-moon-crescent",
-  "name": "Crescent moon",
-  "blazon": "crescent moon",
-  "plural": "crescent moons",
-  "cat": "celestial",
-  "modes": [
-   "strict",
-   "fantasy",
-   "whimsy"
-  ],
-  "regions": [
-   "*"
-  ],
-  "slots": [
-   "main"
-  ],
-  "vb": [
-   600,
-   660
-  ],
-  "source": {
-   "kind": "heraldicon",
-   "path": "charges/heraldicon/hd-moon-crescent.svg",
-   "file": "Arryn Moon Proper",
-   "author": "vlk2020 on Heraldicon, after https://awoiaf.westeros.org/index.php/File:House_Arryn.svg (\"https://awoiaf.westeros.org/index.php/File:House_Arryn.svg\")",
-   "uploader": "vlk2020",
-   "descUrl": "https://heraldicon.org/charges/KCV0LD/2",
-   "license": "CC BY-SA 3.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-   "nature": "derivative",
-   "sourceName": "https://awoiaf.westeros.org/index.php/File:House_Arryn.svg",
-   "sourceLink": "https://awoiaf.westeros.org/index.php/File:House_Arryn.svg",
-   "sourceCreator": "https://awoiaf.westeros.org/index.php/File:House_Arryn.svg",
-   "sourceCreatorLink": "https://awoiaf.westeros.org/index.php/File:House_Arryn.svg",
-   "sourceLicense": "CC BY-SA 3.0"
   }
  },
  {
@@ -3844,40 +3730,6 @@
   }
  },
  {
-  "id": "hd-crown-serbian",
-  "name": "Closed crown",
-  "blazon": "closed crown",
-  "plural": "closed crowns",
-  "cat": "object",
-  "modes": [
-   "strict",
-   "fantasy",
-   "whimsy"
-  ],
-  "regions": [
-   "*"
-  ],
-  "slots": [
-   "main",
-   "second"
-  ],
-  "vb": [
-   390.12,
-   709.12
-  ],
-  "source": {
-   "kind": "heraldicon",
-   "path": "charges/heraldicon/hd-crown-serbian.svg",
-   "file": "Serbian Crown",
-   "author": "natee on Heraldicon",
-   "uploader": "natee",
-   "descUrl": "https://heraldicon.org/charges/Bta5jL/2",
-   "license": "Public domain",
-   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
-   "nature": "own work"
-  }
- },
- {
   "id": "hd-wheat-stalks",
   "name": "Three ears of wheat",
   "blazon": "three ears of wheat",
@@ -4138,45 +3990,6 @@
    "sourceCreator": "Gunnvôr silfrahárr",
    "sourceCreatorLink": "http://heraldicart.org/gunnvor-silfraharr/",
    "sourceLicense": "CC BY-SA 3.0"
-  }
- },
- {
-  "id": "hd-lavender",
-  "name": "Lavender",
-  "blazon": "sprig of lavender",
-  "plural": "sprigs of lavender",
-  "cat": "plant",
-  "modes": [
-   "strict",
-   "fantasy",
-   "whimsy"
-  ],
-  "regions": [
-   "*"
-  ],
-  "slots": [
-   "main",
-   "second"
-  ],
-  "vb": [
-   260.73,
-   767.67
-  ],
-  "source": {
-   "kind": "heraldicon",
-   "path": "charges/heraldicon/hd-lavender.svg",
-   "file": "Lavender",
-   "author": "sycration on Heraldicon, after Sycration (\"Stem of lavender simple vector.svg\")",
-   "uploader": "sycration",
-   "descUrl": "https://heraldicon.org/charges/H3M6EB/2",
-   "license": "CC BY-SA 4.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-   "nature": "derivative",
-   "sourceName": "Stem of lavender simple vector.svg",
-   "sourceLink": "https://commons.wikimedia.org/wiki/File:Stem_of_lavender_simple_vector.svg",
-   "sourceCreator": "Sycration",
-   "sourceCreatorLink": "https://commons.wikimedia.org/wiki/User:Sycration",
-   "sourceLicense": "CC BY-SA 4.0"
   }
  },
  {
@@ -4464,44 +4277,6 @@
    "sourceCreator": "Joakim Spuller",
    "sourceCreatorLink": "https://heraldicart.org/joakim-spuller/",
    "sourceLicense": "CC BY-SA 4.0"
-  }
- },
- {
-  "id": "hd-lion-st-mark",
-  "name": "Lion of Saint Mark",
-  "blazon": "lion of Saint Mark",
-  "plural": "lions of Saint Mark",
-  "cat": "monster",
-  "modes": [
-   "strict",
-   "fantasy",
-   "whimsy"
-  ],
-  "regions": [
-   "*"
-  ],
-  "slots": [
-   "main"
-  ],
-  "vb": [
-   550.77,
-   454.85
-  ],
-  "source": {
-   "kind": "heraldicon",
-   "path": "charges/heraldicon/hd-lion-st-mark.svg",
-   "file": "Lion of Saint Mark",
-   "author": "famiranguy on Heraldicon, after Facquis (\"Wikimedia Commons\")",
-   "uploader": "famiranguy",
-   "descUrl": "https://heraldicon.org/charges/TGwxcl/1",
-   "license": "CC BY-SA 4.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-   "nature": "derivative",
-   "sourceName": "Wikimedia Commons",
-   "sourceLink": "https://es.m.wikipedia.org/wiki/Archivo:Lion_of_Saint_Mark_statant_guardant.svg",
-   "sourceCreator": "Facquis",
-   "sourceCreatorLink": "https://commons.wikimedia.org/wiki/User:Facquis",
-   "sourceLicense": "CC BY-SA 3.0"
   }
  },
  {
@@ -4911,45 +4686,6 @@
    "sourceCreator": "OpenClipart",
    "sourceCreatorLink": "https://freesvg.org/by/OpenClipart",
    "sourceLicense": "Public domain"
-  }
- },
- {
-  "id": "hd-axe",
-  "name": "Axe",
-  "blazon": "axe",
-  "plural": "axes",
-  "cat": "weapon",
-  "modes": [
-   "strict",
-   "fantasy",
-   "whimsy"
-  ],
-  "regions": [
-   "*"
-  ],
-  "slots": [
-   "main",
-   "second"
-  ],
-  "vb": [
-   1920,
-   1200
-  ],
-  "source": {
-   "kind": "heraldicon",
-   "path": "charges/heraldicon/hd-axe.svg",
-   "file": "Axe",
-   "author": "threecrownsor on Heraldicon, after HEinz ritt (\"Coat of Arms of Antrifttal\")",
-   "uploader": "threecrownsor",
-   "descUrl": "https://heraldicon.org/charges/luRuag/3",
-   "license": "CC BY-SA 4.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-   "nature": "derivative",
-   "sourceName": "Coat of Arms of Antrifttal",
-   "sourceLink": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Wappen_Antrifttal.png",
-   "sourceCreator": "HEinz ritt",
-   "sourceCreatorLink": "https://www.wikidata.org/wiki/Q1600820",
-   "sourceLicense": "CC BY-SA 3.0"
   }
  },
  {

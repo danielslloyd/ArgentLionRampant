@@ -63,7 +63,7 @@ visual pass (see `docs/ASSESSMENT.md`, section A.6).
 
 ## Heraldicon artwork
 
-172 more charges come from [Heraldicon](https://heraldicon.org/charges/), picked from its most-favourited
+165 more charges come from [Heraldicon](https://heraldicon.org/charges/), picked from its most-favourited
 public charges with a free licence (CC BY, CC BY-SA or public domain). The list is in
 `tools/heraldicon-sources.json`. Heraldicon tags every colour in a charge (primary, outline, armed and
 so on), so the script maps colours from those tags instead of guessing:

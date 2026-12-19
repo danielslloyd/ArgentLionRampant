@@ -214,33 +214,6 @@
   },
   "svgUrl": "https://data.heraldicon.org/charges/charge:VX53M5/5b25fc6b9c2ae4f751ef5bdc529e9e221c2d0b4c.svg"
  },
- "charge:5j7nN7": {
-  "id": "charge:5j7nN7",
-  "name": "Lizard-lion",
-  "username": "vlk2020",
-  "version": 1,
-  "attribution": {
-   "source-link": "https://awoiaf.westeros.org/index.php/File:House_Reed.svg",
-   "license": "cc-attribution-share-alike",
-   "source-creator-link": "https://awoiaf.westeros.org/index.php/User:Abjiklam",
-   "nature": "derivative",
-   "source-license": "cc-attribution-share-alike",
-   "source-creator-name": "Abjiklam",
-   "license-version": "v4",
-   "source-name": "Wikipedia",
-   "source-license-version": "v3"
-  },
-  "colours": {
-   "#aaccaa": "secondary",
-   "#ffff00": "tertiary",
-   "#ffffff": "eyed",
-   "#000080": "armed",
-   "#008000": "primary",
-   "#000000": "outline",
-   "#ff0000": "langued"
-  },
-  "svgUrl": "https://data.heraldicon.org/charges/charge:5j7nN7/3ca0f7dc2d07b3b6a124d4c2a5d204e4e1170b69.svg"
- },
  "charge:UoJ3KD": {
   "id": "charge:UoJ3KD",
   "name": "Greek Sphinx Statant Guardant Wings Addorsed",
@@ -1138,29 +1111,6 @@
   },
   "svgUrl": "https://data.heraldicon.org/charges/charge:mn3nWV/97e22dc2ac68c61a5c68c6832f2363fdaae1c823.svg"
  },
- "charge:nFe1hs": {
-  "id": "charge:nFe1hs",
-  "name": "Rose",
-  "username": "jamestrubb",
-  "version": 1,
-  "attribution": {
-   "source-link": "http://heraldicart.org/rose/",
-   "license": "cc-attribution-share-alike",
-   "source-creator-link": "http://heraldicart.org",
-   "nature": "derivative",
-   "source-license": "cc-attribution-share-alike",
-   "source-creator-name": "Book of Traceable Heraldic Art",
-   "license-version": "v4",
-   "source-name": "Book of Traceable Heraldic Art",
-   "source-license-version": "v4"
-  },
-  "colours": {
-   "#000000": "outline",
-   "#6482e6": "secondary",
-   "#b7e6ff": "primary"
-  },
-  "svgUrl": "https://data.heraldicon.org/charges/charge:nFe1hs/e2fbb2bd5a25804997142c75b840440f951e8332.svg"
- },
  "charge:op26Gu": {
   "id": "charge:op26Gu",
   "name": "Tree of Life",
@@ -1288,30 +1238,6 @@
    ]
   },
   "svgUrl": "https://data.heraldicon.org/charges/charge:GrTMaU/3208df858428e3d1f3ab917e98bfa3f5cc0bf1d4.svg"
- },
- "charge:KCV0LD": {
-  "id": "charge:KCV0LD",
-  "name": "Arryn Moon Proper",
-  "username": "vlk2020",
-  "version": 2,
-  "attribution": {
-   "source-link": "https://awoiaf.westeros.org/index.php/File:House_Arryn.svg",
-   "license": "cc-attribution-share-alike",
-   "source-creator-link": "https://awoiaf.westeros.org/index.php/File:House_Arryn.svg",
-   "nature": "derivative",
-   "source-license": "cc-attribution-share-alike",
-   "source-creator-name": "https://awoiaf.westeros.org/index.php/File:House_Arryn.svg",
-   "license-version": "v3",
-   "source-name": "https://awoiaf.westeros.org/index.php/File:House_Arryn.svg",
-   "source-license-version": "v3"
-  },
-  "colours": {
-   "#e6e6e6": "secondary",
-   "#000000": "outline",
-   "#ffff00": "primary",
-   "#f2f2f2": "secondary"
-  },
-  "svgUrl": "https://data.heraldicon.org/charges/charge:KCV0LD/39cc399a97c5cd3f63efb10b4c32f9f232b4b574.svg"
  },
  "charge:NT5GAd": {
   "id": "charge:NT5GAd",
@@ -4118,25 +4044,6 @@
   },
   "svgUrl": "https://data.heraldicon.org/charges/charge:9mtL6z/56054ee9b08578143242d002077c1435e6beb5be.svg"
  },
- "charge:Bta5jL": {
-  "id": "charge:Bta5jL",
-  "name": "Serbian Crown",
-  "username": "natee",
-  "version": 2,
-  "attribution": {
-   "license": "public-domain",
-   "nature": "own-work"
-  },
-  "colours": {
-   "#000000": "keep",
-   "#f7140f": "horned",
-   "#ffde17": "primary",
-   "#ffffff": "crowned",
-   "#006cb7": "secondary",
-   "#d93a43": "tertiary"
-  },
-  "svgUrl": "https://data.heraldicon.org/charges/charge:Bta5jL/cc98be32ca86071d1126cbb8306a00dca480a140.svg"
- },
  "charge:D3IEkX": {
   "id": "charge:D3IEkX",
   "name": "Three Wheat Stalks",
@@ -4494,28 +4401,6 @@
   },
   "svgUrl": "https://data.heraldicon.org/charges/charge:GzLg1E/3763f3feebe5a481ea92ee8d1cd25e96cd03d98a.svg"
  },
- "charge:H3M6EB": {
-  "id": "charge:H3M6EB",
-  "name": "Lavender",
-  "username": "sycration",
-  "version": 2,
-  "attribution": {
-   "license": "cc-attribution-share-alike",
-   "nature": "derivative",
-   "source-creator-link": "https://commons.wikimedia.org/wiki/User:Sycration",
-   "source-creator-name": "Sycration",
-   "source-license": "cc-attribution-share-alike",
-   "source-name": "Stem of lavender simple vector.svg",
-   "source-link": "https://commons.wikimedia.org/wiki/File:Stem_of_lavender_simple_vector.svg"
-  },
-  "colours": {
-   "#c1648f": "primary",
-   "#231f20": "outline",
-   "#000000": "outline",
-   "#66a045": "leaved"
-  },
-  "svgUrl": "https://data.heraldicon.org/charges/charge:H3M6EB/d5a8200b0e9635b2607241dc5dfef949e6449521.svg"
- },
  "charge:HKxHow": {
   "id": "charge:HKxHow",
   "name": "Sea-Horse 3",
@@ -4774,54 +4659,6 @@
    "#1d1a0d": "keep"
   },
   "svgUrl": "https://data.heraldicon.org/charges/charge:RLZfrb/5294a457040d7ed5a572976eeed8e4222c16bbaf.svg"
- },
- "charge:TGwxcl": {
-  "id": "charge:TGwxcl",
-  "name": "Lion of Saint Mark",
-  "username": "famiranguy",
-  "version": 1,
-  "attribution": {
-   "source-link": "https://es.m.wikipedia.org/wiki/Archivo:Lion_of_Saint_Mark_statant_guardant.svg",
-   "license": "cc-attribution-share-alike",
-   "source-creator-link": "https://commons.wikimedia.org/wiki/User:Facquis",
-   "nature": "derivative",
-   "source-license": "cc-attribution-share-alike",
-   "source-creator-name": "Facquis",
-   "license-version": "v4",
-   "source-name": "Wikimedia Commons",
-   "source-license-version": "v3"
-  },
-  "colours": {
-   "#ebd25d": "keep",
-   "#f8f4dc": "keep",
-   "#f3dd6e": "keep",
-   "#a28f38": "keep",
-   "#e6e6e6": "keep",
-   "#baaa5f": "keep",
-   "#7e1919": "keep",
-   "#d9c66f": "keep",
-   "#6a1515": "keep",
-   "#554400": "keep",
-   "#e1c74d": "keep",
-   "#cccccc": "keep",
-   "#f8ec9c": "keep",
-   "#000000": "primary",
-   "#e7cd54": "keep",
-   "#735e0d": "keep",
-   "#806600": "keep",
-   "#f6e078": "keep",
-   "#f2edc3": "keep",
-   "#d1b948": "keep",
-   "#450e0e": "keep",
-   "#aa8800": "keep",
-   "#47411f": "keep",
-   "#110e00": "keep",
-   "#ffffff": "keep",
-   "#eee4a6": "keep",
-   "#404040": "keep",
-   "#e8d786": "keep"
-  },
-  "svgUrl": "https://data.heraldicon.org/charges/charge:TGwxcl/fc0469e4f4b94f60a6c8e905cd040b0d3825975c.svg"
  },
  "charge:UlRAZF": {
   "id": "charge:UlRAZF",
@@ -5143,31 +4980,6 @@
    "#f2be1a": "fructed"
   },
   "svgUrl": "https://data.heraldicon.org/charges/charge:k27JGI/be364e762938771400d795779739474b4707d3a5.svg"
- },
- "charge:luRuag": {
-  "id": "charge:luRuag",
-  "name": "Axe",
-  "username": "threecrownsor",
-  "version": 3,
-  "attribution": {
-   "source-link": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Wappen_Antrifttal.png",
-   "license": "cc-attribution-share-alike",
-   "source-creator-link": "https://www.wikidata.org/wiki/Q1600820",
-   "nature": "derivative",
-   "source-license": "cc-attribution-share-alike",
-   "source-creator-name": "HEinz ritt",
-   "license-version": "v4",
-   "source-name": "Coat of Arms of Antrifttal",
-   "source-license-version": "v3"
-  },
-  "colours": {
-   "#000000": "keep",
-   "#ff01ff": "layer-separator",
-   "#1d161e": "keep",
-   "#4802fe": "handled",
-   "#fd021f": "primary"
-  },
-  "svgUrl": "https://data.heraldicon.org/charges/charge:luRuag/241f437005509e75023240c678713ed64425609c.svg"
  },
  "charge:mYkNXk": {
   "id": "charge:mYkNXk",

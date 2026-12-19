@@ -92,11 +92,13 @@ export function processSvg(raw, opts = {}) {
     return to === "keep" ? ` ${attr}="${h}"` : ` ${attr}="${to}"`;
   });
   // gradients become flat main colour
-  svg = svg.replace(/="url\(#[^)]*\)"/g, '="__MAIN__"');
+  svg = svg.replace(/\s(fill|stroke)="url\(#[^)]*\)"/g, ' $1="__MAIN__"');
   // 4. root defaults: SVG's implicit fill is black
   svg = svg.replace(/<svg\b([^>]*)>/, (all, attrs) => {
     let a = attrs.replace(/\s(width|height|fill|xmlns:[a-z]+)="[^"]*"/g, "");
-    return `<svg${a} fill="__INK__">`;
+    // an element with no fill is black: with roles, black takes whatever role the source gave it
+    const black = opts.roles ? map.get("#000000") : null;
+    return `<svg${a} fill="${black && black !== "keep" ? black : "__INK__"}">`;
   });
   // 5. prefix ids
   svg = svg.replace(/\sid="([^"]+)"/g, ' id="__P__$1"').replace(/url\(#([^)]+)\)/g, "url(#__P__$1)").replace(/href="#([^"]+)"/g, 'href="#__P__$1"');

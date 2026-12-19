@@ -161,6 +161,12 @@ async function main() {
       }
       const roles = Object.fromEntries(Object.entries(m.colours).map(([hex, role]) => [hex, placeholderFor(role)]));
       const out = processSvg(fs.readFileSync(cached, "utf8"), { roles });
+      // a few uploads have no viewBox or lots of empty canvas: sources.json can give a tight one
+      if (c.viewBox) {
+        out.svg = out.svg.replace(/<svg\b[^>]*>/, (tag) => tag.replace(/\sviewBox="[^"]*"/, "").replace(/^<svg/, `<svg viewBox="${c.viewBox}"`));
+        const n = c.viewBox.split(/\s+/).map(Number);
+        out.vb = [n[2], n[3]];
+      }
       fs.writeFileSync(path.join(OUT_DIR, c.id + ".svg"), out.svg);
       const a = m.attribution;
       manifest.push({
